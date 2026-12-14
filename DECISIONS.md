@@ -80,12 +80,19 @@ While researching, the agent looks for public evidence that the org already has 
 ## D12. Categories and Sheet data model (proposed 2026-12-14, awaiting approval)
 `docs/04-data-model.md` replaces §D of the first proposal: segment → sub-segment → size class → site type, parent links (HQ→branch, district→school), 8 tabs, including an **Approved Leads** handoff tab for the future outreach agent. Config stays in this repo (as in the other agents), not in a Sheet tab.
 
+## D13. Owner answers, round 4 (2026-12-14)
+- Mid-size = 20–249 local staff, large employer = 250+: **approved**.
+- Categories (`docs/04-data-model.md` §1.1): **approved**.
+- Fit score weights (§3.1), including a competitor-served org scoring high: **approved**.
+
+## D14. Contact data and confidence scoring (proposed 2026-12-14, after the owner spotted the gap)
+- Contacts: always 3 role rows per qualified org (empty rows show gaps). The fields cover person and role evidence, email (type, status, pattern basis, free MX check), phone (type, extension, source), sources, quality and owner columns. A list of data that is never collected. See `docs/04-data-model.md` §2.2.
+- A **contact confidence score** (person & role 40, email 35, phone 15, freshness 10) with High/Medium/Low bands, and an **organization confidence score** (70% weighted contacts + headcount, address and service-check evidence). These replace the one-line confidence description. See §3.2–3.3.
+
 ---
 
-## Open questions (round 4)
-- **Q13 Size classes.** Is "mid-size business = 20–249 local staff, large employer = 250+" the right split?
-- **Q14 Categories.** Any sub-segment to add or remove in `docs/04-data-model.md` §1.1?
-- **Q15 Score weights.** Are the starting weights in `docs/04-data-model.md` §3 OK? In particular, a competitor-served org scores *high*, because it already buys onsite clinics.
-- **Q16 Final sign-off.** Once Q13–Q15 are settled: approve `docs/03-workflow.md` + `docs/04-data-model.md` so Phase 0 can start (you send the CRM sheet link; I create the bot and Sheet).
+## Open questions (round 5)
+- **Q17 Contact data & confidence scoring.** Approve `docs/04-data-model.md` §2.2 (contact fields) and §3.2–3.3 (confidence scores)?
+- **Q18 Final sign-off.** Then approve `docs/03-workflow.md` + `docs/04-data-model.md` so Phase 0 can start (you send the CRM sheet link; I create the bot and Sheet).
 
-Answered: Q1–Q8 (D7), Q9–Q12 (D10).
+Answered: Q1–Q8 (D7), Q9–Q12 (D10), Q13–Q16 partly (D13; sign-off moved to Q18).

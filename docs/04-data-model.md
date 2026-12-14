@@ -144,29 +144,40 @@ Owner review uses two **filter views** on `Organizations`: "Ready for review" (v
 | last_run_id | ID (→ Run Log) | |
 
 ### 2.2 `Contacts`
-| Column | Type | Example / notes |
-|---|---|---|
-| contact_id | ID | |
-| org_id | ID (→ Organizations) | |
-| org_name | Text | Copied for readability |
-| role | Dropdown | Primary DM / Secondary DM / Influencer |
-| full_name | Text | |
-| first_name / last_name | Text | |
-| job_title | Text | As published: "Director of Human Resources" |
-| title_group | Dropdown | HR Director/Manager · Benefits · Wellness · Occupational Health · CHRO · Principal/Head of School · School Nurse · School Operations · University Health Services · Student Affairs · Facility Administrator · Senior Living Administrator · Procurement · Owner/GM · Other |
-| email | Text | Work email only |
-| email_status | Dropdown | Published · Pattern inferred · Not found |
-| email_check | Dropdown | MX ok · No MX · Role address |
-| phone | Text | Work number, if published |
-| source_url | URL | Page that shows the person + title |
-| linkedin_search_url | URL | Link for the owner to check by hand (not scraped) |
-| role_confirmed | Dropdown | 2+ sources · 1 recent source (< 12 months) · Unconfirmed |
-| verification_status | Dropdown | Unverified / Verified / Corrected / Failed |
-| verifier_note | Text | |
-| review_status | Dropdown | **Owner** |
-| owner_notes | Text | **Owner** |
-| do_not_contact | Checkbox | **Owner** |
-| created_at / updated_at / last_verified_at | Date-time | |
+One row per role per site, so **always 3 rows per qualified org**: Primary DM, Secondary DM, Influencer. If a role can't be filled, its row stays with `full_name` blank, `email_status = Not found`, and a LinkedIn search link, so the gap shows in the owner's review.
+
+| Group | Column | Type | Example / notes |
+|---|---|---|---|
+| Keys | contact_id | ID | |
+| | org_id | ID (→ Organizations) | |
+| | org_name | Text | Copied for readability |
+| Role | role | Dropdown | Primary DM / Secondary DM / Influencer |
+| | full_name, first_name, last_name | Text | Dana Lee |
+| | job_title | Text | As published: "Director of Human Resources" |
+| | title_group | Dropdown | HR Director/Manager · Benefits · Wellness · Occupational Health · CHRO · Principal/Head of School · School Nurse · School Operations · University Health Services · Student Affairs · Facility Administrator · Senior Living Administrator · Procurement · Owner/GM · Other |
+| | role_source_count | Number | How many independent sources show this person in this role |
+| | newest_source_date | Date | Date of the most recent of those sources |
+| | role_confirmed | Dropdown | 2+ sources · 1 recent source (< 12 months) · 1 older/undated source · Unconfirmed |
+| Email | email | Text | Work email only, never personal |
+| | email_type | Dropdown | Named (dana.lee@…) · Role address (hr@…, benefits@…) |
+| | email_status | Dropdown | Published · Pattern inferred (confirmed pattern) · Pattern guessed · Not found |
+| | email_pattern_basis | Text | e.g. "3 published staff emails at acme.com use first.last" |
+| | email_check | Dropdown | MX ok · No MX · Syntax error (free checks; no paid mailbox check) |
+| Phone | phone | Text | Work number in (919) 555-0123 format |
+| | phone_ext | Text | Extension, if published |
+| | phone_type | Dropdown | Direct line · Main line + extension · Main line only · Not found |
+| | phone_source_url | URL | Where the number is published |
+| Sources | source_url | URL | Main page that shows the person + title |
+| | linkedin_search_url | URL | Search link for the owner to check by hand (not scraped) |
+| Quality | confidence_score | 0–100 | See §3.2 |
+| | verification_status | Dropdown | Unverified / Verified / Corrected / Failed |
+| | verifier_note | Text | What the verifier checked or corrected |
+| Owner | review_status | Dropdown | **Owner** |
+| | owner_notes | Text | **Owner** |
+| | do_not_contact | Checkbox | **Owner** |
+| Dates | created_at / updated_at / last_verified_at | Date-time | |
+
+**Never collected:** personal emails, mobile or home numbers, home addresses, social profiles other than the LinkedIn search link, date of birth, photos, or any health information.
 
 ### 2.3 `Evidence`
 evidence_id · entity_type (Organization/Contact) · entity_id · field (e.g. `local_staff`, `job_title`, `vaccination_service_status`) · value · source_url · quote (≤ 300 chars) · source_type (Org website / Registry / Public list / News / Directory / Search result / Competitor site / Public record) · retrieved_at · run_id
@@ -187,7 +198,8 @@ run_id · started_at · finished_at · work_unit_id · orgs_processed · qualifi
 
 ## 3. Scoring (uses the categories above)
 
-**Fit score (0–100):** how valuable the site is for VaxOn.
+### 3.1 Fit score (0–100, one per site)
+How valuable the site is for VaxOn.
 | Factor | Points |
 |---|---|
 | Local staff band (20–49 → 8 … 1,000+ → 35) | 35 |
@@ -196,6 +208,27 @@ run_id · started_at · finished_at · work_unit_id · orgs_processed · qualifi
 | Extra population (students / residents VaxOn can also vaccinate) | 15 |
 | Buying signals (wellness program, benefits fair, new site, growth) | 10 |
 
-**Confidence score (0–100):** how much the data can be trusted, based on contacts found (3/3 best), email status, how roles were confirmed, and how fresh the sources are.
+### 3.2 Contact confidence score (0–100, one per contact)
+How much the contact data can be trusted: is this the right person, and will the email and phone reach them?
 
-**Tier:** A = fit ≥ 70 and confidence ≥ 60 · B = fit ≥ 50 · C = the rest. The weights are a starting point and get tuned from the owner's weekly approve/reject decisions.
+| Factor | Points | Scale |
+|---|---|---|
+| **Person & role** | 40 | 2+ independent sources → 40 · 1 source < 12 months old → 25 · 1 older or undated source → 10 · unconfirmed → 0 |
+| **Email** | 35 | Published named email on an official page → 35 · pattern inferred from a confirmed pattern (2+ published emails at the domain follow it) + MX ok → 20 · pattern guessed + MX ok → 10 · role address (hr@) → 8 · not found or no MX → 0 |
+| **Phone** | 15 | Direct line → 15 · main line + extension → 10 · main line only → 5 · not found → 0 |
+| **Freshness** | 10 | Newest source ≤ 6 months → 10 · ≤ 12 months → 6 · older/undated → 2 |
+
+Verifier override: `Failed` → score 0; `Corrected` → recomputed from the corrected data.
+
+Bands shown in the Sheet: **High ≥ 70** (ready to use) · **Medium 40–69** (usable; check the email) · **Low < 40** (needs manual research).
+
+### 3.3 Organization confidence score (0–100, one per site)
+| Part | Weight | How |
+|---|---|---|
+| **Contacts** | 70 | 0.7 × (50% primary DM score + 30% secondary DM score + 20% influencer score); a missing role counts as 0 |
+| **Headcount evidence** | 15 | Official public list or registry → 15 · company's own statement → 10 · job posts / indirect estimate → 5 |
+| **Address** | 10 | Exact geocoder match → 10 · approximate (street or ZIP level) → 5 |
+| **Vaccination service checked** | 5 | Checked (any result, including "None found") → 5 · not checked → 0 |
+
+### 3.4 Tier
+A = fit ≥ 70 and organization confidence ≥ 60 · B = fit ≥ 50 · C = the rest. The weights are a starting point and get tuned from the owner's weekly approve/reject decisions.
