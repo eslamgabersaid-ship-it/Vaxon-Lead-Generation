@@ -99,11 +99,16 @@ The owner asked whether the agent can test each email's validity.
   3. **Bounce feedback:** when the future outreach agent sees a hard bounce, it marks `mailbox_check = Bounced`. The contact's email points drop to 0 and the contact goes back to the research queue. This is the most reliable signal, and it's free.
 - Scoring (`docs/04-data-model.md` §3.2): Deliverable → full 35 email points; Undeliverable/Bounced → 0; Catch-all → unchanged.
 
+## D16. Mailbox checks: free tiers only (owner, 2026-12-14)
+- Only free tiers of verification services. No paid plans or pay-as-you-go credits.
+- Free checks go in this order until the month's free allowance runs out: Tier A primary DM → Tier A secondary DM → Tier B primary DM. Only inferred or guessed emails are checked; published emails aren't.
+- The agent keeps a monthly counter per service in `config/run-budget.json` and never goes past a free limit. If the allowance runs out, the contact stays `Not checked` and is checked next month.
+- Phase 0 confirms each service's current free allowance and terms (some require a sign-up, and free tiers can change).
+
 ---
 
 ## Open questions (round 5)
 - **Q17 Contact data & confidence scoring.** Approve `docs/04-data-model.md` §2.2 (contact fields) and §3.2–3.3 (confidence scores)?
-- **Q19 Mailbox checks (D15).** Free tiers only, or allow a few dollars a month for pay-as-you-go checks on Tier A primary/secondary contacts?
 - **Q18 Final sign-off.** Then approve `docs/03-workflow.md` + `docs/04-data-model.md` so Phase 0 can start (you send the CRM sheet link; I create the bot and Sheet).
 
-Answered: Q1–Q8 (D7), Q9–Q12 (D10), Q13–Q16 partly (D13; sign-off moved to Q18).
+Answered: Q1–Q8 (D7), Q9–Q12 (D10), Q13–Q16 partly (D13; sign-off moved to Q18), Q19 (D16).
