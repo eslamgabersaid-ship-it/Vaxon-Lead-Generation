@@ -4,7 +4,7 @@ Goal: everything is in place, and the agent's accuracy is measured on a small te
 
 | # | Step | Who | Needs |
 |---|---|---|---|
-| 1 | Send the link to the current Google Sheets CRM (read access for de-duplication) | **Owner** | — |
+| 1 | Send the link to the current Google Sheets CRM (read access for de-duplication). **Done 2026-12-14:** Brevo prospects sheet (D18); customer list still needed (Q20) | **Owner** | — |
 | 2 | Create a new Telegram bot with @BotFather (e.g. "VaxOn Leads"), then add its token to the cloud environment as `LEADS_TELEGRAM_BOT_TOKEN` (never in chat or the repo). The owner chat ID is the same as the other agents'. | **Owner** (Claude can guide step by step) | Telegram app |
 | 3 | Check each free data source in `DECISIONS.md` D2: still available, terms allow this use, download format, NC coverage, what fields it gives (headcount, administrator names…) | Claude | — |
 | 4 | Check the free tiers of 2–3 email verification services (allowance, sign-up, terms) and pick the ones to use (D16) | Claude, owner signs up | Owner's email for sign-up |

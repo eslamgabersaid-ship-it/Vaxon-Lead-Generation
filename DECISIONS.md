@@ -108,7 +108,14 @@ The owner asked whether the agent can test each email's validity.
 ## D17. Plan approved (owner, 2026-12-14)
 The owner approved the full plan: `docs/03-workflow.md`, `docs/04-data-model.md` (categories, Sheet tabs, contact fields, fit and confidence scores), the run schedule (D9) and the free-tier mailbox checks (D16). Phase 0 starts; see `docs/05-phase0-plan.md`.
 
+## D18. Owner's contact sheet reviewed (2026-12-14)
+The owner shared "Marketing Prospects (Brevo)" (spreadsheet ID `17AfL53r6hxuNnVDAXlUpokqDmf5jOcNT3AJrk27M0CI`) for Phase 0 step 1.
+- **What it is:** a list of people already loaded into Brevo for outreach, not a customer list. Tabs: `HR Managers` (about 460 rows, Brevo import format: email, first, last, landline), `School Principals` (about 290, mostly Wake, Durham, Guilford and Chapel Hill-Carrboro schools), `Seamless AI` (about 107, with title and company), `Fiverr Last Contacts` (211, with title, company, domain, city; all marked "Safe to Send"), `Sheet2` (63 WCPSS rows, also in `School Principals`).
+- **Use for de-duplication:** every email in it, and its domain, is checked before research; a contact already in it isn't added again. It has no customer flag, deal stage or reply status, so **existing customers still need another source** (open question Q20).
+- **Data issues seen (not fixed; the sheet is read-only for the agent):** repeated rows within and across tabs; some personal addresses (outlook.com, cox.net, me.com, earthlink.net…); a few out-of-area rows (UK, South Carolina); mobile numbers in the Seamless tab (the agent never collects mobiles); some names that don't match their email.
+
 ---
 
 ## Open questions
-None. All of Q1–Q19 are answered (D7, D10, D13, D16, D17).
+- **Q20.** Where is the list of existing customers (and any opt-outs) to load into `Suppression`? The Brevo sheet (D18) only lists prospects.
+- **Q21.** For an organization already in the Brevo sheet, should the agent skip it entirely, or research it and add only the roles not yet covered (flagged "previously contacted")?
