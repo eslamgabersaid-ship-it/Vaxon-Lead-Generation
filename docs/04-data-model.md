@@ -161,6 +161,8 @@ One row per role per site, so **always 3 rows per qualified org**: Primary DM, S
 | Email | email | Text | Work email only, never personal |
 | | email_type | Dropdown | Named (dana.lee@…) · Role address (hr@…, benefits@…) |
 | | email_status | Dropdown | Published · Pattern inferred (confirmed pattern) · Pattern guessed · Not found |
+| | mailbox_check | Dropdown | Not checked · Deliverable · Catch-all (domain accepts everything) · Undeliverable · Bounced (reported back by the outreach agent) |
+| | mailbox_checked_at / mailbox_check_source | Date / Text | e.g. 2027-01-12 / ZeroBounce free tier |
 | | email_pattern_basis | Text | e.g. "3 published staff emails at acme.com use first.last" |
 | | email_check | Dropdown | MX ok · No MX · Syntax error (free checks; no paid mailbox check) |
 | Phone | phone | Text | Work number in (919) 555-0123 format |
@@ -214,9 +216,11 @@ How much the contact data can be trusted: is this the right person, and will the
 | Factor | Points | Scale |
 |---|---|---|
 | **Person & role** | 40 | 2+ independent sources → 40 · 1 source < 12 months old → 25 · 1 older or undated source → 10 · unconfirmed → 0 |
-| **Email** | 35 | Published named email on an official page → 35 · pattern inferred from a confirmed pattern (2+ published emails at the domain follow it) + MX ok → 20 · pattern guessed + MX ok → 10 · role address (hr@) → 8 · not found or no MX → 0 |
+| **Email** | 35 | Mailbox check **Deliverable** → 35 (any source) · **Undeliverable or Bounced → 0** (any source) · otherwise: published named email on an official page → 35 · pattern inferred from a confirmed pattern (2+ published emails at the domain follow it) + MX ok → 20 · pattern guessed + MX ok → 10 · role address (hr@) → 8 · not found or no MX → 0 |
 | **Phone** | 15 | Direct line → 15 · main line + extension → 10 · main line only → 5 · not found → 0 |
 | **Freshness** | 10 | Newest source ≤ 6 months → 10 · ≤ 12 months → 6 · older/undated → 2 |
+
+A **Catch-all** result leaves the email points as they were (the domain accepts every address, so the check can't confirm the mailbox).
 
 Verifier override: `Failed` → score 0; `Corrected` → recomputed from the corrected data.
 

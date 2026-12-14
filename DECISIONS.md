@@ -89,10 +89,21 @@ While researching, the agent looks for public evidence that the org already has 
 - Contacts: always 3 role rows per qualified org (empty rows show gaps). The fields cover person and role evidence, email (type, status, pattern basis, free MX check), phone (type, extension, source), sources, quality and owner columns. A list of data that is never collected. See `docs/04-data-model.md` §2.2.
 - A **contact confidence score** (person & role 40, email 35, phone 15, freshness 10) with High/Medium/Low bands, and an **organization confidence score** (70% weighted contacts + headcount, address and service-check evidence). These replace the one-line confidence description. See §3.2–3.3.
 
+## D15. Email "test signal" (mailbox check) (proposed 2026-12-14)
+The owner asked whether the agent can test each email's validity.
+- **No real test emails.** Sending a message to check an address is itself unsolicited outreach (out of scope, CAN-SPAM duties) and harms VaxOn's sending reputation.
+- **The agent can't run a mailbox check (SMTP handshake) itself.** Tested 2026-12-14: the cloud machines the routines run on refuse outbound connections on mail port 25. Even with an open port, Microsoft 365 / Google Workspace (most employers) often accept every address or block unknown checkers, and repeated checks get an IP blacklisted.
+- **Proposed:**
+  1. Keep the free checks for every email: syntax, domain MX record, role-address detection.
+  2. Add a **mailbox check through a verification service** for the emails that matter most: Tier A orgs, primary and secondary DMs, and only for inferred or guessed emails (published emails are already strong). Free tiers (roughly 50–100 checks/month per service, to confirm in Phase 0) cover the start. Pay-as-you-go costs a fraction of a cent per check: a few dollars a month at about 180 orgs/month, only if the owner approves spending.
+  3. **Bounce feedback:** when the future outreach agent sees a hard bounce, it marks `mailbox_check = Bounced`. The contact's email points drop to 0 and the contact goes back to the research queue. This is the most reliable signal, and it's free.
+- Scoring (`docs/04-data-model.md` §3.2): Deliverable → full 35 email points; Undeliverable/Bounced → 0; Catch-all → unchanged.
+
 ---
 
 ## Open questions (round 5)
 - **Q17 Contact data & confidence scoring.** Approve `docs/04-data-model.md` §2.2 (contact fields) and §3.2–3.3 (confidence scores)?
+- **Q19 Mailbox checks (D15).** Free tiers only, or allow a few dollars a month for pay-as-you-go checks on Tier A primary/secondary contacts?
 - **Q18 Final sign-off.** Then approve `docs/03-workflow.md` + `docs/04-data-model.md` so Phase 0 can start (you send the CRM sheet link; I create the bot and Sheet).
 
 Answered: Q1–Q8 (D7), Q9–Q12 (D10), Q13–Q16 partly (D13; sign-off moved to Q18).
