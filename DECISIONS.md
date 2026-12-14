@@ -68,12 +68,24 @@ Each source's URL, terms and download format is checked in Phase 0 before we rel
 ## D9. Run schedule (proposed 2026-12-14, awaiting owner approval)
 Pro has no documented daily run cap, but scheduled runs share the 5-hour and weekly usage limits with chat and the other agents. Proposal: **3 research runs a week (Tue/Thu/Sat 2:00 AM ET), 15 orgs each**, digest folded into Saturday, monthly maintenance on the 1st Sunday. Review usage after 2 weeks and scale up or down. Details: `docs/03-workflow.md` §7. This replaces the daily cadence proposed in D5.
 
+## D10. Owner answers, round 3 (2026-12-14)
+- **Public schools:** target **both** the district (district office row) and each school (school row linked to its district).
+- **Schedule approved:** Tue/Thu/Sat 2:00 AM ET, 15 orgs per run (D9).
+- **Work order:** mid-size businesses → largest employers → private & charter schools → colleges → municipalities → public schools → senior living. Zone 1 first, then Zone 2.
+- **Owner reviews once a week.**
+
+## D11. Check each org's current vaccination service (owner request, 2026-12-14)
+While researching, the agent looks for public evidence that the org already has on-site vaccinations, and who provides them: the org's own pages and news, competitor client lists and testimonials, board minutes, public bids, pharmacy partners, student health centers. The result is a category (`vaccination_service_status`) with provider, URL and date. It feeds the score and the outreach timing, and never disqualifies an org. Max 4 searches per org. See `docs/03-workflow.md` §4a.
+
+## D12. Categories and Sheet data model (proposed 2026-12-14, awaiting approval)
+`docs/04-data-model.md` replaces §D of the first proposal: segment → sub-segment → size class → site type, parent links (HQ→branch, district→school), 8 tabs, including an **Approved Leads** handoff tab for the future outreach agent. Config stays in this repo (as in the other agents), not in a Sheet tab.
+
 ---
 
-## Open questions (round 3)
-- **Q9 Public schools.** Target each school (principal + school nurse) or the district (district HR / health services director)? Or both?
-- **Q10 Schedule.** Is Tue/Thu/Sat 2:00 AM ET, 15 orgs per run, OK as the starting cadence?
-- **Q11 Work order.** Proposed: Zone 1 senior living → private & charter schools → colleges → municipalities → public schools → largest employers → mid-size businesses → Zone 2. Any segment to move first?
-- **Q12 Review turnaround.** How often will you review the Sheet (e.g. once a week)? This sets how many verified-but-unreviewed rows build up.
+## Open questions (round 4)
+- **Q13 Size classes.** Is "mid-size business = 20–249 local staff, large employer = 250+" the right split?
+- **Q14 Categories.** Any sub-segment to add or remove in `docs/04-data-model.md` §1.1?
+- **Q15 Score weights.** Are the starting weights in `docs/04-data-model.md` §3 OK? In particular, a competitor-served org scores *high*, because it already buys onsite clinics.
+- **Q16 Final sign-off.** Once Q13–Q15 are settled: approve `docs/03-workflow.md` + `docs/04-data-model.md` so Phase 0 can start (you send the CRM sheet link; I create the bot and Sheet).
 
-Answered: Q1–Q8 (see D7).
+Answered: Q1–Q8 (D7), Q9–Q12 (D10).

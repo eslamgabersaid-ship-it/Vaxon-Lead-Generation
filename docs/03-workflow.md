@@ -18,7 +18,7 @@ flowchart LR
     end
     subgraph RUN["Each scheduled run (cloud routine)"]
         R1[Pick next work unit]
-        R2[Researcher sub-agent<br/>find & qualify orgs,<br/>find 3 contacts]
+        R2[Researcher sub-agent<br/>find, qualify & categorize orgs,<br/>check current vaccination service,<br/>find 3 contacts]
         R3[Verifier sub-agent<br/>independent re-check]
         R4[Write to Google Sheet]
     end
@@ -83,10 +83,33 @@ flowchart TD
     K -- no --> L{Headcount unknown<br/>or borderline?}
     L -- yes --> R[NEEDS REVIEW<br/>owner decides]
     L -- no --> X2
-    Q --> P[Go to §4: find 3 contacts]
+    Q --> CAT[Categorize: segment, sub-segment,<br/>size class, site type, parent org<br/>see 04-data-model.md §1]
+    CAT --> SV[Go to §4a: current vaccination service check]
+    SV --> P[Go to §4: find 3 contacts]
 ```
 
 Each site of a multi-location organization (e.g. a retail chain's Cary and Durham stores) is its own row, sized by its local staff, because each site is a potential clinic.
+
+## 4a. Researcher: does the org already use a vaccination service?
+
+```mermaid
+flowchart TD
+    A[Qualified org] --> B[Search the org's own site & news<br/>'flu shot clinic', 'vaccination clinic',<br/>'wellness day', 'benefits fair', newsletters]
+    B --> C[Search competitor sites for the org's name<br/>client lists, testimonials, case studies]
+    C --> D{Segment-specific checks}
+    D -- Public schools/districts --> D1[Board minutes & county health dept<br/>school-located clinic pages]
+    D -- Government --> D2[Public bids, RFPs & contract awards<br/>for vaccination / wellness services]
+    D -- Senior living --> D3[Pharmacy partner named?<br/>long-term-care pharmacy]
+    D -- Colleges --> D4[Student / employee health center<br/>offers flu & COVID shots?]
+    D -- Business --> D5[Wellness program, occupational health<br/>job posts, benefits pages]
+    D1 & D2 & D3 & D4 & D5 --> E{Evidence found?}
+    E -- yes --> F[Set status: Competitor provider · Health department ·<br/>Pharmacy partner · In-house · Past on-site clinic<br/>+ provider name, URL, date, season]
+    E -- no --> G[Set status: None found<br/>= no public evidence, not proof]
+    F --> H[Feeds fit score & tier]
+    G --> H
+```
+
+Search budget: at most 4 searches per org for this check, so it doesn't use up the run. The verifier re-checks any named provider against its evidence URL.
 
 ## 4. Researcher: finding the 3 contacts
 
@@ -131,7 +154,7 @@ flowchart TD
 
 ## 6. Owner review (in the Google Sheet)
 
-1. Open the **Ready for review** filter view: verified orgs with their 3 contacts, tier A first.
+1. **Once a week** (owner, 2026-12-14), after the Saturday digest: open the **Ready for review** filter view, which lists verified orgs with their 3 contacts, tier A first. About 45 orgs a week.
 2. Set `review_status` = approved / rejected / corrected, and add a note if useful.
 3. The next run reads the decisions. Approved rows are copied to the **Approved leads** tab (input for the future outreach agent), and rejection reasons go into the learning log, which feeds into the rules.
 
@@ -151,6 +174,8 @@ The owner reviews in the Sheet, so the agent doesn't need to read Telegram. That
 
 - **Why 2:00 AM, Tue/Thu/Sat:** these runs stay out of the owner's working hours, the LinkedIn agent's 8 AM–8 PM inbox checks, and the SEO agent's Monday/Tuesday runs, so a research run never uses up a 5-hour window someone else needs.
 - **Expected output:** about 45 orgs a week (about 180 a month), with about 3 contacts each, highest tier first.
+- **Work order (owner, 2026-12-14), Zone 1 first, then Zone 2:** mid-size businesses → largest employers → private & charter schools → colleges → municipalities → public schools & districts → senior living. Within each segment, counties are taken nearest to Cary first (Wake, Durham, Orange, Chatham, Johnston, Harnett, Lee, Franklin, Granville, Nash…).
+- **Mid-size businesses go first, so expect slower early runs.** No free list gives local staff counts for 20–249-person sites (the state lists cover mostly larger employers). Headcount comes from chamber directories, company sites and job posts, so more rows will land in *Needs review* during the first weeks. If 15 orgs per run turns out to be too many for this segment, the run stops at its usage guard and resumes next time.
 - **Usage guard:** each run checks a run budget in `config/run-budget.json` and stops cleanly at its org limit. Work is saved after each org, so a run cut off by a usage limit resumes next time without losing anything.
 - **Review after 2 weeks:** the owner checks claude.ai/settings/usage. If there's room, go to weekday runs (5/week) or 25 orgs per run. If it's tight, go to 2 runs/week. Only `config/run-budget.json` and the routine schedule change.
 - **Moving one-off work out of the runs:** loading the big public lists (NC employer, school, college, senior-living and municipal lists) happens once in Phase 0, in an interactive session, so scheduled runs only research and verify.

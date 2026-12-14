@@ -2,6 +2,7 @@
 
 **Status:** Draft for review. Nothing is built yet.
 **Update 2026-12-14:** the requirements are recorded in `02-requirements.md`, and the runtime, data source and cadence decisions in `../DECISIONS.md`. Where they differ from this document, they win: the agent now runs as Claude Code cloud routines, not a standalone Python service.
+§D (data schema) is replaced by `04-data-model.md`.
 **Purpose:** Find and track organizations that fit VaxOn, identify their decision-makers, verify contact details, and store the results in Google Sheets. Sheets is the system of record for now, and the design allows a move to a CRM later.
 
 > Items marked **[TBD]** depend on answers to the interview questions in §G. Prices are estimates from December 2026 and should be checked before we commit to a budget.
