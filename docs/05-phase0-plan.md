@@ -6,8 +6,8 @@ Goal: everything is in place, and the agent's accuracy is measured on a small te
 |---|---|---|---|
 | 1 | Send the link to the current Google Sheets CRM (read access for de-duplication) | **Owner** | — |
 | 2 | Create a new Telegram bot with @BotFather (e.g. "VaxOn Leads"), then add its token to the cloud environment as `LEADS_TELEGRAM_BOT_TOKEN` (never in chat or the repo). The owner chat ID is the same as the other agents'. | **Owner** (Claude can guide step by step) | Telegram app |
-| 3 | Check each free data source in `DECISIONS.md` D2: still available, terms allow this use, download format, NC coverage, what fields it gives (headcount, administrator names…) | Claude | — |
-| 4 | Check the free tiers of 2–3 email verification services (allowance, sign-up, terms) and pick the ones to use (D16) | Claude, owner signs up | Owner's email for sign-up |
+| 3 | ✅ Done 2026-12-14: see `06-source-check.md` | Claude | — |
+| 4 | ✅ Tiers checked 2026-12-14 (`06-source-check.md` §2); owner signs up | Claude, owner signs up | Owner's email for sign-up |
 | 5 | Create the "VaxOn Lead Database" spreadsheet: 8 tabs, columns, dropdowns, protected ranges, filter views (`04-data-model.md`) | Claude via the Google Sheets connector | Step 1 (to copy the CRM's style) |
 | 6 | Load suppression: competitors (from the LinkedIn agent's competitor file) and existing customers from the CRM | Claude | Steps 1, 5 |
 | 7 | Build the work queue: Zone 1 first, segments in the owner's order, counties nearest Cary first | Claude | Step 5 |

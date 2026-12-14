@@ -108,7 +108,20 @@ The owner asked whether the agent can test each email's validity.
 ## D17. Plan approved (owner, 2026-12-14)
 The owner approved the full plan: `docs/03-workflow.md`, `docs/04-data-model.md` (categories, Sheet tabs, contact fields, fit and confidence scores), the run schedule (D9) and the free-tier mailbox checks (D16). Phase 0 starts; see `docs/05-phase0-plan.md`.
 
+## D18. Source check results (2026-12-14)
+Full results: `docs/06-source-check.md`. Changes to D2:
+- **Mid-size businesses:** no free public list has per-site staff. Use **Data Axle Reference Solutions via NC LIVE** (free with the owner's library card), **exported by the owner by hand** if its terms allow. Chamber directories are the fallback.
+- **Largest employers:** the NC Commerce QCEW tool works through browser automation (top 25 per county, county-wide ranges). The agent still researches each site's local staff.
+- **Private schools:** the DNPE CSV (971 schools, administrator + email). **Public schools:** the EDDIE CSV, **exported by the owner by hand** (bot wall), or NCES CCD.
+- **Senior living:** the DHSR adult care PDF (beds + administrator) and CMS nursing-home data (beds, residents). **Never the 2021 DHSR TXT file.**
+- **Colleges:** IPEDS. **Municipalities:** the UNC School of Government dataset.
+- **Email checks:** ZeroBounce (100/mo, business domain), Hunter (~100 checks/mo), Verifalia (25/day), Reoon (claimed 600/mo), all confirmed at sign-up.
+
 ---
 
 ## Open questions
-None. All of Q1–Q19 are answered (D7, D10, D13, D16, D17).
+- **Q20 Data Axle.** Do you have (or can you get) an NC public library card (e.g. Wake County)? Please log in to Data Axle via NC LIVE and check: (a) can you filter by location employee size, (b) the export limit per download, (c) whether its terms allow use for business prospecting.
+- **Q21 Manual exports.** OK to do two small manual exports when asked: Data Axle lists (per county) and the EDDIE public-school CSV?
+- **Q22 Email-check sign-ups.** OK to sign up for the free tiers with a vaxonus.com address (keys go into the cloud environment, never in chat)?
+
+Answered: Q1–Q19 (D7, D10, D13, D16, D17).
