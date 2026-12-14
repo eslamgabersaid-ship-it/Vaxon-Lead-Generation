@@ -105,10 +105,10 @@ The owner asked whether the agent can test each email's validity.
 - The agent keeps a monthly counter per service in `config/run-budget.json` and never goes past a free limit. If the allowance runs out, the contact stays `Not checked` and is checked next month.
 - Phase 0 confirms each service's current free allowance and terms (some require a sign-up, and free tiers can change).
 
+## D17. Plan approved (owner, 2026-12-14)
+The owner approved the full plan: `docs/03-workflow.md`, `docs/04-data-model.md` (categories, Sheet tabs, contact fields, fit and confidence scores), the run schedule (D9) and the free-tier mailbox checks (D16). Phase 0 starts; see `docs/05-phase0-plan.md`.
+
 ---
 
-## Open questions (round 5)
-- **Q17 Contact data & confidence scoring.** Approve `docs/04-data-model.md` §2.2 (contact fields) and §3.2–3.3 (confidence scores)?
-- **Q18 Final sign-off.** Then approve `docs/03-workflow.md` + `docs/04-data-model.md` so Phase 0 can start (you send the CRM sheet link; I create the bot and Sheet).
-
-Answered: Q1–Q8 (D7), Q9–Q12 (D10), Q13–Q16 partly (D13; sign-off moved to Q18), Q19 (D16).
+## Open questions
+None. All of Q1–Q19 are answered (D7, D10, D13, D16, D17).

@@ -1,0 +1,20 @@
+# Phase 0: Setup and accuracy test (approved 2026-12-14)
+
+Goal: everything is in place, and the agent's accuracy is measured on a small test set, before any scheduled run is turned on.
+
+| # | Step | Who | Needs |
+|---|---|---|---|
+| 1 | Send the link to the current Google Sheets CRM (read access for de-duplication) | **Owner** | — |
+| 2 | Create a new Telegram bot with @BotFather (e.g. "VaxOn Leads"), then add its token to the cloud environment as `LEADS_TELEGRAM_BOT_TOKEN` (never in chat or the repo). The owner chat ID is the same as the other agents'. | **Owner** (Claude can guide step by step) | Telegram app |
+| 3 | Check each free data source in `DECISIONS.md` D2: still available, terms allow this use, download format, NC coverage, what fields it gives (headcount, administrator names…) | Claude | — |
+| 4 | Check the free tiers of 2–3 email verification services (allowance, sign-up, terms) and pick the ones to use (D16) | Claude, owner signs up | Owner's email for sign-up |
+| 5 | Create the "VaxOn Lead Database" spreadsheet: 8 tabs, columns, dropdowns, protected ranges, filter views (`04-data-model.md`) | Claude via the Google Sheets connector | Step 1 (to copy the CRM's style) |
+| 6 | Load suppression: competitors (from the LinkedIn agent's competitor file) and existing customers from the CRM | Claude | Steps 1, 5 |
+| 7 | Build the work queue: Zone 1 first, segments in the owner's order, counties nearest Cary first | Claude | Step 5 |
+| 8 | Write the agent: `CLAUDE.md`, `.claude/agents/researcher.md` and `verifier.md`, routine files, `config/` (role map, zones, scores, run budget) | Claude | Steps 3–7 |
+| 9 | **Test set:** about 30 orgs across all segments, researched by hand (Claude + owner spot-check), as the answer key | Claude, owner reviews | Step 5 |
+| 10 | Run the agent on the test set in an interactive session; measure fit accuracy, correct decision-makers, verifier catch rate, usage per org | Claude | Steps 8–9 |
+| 11 | Owner reviews the results; adjust rules and prompts | **Owner** + Claude | Step 10 |
+| 12 | Create the 3 cloud routines (Tue/Thu/Sat 2 AM ET research run, monthly maintenance), **disabled**; enable after the owner says go | Claude, **owner approves enabling** | Step 11 |
+
+**Pass bar for going live (from `01-system-proposal.md` §E):** ≥ 80% agreement with the test set on fit, ≥ 70% correct decision-maker for the primary role, and no fabricated facts found by the owner's spot-check.
