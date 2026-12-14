@@ -51,14 +51,29 @@ Each source's URL, terms and download format is checked in Phase 0 before we rel
 - Contacts: `role_category` becomes **primary_dm / secondary_dm / influencer**; `email_status` adds `pattern_inferred`; add `linkedin_search_url`, `verified_by` (verifier / owner).
 - Suppression: preloaded with competitors (from the LinkedIn agent's competitor file) and existing customers (from the owner's CRM sheet).
 
+## D7. Owner answers, round 2 (2026-12-14)
+- **NC only.** Zone 1 = NC sites within 50 miles of Cary with **20+ local staff** (minimum participation is waived for new clients). Zone 2 = NC sites 50–200 miles away with **100+ local staff**. VA and SC are out.
+- **Straight-line distance** is fine.
+- **Headcount = local staff at the site**, because that's the potential number of shots per site. Each site of a multi-site employer is its own row.
+- **Segments:** add **public schools**. **Exclude** hospitals, churches, non-profits and staffing agencies.
+- **Scope:** lead generation only. Outreach (email) belongs to a future, separate agent, so Brevo constraints no longer shape this design. We produce an **Approved leads** tab for that agent.
+- **CRM sheet** link comes at build time, for de-duplication.
+- **Plan:** Claude Pro, shared with the LinkedIn and SEO agents. A Telegram bot will be created once the frequency is agreed.
+- **No building until the owner approves `docs/03-workflow.md` and this log.**
+
+## D8. Researcher and verifier share one run; owner reviews in the Sheet (proposed 2026-12-14)
+- The verifier is a separate sub-agent with its own context, run at the end of each research run. It's still independent, and it doesn't need a second scheduled run.
+- The owner approves or rejects in the Google Sheet, not on Telegram. The agent doesn't need to poll Telegram: Telegram is send-only (a weekly digest).
+
+## D9. Run schedule (proposed 2026-12-14, awaiting owner approval)
+Pro has no documented daily run cap, but scheduled runs share the 5-hour and weekly usage limits with chat and the other agents. Proposal: **3 research runs a week (Tue/Thu/Sat 2:00 AM ET), 15 orgs each**, digest folded into Saturday, monthly maintenance on the 1st Sunday. Review usage after 2 weeks and scale up or down. Details: `docs/03-workflow.md` §7. This replaces the daily cadence proposed in D5.
+
 ---
 
-## Open questions (round 2)
-- **Q1 Service radius.** The website says "the Triangle first, then about 100 miles of Cary", and "minimum group typically 25+". Your rules say 200 miles for 100+ employees, and 20+ employees within 50 miles. Zone 2 at 200 miles includes **Virginia and South Carolina**. Do VaxOn's pharmacists and nurses hold licenses and immunization protocols there? If not, Zone 2 should be NC-only.
-- **Q2 Distance.** Is straight-line distance OK (free and consistent), or do you need driving distance?
-- **Q3 Headcount.** For multi-location employers (e.g. a national retailer with 15 staff in Cary), do we count local staff or the company total?
-- **Q4 Other segments.** Include public school districts, hospitals and health systems, churches, non-profits, manufacturers' plants, and staffing agencies?
-- **Q5 CRM sheet.** Please share the link to your current Google Sheets CRM, so the agent can exclude existing customers and contacts and we can match its columns.
-- **Q6 Subscription.** Which Claude plan are you on (Pro / Max)? This sets how many routine runs per day are realistic.
-- **Q7 Brevo.** Is "better" Brevo? Its terms may not allow cold prospect lists. Would you consider sending first-touch emails from Google Workspace or a separate domain instead?
-- **Q8 Telegram.** OK to create a new bot for this agent, with a once-a-day digest?
+## Open questions (round 3)
+- **Q9 Public schools.** Target each school (principal + school nurse) or the district (district HR / health services director)? Or both?
+- **Q10 Schedule.** Is Tue/Thu/Sat 2:00 AM ET, 15 orgs per run, OK as the starting cadence?
+- **Q11 Work order.** Proposed: Zone 1 senior living → private & charter schools → colleges → municipalities → public schools → largest employers → mid-size businesses → Zone 2. Any segment to move first?
+- **Q12 Review turnaround.** How often will you review the Sheet (e.g. once a week)? This sets how many verified-but-unreviewed rows build up.
+
+Answered: Q1–Q8 (see D7).

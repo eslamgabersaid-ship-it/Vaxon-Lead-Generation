@@ -13,22 +13,24 @@ Center point: **Cary, NC 27511** (35.7915, -78.7811).
 
 | Zone | Distance from Cary | Minimum size | What this covers (straight-line) |
 |---|---|---|---|
-| **Zone 1** | ≤ 50 miles | **20+ employees** (or population, see §2.2) | Raleigh, Durham, Chapel Hill, RTP, Johnston/Harnett/Chatham/Franklin/Granville counties; Fayetteville (51 mi) is just outside |
-| **Zone 2** | 50–200 miles | **100+ employees** | Rocky Mount, Greensboro, Greenville, Winston-Salem, Wilmington, Charlotte, Richmond VA, Norfolk/Virginia Beach VA, Lynchburg/Roanoke VA, Florence/Myrtle Beach/Columbia SC |
+| **Zone 1** | ≤ 50 miles, NC | **20+ local staff** (minimum participation waived for new clients) | Raleigh, Durham, Chapel Hill, RTP, Johnston/Harnett/Chatham/Franklin/Granville counties; Fayetteville (51 mi) is just outside |
+| **Zone 2** | 50–200 miles, **NC only** | **100+ local staff** | Rocky Mount, Greensboro, Greenville, Winston-Salem, Wilmington, Charlotte (VA and SC excluded: VaxOn serves NC only) |
 | Out | > 200 miles | — | e.g. Asheville (212 mi) |
 
 ### 2.1 Eligible segments
 1. Businesses and corporations
-2. Private schools and educational institutions (incl. charter schools: an existing client is a charter school)
+2. Private, charter **and public** schools and educational institutions
 3. Colleges and universities (incl. community colleges)
 4. Senior living communities and assisted living facilities (incl. skilled nursing, memory care, CCRCs)
 5. Municipalities and government agencies
 6. Other organizations with substantial employee populations or communities
 
+**Excluded:** hospitals and health systems, churches, non-profits, staffing agencies, competitors.
+
 ### 2.2 Size measure by segment (proposed, to confirm)
 | Segment | Size measure used for the threshold |
 |---|---|
-| Businesses, government | Employees **at sites inside the zone** (not company-wide) |
+| Businesses, government | Staff **at that site** (owner confirmed: local staff = potential shots per site) |
 | Schools | Staff count, plus student enrollment recorded separately |
 | Colleges | Staff + students (IPEDS) |
 | Senior living | Staff, plus licensed beds / residents recorded separately (residents are Medicare patients VaxOn can vaccinate) |
@@ -50,7 +52,7 @@ Owner's title list (all mapped above): HR Directors and Managers, Benefits Manag
 - **Volume:** "the more the better". The real limit is outreach capacity, see below.
 - **Budget:** aim for **$0 extra spend**: free data sources and the owner's existing Claude subscription. Paid tools only if the owner approves them later.
 - **CRM:** Google Sheets (basic CRM).
-- **Outreach:** Brevo (assumed; owner wrote "better"), free plan = **300 emails/day**.
+- **Outreach:** out of scope. A future, separate agent will use the **Approved leads** tab.
 - **Lead lookup so far:** Seamless.ai free and a LinkedIn Sales Navigator trial. No paid data tool now.
 
 ## 5. Verification and review
@@ -58,9 +60,9 @@ Owner's title list (all mapped above): HR Directors and Managers, Benefits Manag
 - Then the **owner** gives final approval.
 
 ## 6. Compliance scope
-- US only (NC, VA, SC). **CAN-SPAM** applies to the cold email: honest sender and subject, physical address, a working opt-out honored within 10 business days. GDPR/CASL don't apply.
+- NC only. This agent only collects published, professional contact details. CAN-SPAM duties fall on the future outreach agent.
 - Only work contact details that are published or professional. No personal emails or phones. No PHI.
-- **Brevo's terms** generally require contacts to have opted in; importing cold prospect lists can get an account suspended. Check before the first import (see DECISIONS.md, open question Q7).
 
-## 7. Open questions (round 2)
-See the end of `DECISIONS.md`.
+## 7. Answers to round 2 (2026-12-14)
+NC only; straight-line distance; local staff per site; add public schools; exclude hospitals, churches, non-profits, staffing agencies; outreach out of scope. Details in `../DECISIONS.md` D7.
+Open questions are at the end of `../DECISIONS.md`.

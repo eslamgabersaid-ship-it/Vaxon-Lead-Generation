@@ -8,4 +8,5 @@ Planning. No code yet.
 ## Documents
 - [`docs/01-system-proposal.md`](docs/01-system-proposal.md): architecture, tech stack, research workflow, Sheets schema, roadmap, risks, and interview questions.
 - [`docs/02-requirements.md`](docs/02-requirements.md): eligibility rules, decision-maker roles and constraints, from the owner interview.
+- [`docs/03-workflow.md`](docs/03-workflow.md): workflow flowcharts and run schedule (awaiting approval).
 - [`DECISIONS.md`](DECISIONS.md): decision log (runtime, data sources, cadence) and open questions.
