@@ -98,6 +98,10 @@ erDiagram
 
 Owner review uses two **filter views** on `Organizations`: "Ready for review" (verified + pending, tier A first) and "Needs review" (fit unclear). These are views, not extra tabs.
 
+**Live sheet:** [VaxOn Lead Database](https://docs.google.com/spreadsheets/d/1gYGybe0I-3AAH3H4XMJ6hptjWYffCGtPaFvPsoQG-Jc/edit). Dropdowns read their lists from the `Lookups` tab. A third filter view, "Imported from Brevo, not verified", is on both `Organizations` and `Contacts`.
+
+**Columns added for the Brevo import (D19), on both `Organizations` and `Contacts`:** `previously_contacted` (Yes/No), `prior_source` (which Brevo tabs the row came from), `import_flags` (what to check, highlighted yellow). On `Organizations`, `contacts_found` and `missing_roles` are **formula columns** (one formula in row 2 calculates the whole column from `Contacts`): the agent never writes to them. New dropdown values: `email_status = From prior list (unverified)`, Evidence `source_type = Prior list (Brevo)`.
+
 ### 2.1 `Organizations`
 | Column | Type | Example / notes |
 |---|---|---|
