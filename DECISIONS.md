@@ -131,11 +131,14 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - **UPS is suppressed** (owner, 2026-12-15): every UPS site in any zone and at any size, including subsidiaries such as Marken. This removes 8 Zone 1 mid-size sites (Cary, Durham, Morrisville, Raleigh airport, Chapel Hill, Goldsboro, and two Marken offices in Durham), plus any larger UPS sites.
 - **Other multi-site employers that aren't stores** (e.g. Duke Energy, Sodexo, Greystar, Martin Marietta): **each location is a separate lead, but only if it has its own employees on site**, and each must meet its zone's staff minimum on its own (Zone 1: 20+, Zone 2: 100+). OSHA rows already give each site's headcount. For sites from other sources, the agent confirms that staff work there; locations with no staff of their own (e.g. unstaffed substations, properties managed from elsewhere) are skipped as `Too small`.
 
+## D21. Construction firms: fixed offices with 20+ staff only (owner answer to Q24, 2026-12-15)
+- A construction company counts only at a **fixed office or yard with at least 20 employees based there** (Zone 2 still needs 100+). Project sites, job-site trailers, road and building projects, and crews that only work at clients' sites are skipped as `Excluded type`.
+- Applies to all construction rows (NAICS 23: 259 Zone 1 mid-size rows in the 2025 OSHA data). Few are named as projects (e.g. three Lane Construction highway jobs on I-440, I-540 and I-40), so the agent checks each firm: the address must be the company's own office or yard, and the staff count must be for people based there. OSHA's count can include field crews reporting to that office, so the agent confirms from the company site, job posts or similar before the row goes past *Needs review*.
+
 ---
 
 ## Open questions
 - **Q21 Manual exports.** OK to download the EDDIE public-school CSV once by hand? (The yearly OSHA file is already agreed: the owner puts it in Drive.)
-- **Q24 Construction sites.** 259 rows are construction companies or project sites whose crews move around. Keep them, or only keep those with a fixed yard or office?
 - **Q22 Email-check sign-ups.** OK to sign up for the free tiers with a vaxonus.com address (keys go into the cloud environment, never in chat)?
 
-Answered: Q1–Q20, Q23 (D7, D10, D13, D16, D17, D19, D20).
+Answered: Q1–Q20, Q23, Q24 (D7, D10, D13, D16, D17, D19, D20, D21).
