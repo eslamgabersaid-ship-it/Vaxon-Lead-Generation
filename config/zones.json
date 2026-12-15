@@ -1,0 +1,452 @@
+{
+  "origin": "Cary, NC 27511 (ZIP centre)",
+  "distance": "straight-line miles",
+  "method": "A county is in a zone if any of its ZIP areas' centres falls in that zone's distance band. Each site is still zoned by its own address. Counties are ordered by the distance of the county's centre from Cary.",
+  "source": "US Census 2020 Gazetteer (ZCTA and county centres) and ZCTA-county relationship file",
+  "zone_1": {
+    "max_miles": 50,
+    "min_local_staff": 20,
+    "counties": [
+      {
+        "county": "Wake",
+        "centre_miles": 7.9
+      },
+      {
+        "county": "Durham",
+        "centre_miles": 19.4
+      },
+      {
+        "county": "Chatham",
+        "centre_miles": 26.3
+      },
+      {
+        "county": "Harnett",
+        "centre_miles": 27.7
+      },
+      {
+        "county": "Orange",
+        "centre_miles": 27.8
+      },
+      {
+        "county": "Johnston",
+        "centre_miles": 29.3
+      },
+      {
+        "county": "Lee",
+        "centre_miles": 29.3
+      },
+      {
+        "county": "Franklin",
+        "centre_miles": 36.1
+      },
+      {
+        "county": "Granville",
+        "centre_miles": 37.8
+      },
+      {
+        "county": "Alamance",
+        "centre_miles": 39.4
+      },
+      {
+        "county": "Person",
+        "centre_miles": 44.2
+      },
+      {
+        "county": "Vance",
+        "centre_miles": 46.8
+      },
+      {
+        "county": "Nash",
+        "centre_miles": 46.9
+      },
+      {
+        "county": "Wilson",
+        "centre_miles": 48.8
+      },
+      {
+        "county": "Cumberland",
+        "centre_miles": 49.3
+      },
+      {
+        "county": "Moore",
+        "centre_miles": 50.6
+      },
+      {
+        "county": "Wayne",
+        "centre_miles": 52.1
+      },
+      {
+        "county": "Caswell",
+        "centre_miles": 53.4
+      },
+      {
+        "county": "Randolph",
+        "centre_miles": 57.2
+      },
+      {
+        "county": "Sampson",
+        "centre_miles": 58.4
+      },
+      {
+        "county": "Guilford",
+        "centre_miles": 60.1
+      }
+    ]
+  },
+  "zone_2": {
+    "min_miles": 50,
+    "max_miles": 200,
+    "min_local_staff": 100,
+    "counties": [
+      {
+        "county": "Granville",
+        "centre_miles": 37.8
+      },
+      {
+        "county": "Alamance",
+        "centre_miles": 39.4
+      },
+      {
+        "county": "Person",
+        "centre_miles": 44.2
+      },
+      {
+        "county": "Vance",
+        "centre_miles": 46.8
+      },
+      {
+        "county": "Nash",
+        "centre_miles": 46.9
+      },
+      {
+        "county": "Wilson",
+        "centre_miles": 48.8
+      },
+      {
+        "county": "Cumberland",
+        "centre_miles": 49.3
+      },
+      {
+        "county": "Moore",
+        "centre_miles": 50.6
+      },
+      {
+        "county": "Wayne",
+        "centre_miles": 52.1
+      },
+      {
+        "county": "Caswell",
+        "centre_miles": 53.4
+      },
+      {
+        "county": "Randolph",
+        "centre_miles": 57.2
+      },
+      {
+        "county": "Hoke",
+        "centre_miles": 57.5
+      },
+      {
+        "county": "Warren",
+        "centre_miles": 58.3
+      },
+      {
+        "county": "Sampson",
+        "centre_miles": 58.4
+      },
+      {
+        "county": "Guilford",
+        "centre_miles": 60.1
+      },
+      {
+        "county": "Greene",
+        "centre_miles": 65.1
+      },
+      {
+        "county": "Edgecombe",
+        "centre_miles": 67.2
+      },
+      {
+        "county": "Montgomery",
+        "centre_miles": 69.9
+      },
+      {
+        "county": "Rockingham",
+        "centre_miles": 70.1
+      },
+      {
+        "county": "Halifax",
+        "centre_miles": 72.2
+      },
+      {
+        "county": "Lenoir",
+        "centre_miles": 74.2
+      },
+      {
+        "county": "Scotland",
+        "centre_miles": 74.7
+      },
+      {
+        "county": "Duplin",
+        "centre_miles": 74.8
+      },
+      {
+        "county": "Richmond",
+        "centre_miles": 75.6
+      },
+      {
+        "county": "Davidson",
+        "centre_miles": 79.6
+      },
+      {
+        "county": "Robeson",
+        "centre_miles": 79.7
+      },
+      {
+        "county": "Pitt",
+        "centre_miles": 80.3
+      },
+      {
+        "county": "Bladen",
+        "centre_miles": 82.1
+      },
+      {
+        "county": "Forsyth",
+        "centre_miles": 86.0
+      },
+      {
+        "county": "Stanly",
+        "centre_miles": 88.2
+      },
+      {
+        "county": "Northampton",
+        "centre_miles": 89.9
+      },
+      {
+        "county": "Anson",
+        "centre_miles": 92.3
+      },
+      {
+        "county": "Stokes",
+        "centre_miles": 93.5
+      },
+      {
+        "county": "Martin",
+        "centre_miles": 93.7
+      },
+      {
+        "county": "Jones",
+        "centre_miles": 95.1
+      },
+      {
+        "county": "Rowan",
+        "centre_miles": 97.6
+      },
+      {
+        "county": "Davie",
+        "centre_miles": 98.9
+      },
+      {
+        "county": "Pender",
+        "centre_miles": 100.3
+      },
+      {
+        "county": "Onslow",
+        "centre_miles": 100.3
+      },
+      {
+        "county": "Cabarrus",
+        "centre_miles": 102.5
+      },
+      {
+        "county": "Columbus",
+        "centre_miles": 104.1
+      },
+      {
+        "county": "Bertie",
+        "centre_miles": 104.2
+      },
+      {
+        "county": "Craven",
+        "centre_miles": 105.9
+      },
+      {
+        "county": "Yadkin",
+        "centre_miles": 108.5
+      },
+      {
+        "county": "Hertford",
+        "centre_miles": 109.1
+      },
+      {
+        "county": "Beaufort",
+        "centre_miles": 111.0
+      },
+      {
+        "county": "Union",
+        "centre_miles": 111.7
+      },
+      {
+        "county": "Surry",
+        "centre_miles": 115.2
+      },
+      {
+        "county": "Iredell",
+        "centre_miles": 117.0
+      },
+      {
+        "county": "Mecklenburg",
+        "centre_miles": 120.5
+      },
+      {
+        "county": "New Hanover",
+        "centre_miles": 121.0
+      },
+      {
+        "county": "Brunswick",
+        "centre_miles": 123.3
+      },
+      {
+        "county": "Washington",
+        "centre_miles": 124.3
+      },
+      {
+        "county": "Chowan",
+        "centre_miles": 124.8
+      },
+      {
+        "county": "Gates",
+        "centre_miles": 125.5
+      },
+      {
+        "county": "Pamlico",
+        "centre_miles": 126.8
+      },
+      {
+        "county": "Alexander",
+        "centre_miles": 134.3
+      },
+      {
+        "county": "Catawba",
+        "centre_miles": 136.3
+      },
+      {
+        "county": "Perquimans",
+        "centre_miles": 136.4
+      },
+      {
+        "county": "Wilkes",
+        "centre_miles": 136.5
+      },
+      {
+        "county": "Gaston",
+        "centre_miles": 138.2
+      },
+      {
+        "county": "Lincoln",
+        "centre_miles": 138.3
+      },
+      {
+        "county": "Alleghany",
+        "centre_miles": 140.1
+      },
+      {
+        "county": "Carteret",
+        "centre_miles": 141.5
+      },
+      {
+        "county": "Pasquotank",
+        "centre_miles": 145.4
+      },
+      {
+        "county": "Tyrrell",
+        "centre_miles": 147.1
+      },
+      {
+        "county": "Hyde",
+        "centre_miles": 150.0
+      },
+      {
+        "county": "Camden",
+        "centre_miles": 152.0
+      },
+      {
+        "county": "Caldwell",
+        "centre_miles": 153.2
+      },
+      {
+        "county": "Cleveland",
+        "centre_miles": 158.5
+      },
+      {
+        "county": "Ashe",
+        "centre_miles": 158.5
+      },
+      {
+        "county": "Burke",
+        "centre_miles": 163.6
+      },
+      {
+        "county": "Currituck",
+        "centre_miles": 164.4
+      },
+      {
+        "county": "Watauga",
+        "centre_miles": 166.6
+      },
+      {
+        "county": "Dare",
+        "centre_miles": 169.8
+      },
+      {
+        "county": "Avery",
+        "centre_miles": 176.6
+      },
+      {
+        "county": "Rutherford",
+        "centre_miles": 177.7
+      },
+      {
+        "county": "McDowell",
+        "centre_miles": 183.0
+      },
+      {
+        "county": "Mitchell",
+        "centre_miles": 189.7
+      },
+      {
+        "county": "Polk",
+        "centre_miles": 193.0
+      },
+      {
+        "county": "Yancey",
+        "centre_miles": 197.2
+      },
+      {
+        "county": "Buncombe",
+        "centre_miles": 210.3
+      }
+    ]
+  },
+  "out_of_area_counties": [
+    "Henderson",
+    "Madison",
+    "Transylvania",
+    "Haywood",
+    "Jackson",
+    "Swain",
+    "Macon",
+    "Clay",
+    "Graham",
+    "Cherokee"
+  ],
+  "segment_order": [
+    "Business: Mid-size",
+    "Business: Large employer",
+    "K-12: Private & charter",
+    "Higher Education",
+    "Government: municipalities & counties",
+    "K-12: Public schools & districts",
+    "Senior Living"
+  ]
+}

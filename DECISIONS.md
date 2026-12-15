@@ -180,6 +180,13 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - The token is the environment variable `LEADS_TELEGRAM_BOT_TOKEN` (Telegram puts the token in the request URL, so it can't be a network secret). Messages go to the existing `TELEGRAM_OWNER_CHAT_ID`.
 - Tested 2026-12-15 from a separate session: getMe ok, one test message delivered. Neither value was printed.
 
+## D28. Work queue built for Zone 1 (Phase 0 step 7, 2026-12-15)
+- **147 work units** in the `Work Queue` tab (WQ-001 to WQ-147, priorities 2–148): 7 segments × 21 Zone 1 counties, in the owner's order (`docs/03-workflow.md`): mid-size businesses → largest employers → private & charter schools → colleges → municipalities and counties → public schools and districts → senior living. Within a segment, counties go nearest to Cary first: Wake, Durham, Chatham, Harnett, Orange, Johnston, Lee, Franklin, Granville, Alamance, Person, Vance, Nash, Wilson, Cumberland, Moore, Wayne, Caswell, Randolph, Sampson, Guilford. WQ-000 (the Brevo import, D19) stays first.
+- A county is in Zone 1 if any part of it (any ZIP area centre) is within 50 miles; each site is still zoned by its own address. Edge counties (Guilford, Randolph, Sampson, Caswell, Moore…) mostly fall in Zone 2.
+- Business units carry an estimate in `notes`: OSHA sites after the D22 rules and excluded types (e.g. Wake mid-size 655, Durham 172, Alamance 74; Wake large employers 66). Construction rows are still included; D23 is applied during research.
+- **Zone 2 (82 counties, 574 units) is not in the sheet yet.** The agent appends Zone 2 units from `config/zones.json` when the Zone 1 queue is done, so the sheet stays short. 10 western counties are out of area.
+- Files: `config/zones.json` (county lists and distances), `scripts/work_queue/` (how they were made).
+
 ---
 
 ## Open questions
