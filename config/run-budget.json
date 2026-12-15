@@ -1,0 +1,52 @@
+{
+  "_about": "Run limits and free email-check counters (D9, D16, D25). The research run reads this first and never goes past a limit. scripts/agent/email_check.py updates the counters; the run commits this file. Live balances from each service's free account API always win over these counters (if a counter says there is room but the live balance is 0, stop using that service).",
+  "run": {
+    "orgs_per_run": 15,
+    "max_run_minutes": 150,
+    "no_new_org_after_minutes": 120,
+    "max_web_actions_per_org": 25,
+    "service_check_max_searches": 4,
+    "max_sources_per_role": 3,
+    "min_hours_between_research_runs": 20,
+    "verify_backlog_first": true,
+    "failed_rows_requeue_max": 1,
+    "notes": "D9: 3 runs a week, 15 orgs each. Review usage after 2 weeks of live runs and change orgs_per_run or the schedule here (D9 / docs/03-workflow.md §7). A web action = one search or one page fetch."
+  },
+  "email_checks": {
+    "_policy": "D16: free tiers only, never paid. Check only inferred or guessed emails (never Published ones, never role addresses), in this priority: Tier A Primary DM → Tier A Secondary DM → Tier B Primary DM. Services are used in `order`; when one has no free allowance left, move to the next; when all are out, leave mailbox_check = 'Not checked' for next period.",
+    "order": ["reoon", "zerobounce", "hunter"],
+    "max_checks_per_run": 15,
+    "services": {
+      "reoon": {
+        "free_limit": "20 per day (daily credits) + 100 one-time instant credits",
+        "daily_limit": 20,
+        "keep_instant_credits": 0,
+        "used_today": 0,
+        "day": "",
+        "used_this_month": 0,
+        "month": "",
+        "key": "environment variable REOON_API_KEY (sent in the URL; never print it)"
+      },
+      "zerobounce": {
+        "free_limit": "100 per month",
+        "monthly_limit": 100,
+        "used_this_month": 0,
+        "month": "",
+        "key": "environment variable ZEROBOUNCE_API_KEY (sent in the URL; never print it)"
+      },
+      "hunter": {
+        "free_limit": "50 credits per month, shared: search 1 credit, verification 0.5; resets on the 15th",
+        "monthly_credits": 50,
+        "reset_day": 15,
+        "reserve_credits_for_search": 20,
+        "used_credits_this_period": 0,
+        "period_start": "",
+        "key": "network secret for api.hunter.io (injected by the proxy; the agent never sees it)"
+      }
+    }
+  },
+  "hunter_search": {
+    "_policy": "D3: Hunter domain/email search only for Tier A orgs whose Primary DM email could not be found or inferred. Shares the Hunter credits above.",
+    "max_searches_per_run": 3
+  }
+}

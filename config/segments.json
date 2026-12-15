@@ -1,0 +1,109 @@
+{
+  "_about": "How a Work Queue unit maps to a candidate source and loading method. Match a unit by its `source` column (prefix match, first match wins). URLs marked 'tested' were opened from the cloud container (docs/06-source-check.md); 'to confirm' ones are checked on first use and, if the URL moved, the run notes the new one in the Run Log and in this file.",
+  "unit_types": [
+    {
+      "key": "brevo_import",
+      "source_prefix": "Brevo sheet import",
+      "segment": "All",
+      "loader": "Sheet: Organizations rows with work_unit_id = WQ-000 and verification_status = Unverified, in sheet order (cursor = last org_id done).",
+      "what_to_do": "Verify, not discover (D19): confirm each imported person still holds the role (else Failed + find the replacement), set address/zone/size/segment/fit, research only the roles in missing_roles. School districts: the district stays a 'District office' row; principals become school-campus rows linked by parent_org_id (create the campus org row, move the contact to it). Rows flagged in import_flags are checked first for exclusion (health care, non-profit, staffing, outside NC).",
+      "cursor_format": "org_id of the last org finished"
+    },
+    {
+      "key": "business_mid",
+      "source_prefix": "OSHA ITA 2025 (20–249)",
+      "segment": "Business",
+      "business_size_class": "Mid-size",
+      "loader": "python3 scripts/agent/osha_candidates.py --county <County> --size mid --offset <cursor> --limit <n>",
+      "then": "When the OSHA list for the county is exhausted, add office-type businesses from the county's chamber of commerce directory (D21) only if the run still has room; those rows usually land in Needs review (no public headcount).",
+      "chamber_directories": {
+        "Wake": ["Cary Chamber (about 1,200 members, by category; docs/06 row 1b)", "Raleigh Chamber", "Morrisville Chamber", "Apex Chamber"],
+        "Durham": ["Greater Durham Chamber"],
+        "Orange": ["Chapel Hill-Carrboro Chamber"],
+        "_how": "URLs not confirmed yet: search '<chamber name> member directory'; record the directory URL here once found. Other counties: search '<County> County NC chamber of commerce member directory'. Public directory pages only: never log in, never bypass a bot wall."
+      },
+      "headcount_source": "public_list (OSHA ITA 2025 annual average employees at the site)",
+      "cursor_format": "osha:<offset> (position in the script's stable order), then chamber:<directory>:<last name done>"
+    },
+    {
+      "key": "business_large",
+      "source_prefix": "NC Commerce QCEW top 25",
+      "segment": "Business",
+      "business_size_class": "Large employer",
+      "loader": "1) python3 scripts/agent/osha_candidates.py --county <County> --size large (sites with 250+ staff). 2) NC Commerce QCEW Largest Employers for the county (d4.nccommerce.com, top 25, county-wide ranges; tested with browser automation): for each employer not already covered, find its sites in the county and each site's local staff.",
+      "headcount_source": "public_list for OSHA rows; company_statement or indirect for QCEW-only sites (QCEW ranges are county-wide, not per site)",
+      "cursor_format": "osha:<offset> then qcew:<rank done>"
+    },
+    {
+      "key": "k12_private_charter",
+      "source_prefix": "Private & charter",
+      "segment": "K-12 Education",
+      "loader": "Private: NC DNPE private school directory CSV (tested: 971 schools with administrator name + email; find the current download link on the DNPE 'NC private school directory' page). Charter: NCES CCD 2025–26 school file, NC charter schools (CHARTER_TEXT = Yes) in the county.",
+      "size": "Staff count from NCES CCD (teacher FTE) or the school site; enrollment → population_served (NCES Private School Survey 2023–24 for private schools).",
+      "cursor_format": "dnpe:<last school name done> then ccd_charter:<last NCES id done>"
+    },
+    {
+      "key": "higher_ed",
+      "source_prefix": "IPEDS",
+      "segment": "Higher Education",
+      "loader": "IPEDS HD2024 directory (https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip, tested): NC institutions in the county (COUNTYNM), with coordinates. Staff and enrollment from IPEDS HR/EF files or the college's fact book. NC Community College System list for campuses.",
+      "cursor_format": "ipeds:<last UNITID done>"
+    },
+    {
+      "key": "government",
+      "source_prefix": "Municipalities & counties",
+      "segment": "Government",
+      "loader": "The county government itself, then municipalities in the county from the UNC School of Government municipal dataset (to confirm the download). Also: python3 scripts/agent/osha_candidates.py --county <County> --gov lists state and local government sites with their OSHA headcount. Staff counts: town budget documents or the website.",
+      "cursor_format": "county_gov then sog:<last municipality done> then osha_gov:<offset>"
+    },
+    {
+      "key": "k12_public",
+      "source_prefix": "Public schools & districts",
+      "segment": "K-12 Education",
+      "loader": "NCES CCD 2025–26 (D24): the district (LEA) office row first (site_type District office), then each school in the county as a School campus row with parent_org_id = district org_id. Teacher FTE → local_staff (add an estimate for non-teaching staff only if a source gives it); enrollment → population_served. Principal, school nurse and district contacts from school and district websites.",
+      "cursor_format": "lea:<NCES LEAID> then school:<last NCESSCH done>"
+    },
+    {
+      "key": "senior_living",
+      "source_prefix": "DHSR adult care list",
+      "segment": "Senior Living",
+      "loader": "1) CMS nursing homes (tested): https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0 with conditions state = NC and countyparish = <County> (certified beds, average residents/day). 2) NC DHSR adult care home list PDF (tested; licensed beds + administrator name). Never the 2021 DHSR TXT file. Family care homes (2–6 beds) are below the size threshold.",
+      "size": "Staff from the facility site or job posts; beds/residents → population_served. A facility with 20+ staff is common at 50+ beds; record the staff source honestly (indirect estimate → Needs review).",
+      "cursor_format": "cms:<last CCN done> then dhsr:<last facility name done>"
+    }
+  ],
+  "naics_to_sub_segment": {
+    "_about": "Longest matching prefix wins. Sub-segment values must match the Lookups tab.",
+    "3254": "Life Sciences, Biotech & Pharma",
+    "5417": "Life Sciences, Biotech & Pharma",
+    "31": "Manufacturing",
+    "32": "Manufacturing",
+    "33": "Manufacturing",
+    "42": "Distribution & Warehousing",
+    "493": "Distribution & Warehousing",
+    "48": "Transportation & Logistics",
+    "49": "Transportation & Logistics",
+    "441": "Automotive",
+    "8111": "Automotive",
+    "44": "Retail",
+    "45": "Retail",
+    "5112": "Technology & Software",
+    "5182": "Technology & Software",
+    "5415": "Technology & Software",
+    "513": "Media & Telecom",
+    "51": "Media & Telecom",
+    "52": "Finance & Insurance",
+    "53": "Real Estate & Property Management",
+    "54": "Professional Services",
+    "23": "Construction & Trades",
+    "72": "Hospitality & Food Service",
+    "22": "Utilities & Energy",
+    "21": "Utilities & Energy",
+    "": "Other Business"
+  },
+  "excluded_types": {
+    "_about": "Disqualified as 'Excluded type' (D7). The check is on what the org IS, not on keywords alone; when unsure → Needs review with a note.",
+    "types": ["Hospital or health system (incl. its clinics and practices)", "Church or religious organization", "Non-profit (501(c)) organization", "Staffing or employment agency"],
+    "exceptions": "Public schools, colleges and government bodies are not 'non-profits' for this rule. Senior living facilities run by a non-profit operator: Needs review (owner to decide), note the operator."
+  }
+}

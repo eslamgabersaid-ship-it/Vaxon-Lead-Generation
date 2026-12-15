@@ -1,0 +1,108 @@
+{
+  "_about": "Job titles -> the 3 contact roles per segment (docs/02-requirements.md §3, DECISIONS D14). Each role lists title patterns in order of preference: take the first pattern that matches a real, sourced person. title_group values must match the Lookups tab. Lower-case, case-insensitive substring/regex patterns.",
+  "_rules": [
+    "Exactly 3 Contacts rows per Qualified org: Primary DM, Secondary DM, Influencer. An unfilled role keeps an empty row (full_name blank, email_status 'Not found', linkedin_search_url set).",
+    "One person fills one role only. If the same person is the only match for two roles, put them in the higher role and leave the other empty.",
+    "Prefer a person based at the site. For a branch/location row, a regional or corporate HR person is acceptable for Primary DM only if the evidence shows they cover this site; say so in verifier-visible evidence.",
+    "Never use a personal email, mobile or home number (data-model §2.2 'Never collected')."
+  ],
+  "segments": {
+    "Business": {
+      "Primary DM": {
+        "titles": ["chief human resources officer", "chro", "chief people officer", "vp,? (of )?(human resources|hr|people)", "vice president,? (of )?(human resources|hr|people)", "(director|head) of (human resources|hr|people)", "human resources director", "hr director", "people (and|&) culture director"],
+        "fallback_small_site": {"applies_when": "local_staff < 100 and no HR role found", "titles": ["owner", "president", "general manager", "plant manager", "site (leader|director|manager)", "operations manager", "office manager"], "title_group": "Owner/GM"},
+        "title_groups": ["CHRO", "HR Director/Manager"]
+      },
+      "Secondary DM": {
+        "titles": ["benefits (manager|director|specialist|administrator)", "total rewards", "hr manager", "human resources manager", "hr business partner", "hr generalist", "people operations manager"],
+        "title_groups": ["Benefits", "HR Director/Manager"]
+      },
+      "Influencer": {
+        "titles": ["wellness (coordinator|manager|director|program)", "occupational health", "ehs (manager|director)", "environmental,? health (and|&) safety", "safety (manager|director)", "facilities (manager|director)", "procurement", "purchasing (manager|director)", "vendor management"],
+        "title_groups": ["Wellness", "Occupational Health", "Facility Administrator", "Procurement"]
+      }
+    },
+    "K-12 Education": {
+      "Primary DM": {
+        "titles": ["head of school", "principal", "headmaster", "executive director", "school director", "superintendent"],
+        "district_office_titles": ["superintendent", "chief human resources officer", "(assistant |associate )?superintendent (of|for) human resources", "director of (human resources|hr)"],
+        "title_groups": ["Principal/Head of School", "HR Director/Manager"]
+      },
+      "Secondary DM": {
+        "titles": ["(director of )?(school )?operations", "business manager", "chief operating officer", "chief financial officer", "assistant principal", "dean of students"],
+        "district_office_titles": ["(director|coordinator) of (student )?health services", "benefits (manager|director)", "chief operations officer"],
+        "title_groups": ["School Operations", "Benefits"]
+      },
+      "Influencer": {
+        "titles": ["school nurse", "nurse", "health (services )?coordinator", "wellness coordinator"],
+        "district_office_titles": ["(lead|head) nurse", "school health (nurse )?(supervisor|coordinator)", "wellness coordinator", "purchasing (director|manager)"],
+        "title_groups": ["School Nurse", "Wellness", "Procurement"]
+      }
+    },
+    "Higher Education": {
+      "Primary DM": {
+        "titles": ["(director|executive director|head) of (student )?health services", "student health (center )?director", "campus health director", "university health services"],
+        "title_groups": ["University Health Services"]
+      },
+      "Secondary DM": {
+        "titles": ["(vice president|vp|dean|director) (of|for) student (affairs|life|services)", "(director|associate vice president|avp) of (human resources|benefits)", "benefits (manager|director)"],
+        "title_groups": ["Student Affairs", "HR Director/Manager", "Benefits"]
+      },
+      "Influencer": {
+        "titles": ["(wellness|health promotion|wellbeing) (coordinator|director|manager)", "employee wellness", "procurement", "purchasing (director|manager)"],
+        "title_groups": ["Wellness", "Procurement"]
+      }
+    },
+    "Senior Living": {
+      "Primary DM": {
+        "titles": ["administrator", "executive director", "licensed nursing home administrator", "community director"],
+        "title_groups": ["Senior Living Administrator"]
+      },
+      "Secondary DM": {
+        "titles": ["director of nursing", "don", "director of health services", "health and wellness director", "resident care (director|coordinator)", "special care coordinator"],
+        "title_groups": ["Other"]
+      },
+      "Influencer": {
+        "titles": ["(wellness|life enrichment|activities|activity) director", "assistant administrator", "regional (director|vice president) of operations", "infection preventionist", "staff development coordinator"],
+        "title_groups": ["Wellness", "Facility Administrator", "Other"]
+      }
+    },
+    "Government": {
+      "Primary DM": {
+        "titles": ["(director|chief) of (human resources|hr)", "human resources director", "hr director", "chief people officer"],
+        "fallback_small_site": {"applies_when": "local_staff < 100 and no HR role found", "titles": ["town manager", "city manager", "county manager", "town clerk", "finance director"], "title_group": "Owner/GM"},
+        "title_groups": ["HR Director/Manager"]
+      },
+      "Secondary DM": {
+        "titles": ["benefits (manager|administrator|coordinator|specialist)", "risk (manager|management)", "safety (and|&) risk", "hr manager", "human resources manager"],
+        "title_groups": ["Benefits", "HR Director/Manager"]
+      },
+      "Influencer": {
+        "titles": ["wellness (coordinator|manager|program)", "employee health", "purchasing (director|manager|agent)", "procurement"],
+        "title_groups": ["Wellness", "Procurement"]
+      }
+    }
+  },
+  "title_group_lookup": {
+    "_about": "Map a published job title to a title_group (Lookups). First match wins.",
+    "order": [
+      ["chief human resources officer|chro|chief people officer", "CHRO"],
+      ["benefit|total rewards", "Benefits"],
+      ["wellness|wellbeing|health promotion", "Wellness"],
+      ["occupational health|ehs|environmental,? health|safety", "Occupational Health"],
+      ["school nurse|\\bnurse\\b", "School Nurse"],
+      ["head of school|principal|headmaster", "Principal/Head of School"],
+      ["school operations|business manager", "School Operations"],
+      ["health services|student health|campus health", "University Health Services"],
+      ["student affairs|student life|dean of students", "Student Affairs"],
+      ["nursing home administrator|executive director|administrator", "Senior Living Administrator"],
+      ["facilit", "Facility Administrator"],
+      ["procurement|purchasing|vendor", "Procurement"],
+      ["owner|president|general manager|plant manager|town manager|city manager|county manager", "Owner/GM"],
+      ["human resources|\\bhr\\b|people", "HR Director/Manager"]
+    ],
+    "default": "Other",
+    "note": "'administrator' maps to Senior Living Administrator only in the Senior Living segment; elsewhere use Facility Administrator or Other."
+  },
+  "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords={name_or_title}+{org_name} (link only, never opened by the agent; D3)"
+}

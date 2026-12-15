@@ -1,0 +1,76 @@
+{
+  "_about": "Scores from docs/04-data-model.md §3 (approved D13, D14, D15). scripts/agent/score.py applies these. Weights are a starting point, tuned from the owner's weekly decisions.",
+  "fit_score": {
+    "max": 100,
+    "local_staff_band": {
+      "max": 35,
+      "points": {"20–49": 8, "50–99": 15, "100–249": 22, "250–499": 28, "500–999": 32, "1,000+": 35},
+      "note": "Doc gives the ends (20–49 → 8, 1,000+ → 35); the middle steps are interpolated. Unknown staff → 0."
+    },
+    "distance": {
+      "max": 20,
+      "bands_miles": [[10, 20], [25, 17], [50, 13], [100, 9], [150, 7], [200, 5]],
+      "note": "[up to miles, points]. Zone 1 near Cary → 20, Zone 2 far → 5. Over 200 → out of area."
+    },
+    "vaccination_service_status": {
+      "max": 20,
+      "points": {
+        "Past on-site clinic, provider unknown": 20,
+        "Competitor provider": 20,
+        "Pharmacy partner": 20,
+        "None found": 12,
+        "Health department": 10,
+        "In-house": 3,
+        "Not checked": 0
+      }
+    },
+    "extra_population": {
+      "max": 15,
+      "applies_to": "population_served: students (schools, colleges) or residents/licensed beds (senior living)",
+      "bands": [[1, 5], [100, 8], [300, 11], [1000, 13], [3000, 15]],
+      "note": "[at least N people, points]. Blank or 0 → 0. Businesses → 0."
+    },
+    "buying_signals": {
+      "max": 10,
+      "per_signal": 4,
+      "examples": ["wellness program", "benefits or health fair", "new site or expansion", "hiring growth", "employee health page", "onsite clinic mentioned for other services"],
+      "note": "4 points per distinct sourced signal in `signals`, capped at 10."
+    }
+  },
+  "contact_confidence": {
+    "max": 100,
+    "person_role": {"max": 40, "points": {"2+ sources": 40, "1 recent source (< 12 months)": 25, "1 older/undated source": 10, "Unconfirmed": 0}},
+    "email": {
+      "max": 35,
+      "mailbox_override": {"Deliverable": 35, "Undeliverable": 0, "Bounced": 0},
+      "by_status": {
+        "Published": 35,
+        "Pattern inferred (confirmed pattern)": 20,
+        "Pattern guessed": 10,
+        "From prior list (unverified)": 10,
+        "Not found": 0
+      },
+      "role_address": 8,
+      "no_mx_or_syntax_error": 0,
+      "note": "Mailbox Deliverable → 35 and Undeliverable/Bounced → 0 whatever the source. Catch-all leaves the by_status points. Pattern inferred/guessed need email_check = 'MX ok', else 0. A role address (hr@) gets 8 unless Published named. 'From prior list (unverified)' = 10 is an assumption for imported Brevo emails (not in the doc): treat like a guess until re-found or checked."
+    },
+    "phone": {"max": 15, "points": {"Direct line": 15, "Main line + extension": 10, "Main line only": 5, "Not found": 0}},
+    "freshness": {"max": 10, "months": [[6, 10], [12, 6]], "older_or_undated": 2},
+    "verifier_override": {"Failed": 0, "Corrected": "recompute from corrected data"},
+    "bands": {"High": 70, "Medium": 40, "Low": 0}
+  },
+  "org_confidence": {
+    "max": 100,
+    "contacts": {"max": 70, "role_weights": {"Primary DM": 0.5, "Secondary DM": 0.3, "Influencer": 0.2}, "note": "0.7 × weighted contact scores; missing role = 0"},
+    "headcount_evidence": {"max": 15, "points": {"public_list": 15, "registry": 15, "company_statement": 10, "indirect": 5, "none": 0}, "note": "public_list = OSHA ITA, NC Commerce, IPEDS, NCES, CMS, DHSR. indirect = job posts, estimates."},
+    "address": {"max": 10, "points": {"exact": 10, "approximate": 5, "none": 0}, "note": "exact = Census geocoder address match; approximate = street/ZIP-level or ZIP centre."},
+    "service_checked": {"max": 5, "points": {"checked": 5, "not_checked": 0}}
+  },
+  "tier": {
+    "A": {"fit_min": 70, "org_confidence_min": 60},
+    "B": {"fit_min": 50},
+    "C": "everything else that is Qualified or Needs review"
+  },
+  "size_bands": [[20, 49, "20–49"], [50, 99, "50–99"], [100, 249, "100–249"], [250, 499, "250–499"], [500, 999, "500–999"], [1000, null, "1,000+"]],
+  "business_size_class": {"Mid-size": [20, 249], "Large employer": [250, null]}
+}

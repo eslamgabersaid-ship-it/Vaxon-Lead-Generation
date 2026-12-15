@@ -1,0 +1,36 @@
+{
+  "_about": "Name patterns for the D22 rules, used by scripts/agent/osha_candidates.py to drop candidates before research. The Sheet's Suppression tab is the master list: the agent always checks a candidate against it too (org name, domain, email). When research finds a new pharmacy chain, add it to the Suppression tab (reason Competitor, added_by 'Lead agent') AND here, in the same run.",
+  "pharmacy_chains": {
+    "reason": "Competitor",
+    "disqualify_reason": "Competitor",
+    "patterns": ["\\bCVS\\b", "WALGREEN", "WAL ?-?MART", "SAM'?S CLUB", "HARRIS TEETER", "PUBLIX", "KROGER", "COSTCO", "\\bTARGET\\b"]
+  },
+  "owner_request": {
+    "reason": "Owner request",
+    "disqualify_reason": "Excluded type",
+    "patterns": ["\\bUPS\\b", "UNITED PARCEL", "MARKEN"]
+  },
+  "competitors": {
+    "reason": "Competitor",
+    "disqualify_reason": "Competitor",
+    "patterns": ["JOSEF'?S PHARMACY", "SOUTHERN VILLAGE PHARMACY", "WAKEMED", "AFC URGENT CARE", "CONCENTRA", "PASSPORT HEALTH", "RAMP HEALTH", "\\bNOVIR\\b", "BLUEHIVE", "MOBILE HEALTH"]
+  },
+  "excluded_naics_prefixes": {
+    "622": "Hospital (Excluded type)",
+    "624": "Social assistance, mostly non-profits (Excluded type)",
+    "813": "Religious, civic and non-profit organizations (Excluded type)",
+    "5613": "Employment and staffing services (Excluded type)",
+    "4461": "Pharmacy (Competitor, D22)",
+    "456110": "Pharmacy (Competitor, D22)"
+  },
+  "other_segment_naics_prefixes": {
+    "623": "Senior Living (nursing and residential care): researched in the Senior Living units, not as a business",
+    "611": "Education: researched in the K-12 or Higher Education units",
+    "92": "Public administration: researched in the Government units"
+  },
+  "retail_chain_rule": "NAICS 44–45 with 3 or more sites of the same company in the NC OSHA data → skipped at every site (D22).",
+  "needs_check_naics_prefixes": {
+    "621": "Ambulatory health care: qualify only if not part of a hospital or health system (excluded type); otherwise Disqualified / Excluded type",
+    "23": "Construction: D23, fixed office or yard with 20+ (Zone 2: 100+) staff based there only"
+  }
+}
