@@ -108,6 +108,22 @@ The owner asked whether the agent can test each email's validity.
 ## D17. Plan approved (owner, 2026-12-14)
 The owner approved the full plan: `docs/03-workflow.md`, `docs/04-data-model.md` (categories, Sheet tabs, contact fields, fit and confidence scores), the run schedule (D9) and the free-tier mailbox checks (D16). Phase 0 starts; see `docs/05-phase0-plan.md`.
 
+## D18. Owner's contact sheet reviewed (2026-12-14)
+The owner shared "Marketing Prospects (Brevo)" (spreadsheet ID `17AfL53r6hxuNnVDAXlUpokqDmf5jOcNT3AJrk27M0CI`) for Phase 0 step 1.
+- **What it is:** a list of people already loaded into Brevo for outreach, not a customer list. Tabs: `HR Managers` (about 460 rows, Brevo import format: email, first, last, landline), `School Principals` (about 290, mostly Wake, Durham, Guilford and Chapel Hill-Carrboro schools), `Seamless AI` (about 107, with title and company), `Fiverr Last Contacts` (211, with title, company, domain, city; all marked "Safe to Send"), `Sheet2` (63 WCPSS rows, also in `School Principals`).
+- **Use for de-duplication:** every email in it, and its domain, is checked before research; a contact already in it isn't added again. It has no customer flag, deal stage or reply status, so **existing customers still need another source** (open question Q20).
+- **Data issues seen (not fixed; the sheet is read-only for the agent):** repeated rows within and across tabs; some personal addresses (outlook.com, cox.net, me.com, earthlink.net…); a few out-of-area rows (UK, South Carolina); mobile numbers in the Seamless tab (the agent never collects mobiles); some names that don't match their email.
+
+## D19. Brevo contacts imported into the new lead database (owner, 2026-12-15)
+Owner's answer to Q21: **verify the existing contacts, add the missing roles, and keep everything in the new sheet.**
+- Created **[VaxOn Lead Database](https://docs.google.com/spreadsheets/d/1gYGybe0I-3AAH3H4XMJ6hptjWYffCGtPaFvPsoQG-Jc/edit)** (ID `1gYGybe0I-3AAH3H4XMJ6hptjWYffCGtPaFvPsoQG-Jc`) with the 8 tabs of `docs/04-data-model.md` (Phase 0 step 5).
+- Imported the Brevo sheet (D18): 5 tabs → **724 unique contacts** (de-duplicated by email) at **347 organizations** (grouped by email domain; school principals grouped under their district). Sorted: organizations by segment then name; contacts by organization, role, last name.
+- Every imported row is `Unverified`, `fit_status = Needs review`, `previously_contacted = Yes`, and belongs to work unit `WQ-000` (priority 1). Nothing was researched on the web yet.
+- Applied the data rules on import: personal emails (8) and mobile/non-US numbers were **not** imported; the row says so in `import_flags`. Fiverr's "Safe to Send" became `mailbox_check = Deliverable` (source noted). Roles were guessed from job titles (or the tab name when there was no title) and stay `Unconfirmed`.
+- `import_flags` marks rows to check: possible excluded types (health care, non-profit, staffing), possibly outside NC, names that don't match the email, and org names taken from the email domain.
+- **What the agent does with `WQ-000`:** confirm each person still holds the role (or mark `Failed` and replace them), set zone/size/fit, split districts into school campuses (Wake County alone has 169 principals), then research only the roles shown in `missing_roles`.
+- Import scripts are kept in `scripts/brevo_import/` so the import can be repeated.
+
 ## D20. Source check results (2026-12-14)
 Full results: `docs/06-source-check.md`. Changes to D2:
 - **Mid-size businesses:** no free public list has per-site staff. Use **Data Axle Reference Solutions via NC LIVE** (free with the owner's library card), **exported by the owner by hand** if its terms allow. Chamber directories are the fallback.
@@ -152,6 +168,6 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 ---
 
 ## Open questions
-- None right now.
+- **Q20.** Where is the list of existing customers (and any opt-outs) to load into `Suppression`? The Brevo sheet (D18) only lists prospects.
 
-Answered: Q1–Q26 (D7, D10, D13, D16, D17, D21–D25).
+Answered: Q1–Q19, Q21–Q26 (D7, D10, D13, D16, D17, D19, D21–D25).
