@@ -49,8 +49,8 @@ Headcount is the site's 2025 annual average, reported by the employer to OSHA. T
 | Service | Free allowance (as found) | Condition | Status |
 |---|---|---|---|
 | ZeroBounce | 100 verifications/month | Sign up with a **business email domain** (a vaxonus.com address qualifies); buying any credits ends the free status | Official pages |
-| Hunter | 50 credits/month (a verification = 0.5 credit, so about 100 checks; shared with email searches) | Free account | Third-party pages; confirm at sign-up |
-| Verifalia | 25 credits/day | Free account | Official page |
+| Hunter | 50 credits/month (a verification = 0.5 credit, so about 100 checks; shared with email searches) | Free account | **Confirmed 2026-12-15** from the account API; resets on the 15th |
+| Verifalia | 25 credits/day | Free account | Official page. **Skipped for now** (sign-up failed, 2026-12-15) |
 | Reoon | Up to 600/month (claimed) | Free account | Third-party; confirm at sign-up |
 
 That totals roughly **800–1,500 free checks a month**, well above the need. About 180 orgs/month × the inferred emails of Tier A primary and secondary contacts is a few hundred at most. The agent uses services in a fixed order and keeps a per-service monthly counter (D16).
