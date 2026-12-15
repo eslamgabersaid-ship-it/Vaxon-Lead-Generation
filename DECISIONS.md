@@ -135,10 +135,14 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - A construction company counts only at a **fixed office or yard with at least 20 employees based there** (Zone 2 still needs 100+). Project sites, job-site trailers, road and building projects, and crews that only work at clients' sites are skipped as `Excluded type`.
 - Applies to all construction rows (NAICS 23: 259 Zone 1 mid-size rows in the 2025 OSHA data). Few are named as projects (e.g. three Lane Construction highway jobs on I-440, I-540 and I-40), so the agent checks each firm: the address must be the company's own office or yard, and the staff count must be for people based there. OSHA's count can include field crews reporting to that office, so the agent confirms from the company site, job posts or similar before the row goes past *Needs review*.
 
+## D22. Public schools from NCES, not EDDIE (owner answer to Q21, 2026-12-15)
+- No manual EDDIE export. Public schools and districts come from the **NCES Common Core of Data (CCD)** files (2025–26 is listed; nces.ed.gov is reachable from the cloud container). They give name, address, district, enrollment and teacher FTE for every public and charter school.
+- CCD has no principal or staff names, so the agent finds the principal, school nurse and district contacts on school and district websites. Expect more research per school and lower contact confidence than EDDIE would have given.
+- Public schools come sixth in the work order, so this doesn't slow the first runs.
+
 ---
 
 ## Open questions
-- **Q21 Manual exports.** OK to download the EDDIE public-school CSV once by hand? (The yearly OSHA file is already agreed: the owner puts it in Drive.)
 - **Q22 Email-check sign-ups.** OK to sign up for the free tiers with a vaxonus.com address (keys go into the cloud environment, never in chat)?
 
-Answered: Q1–Q20, Q23, Q24 (D7, D10, D13, D16, D17, D19, D20, D21).
+Answered: Q1–Q21, Q23, Q24 (D7, D10, D13, D16, D17, D19–D22).
