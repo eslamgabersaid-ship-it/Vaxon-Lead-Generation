@@ -123,12 +123,14 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - **Primary list: OSHA ITA establishment data** (Form 300A summaries). Free federal CSV with each site's address, NAICS and annual average employees. It covers sites with 20–249 staff in OSHA's listed industries (manufacturing, construction, wholesale, warehousing, health care and others) and all sites with 250+.
 - **Office-type businesses** (finance, tech, professional services), which OSHA mostly misses: chamber directories plus per-company research. These rows land in *Needs review* more often.
 - **Size cross-check:** DOL Form 5500 participant counts (company-wide). Optional: Apollo's free tier, by hand (D3).
-- Still to test: downloading the OSHA and Form 5500 files. osha.gov and dol.gov blocked plain downloads from this cloud container; if a scheduled run can't fetch them either, the owner downloads the OSHA file once a year in a browser.
+- **Tested (2026-12-15):** the owner downloads the OSHA file once a year to Drive (osha.gov blocks the cloud container). 2025 data gives **2,089 Zone 1 sites with 20–249 staff**, about 795 of them local, fixed-site and not excluded; about 906 are chain branches and 259 construction. Results: `docs/06-source-check.md` §1a. Form 5500 is not tested yet (dol.gov blocks the container too).
 
 ---
 
 ## Open questions
-- **Q21 Manual exports.** OK to download the EDDIE public-school CSV once by hand, and the yearly OSHA ITA file if the agent can't fetch it?
+- **Q21 Manual exports.** OK to download the EDDIE public-school CSV once by hand? (The yearly OSHA file is already agreed: the owner puts it in Drive.)
+- **Q23 Chain branches.** About 906 of the Zone 1 mid-size OSHA rows are branches of chains (Food Lion, Lowe's, Target…), where flu-clinic decisions are usually made at headquarters. Research them as separate leads, as one lead per company (contact at headquarters), or skip them?
+- **Q24 Construction sites.** 259 rows are construction companies or project sites whose crews move around. Keep them, or only keep those with a fixed yard or office?
 - **Q22 Email-check sign-ups.** OK to sign up for the free tiers with a vaxonus.com address (keys go into the cloud environment, never in chat)?
 
 Answered: Q1–Q20 (D7, D10, D13, D16, D17, D19).

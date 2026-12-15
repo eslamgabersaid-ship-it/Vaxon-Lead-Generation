@@ -9,7 +9,7 @@ Each source was opened from the cloud environment the agent will run in. **Teste
 | 1 | **Mid-size businesses** (20–249) | **Data Axle Reference Solutions** via NC LIVE (free with a NC public library card + PIN) | Found, **owner must test** | Business listings by county and industry (NAICS); Data Axle records usually include an employee count per location | Login is personal (library card), so the cloud agent **can't** use it. The owner exports lists by hand per county and size band (export caps per session apply), and the agent researches from those files. **Check its terms allow this business use before relying on it.** |
 | 1b | Mid-size businesses (backup) | Chamber of commerce directories (e.g. Cary Chamber, ~1,200 members, by category) | Found | Names, addresses, phones, categories | No staff counts: headcount comes from the company site, job posts or LinkedIn company size (seen by hand), so more rows land in *Needs review* |
 | 1c | — | NC Commerce AccessNC business search (Data Axle) | **Ruled out** (2026-12-15) | Same Data Axle data, with an employee-size filter (20–49, 50–99, 100–249) | **50 records per search**, and its terms allow only internal or personal **non-commercial** use. Prospecting is commercial, so it isn't used |
-| 1d | **Mid-size businesses** (new primary, 2026-12-15) | **OSHA Injury Tracking Application (ITA) data**: Form 300A summaries by establishment (osha.gov/Establishment-Specific-Injury-and-Illness-Data) | Found; **download not yet tested** (osha.gov blocks automated requests from the cloud container) | Per site: company and site name, street address, NAICS, **annual average employees at that site**, total hours worked. Federal public data, free, CSV | Only sites that must file: **20–249 staff in OSHA's listed industries** (Appendix A: e.g. manufacturing, construction, utilities, wholesale, warehousing and transport, some retail, health care) and **all sites with 250+**. Office-type businesses (finance, tech, professional services) are mostly missing. Not every required site files. Annual (2025 data posted 2026) |
+| 1d | **Mid-size businesses** (new primary, 2026-12-15) | **OSHA Injury Tracking Application (ITA) data**: Form 300A summaries by establishment (osha.gov/Establishment-Specific-Injury-and-Illness-Data) | **Tested 2026-12-15:** owner downloaded the 2025 summary file (88 MB CSV, through 08-31-2026) to Drive; the agent reads it from there. osha.gov blocks automated requests from the cloud container | Per site: company and site name, street address, NAICS, **annual average employees at that site**, total hours worked. Federal public data, free, CSV | Only sites that must file: **20–249 staff in OSHA's listed industries** (Appendix A: e.g. manufacturing, construction, utilities, wholesale, warehousing and transport, some retail, health care) and **all sites with 250+**. Office-type businesses (finance, tech, professional services) are mostly missing. Not every required site files. Annual (2025 data posted 2026) |
 | 1e | Mid-size businesses (cross-check) | DOL **Form 5500** datasets (employee benefit plan filings) | Found; download not yet tested (same bot block) | Plan sponsor name, address, EIN, **plan participant counts**, plan administrator | Counts are **company-wide**, not per site. Good for confirming size and that the company offers health benefits |
 | 1f | Mid-size businesses (office-type gap) | Apollo free tier company search, used **by hand** within free credits (D3) | Not tested | Company search by location and headcount band | Headcount is **company-wide** (fits single-site local companies). Free credits are limited |
 | 2 | **Largest employers** (250+) | NC Commerce **QCEW Largest Employers** (d4.nccommerce.com) | **Tested:** works with browser automation; Wake County 2026 Q2 returned 25 rows (name, industry, public/private, employment range) | **Top 25 per county**, quarterly | Employment is **county-wide per employer, not per site** (e.g. Walmart "1000+" covers all Wake stores). Each site's local staff still needs research. Some entries are excluded types (hospitals, YMCA), which the rules filter out. |
@@ -21,6 +21,28 @@ Each source was opened from the cloud environment the agent will run in. **Teste
 | 7 | **Senior living: assisted living / adult care homes** | NC DHHS DHSR **adult care home list (PDF, as of 03/2026)** | **Tested:** text extracts cleanly | Name, **licensed beds**, address, phone, **administrator name + title**, star rating | Monthly PDF; no spreadsheet version. Family care homes (2–6 beds) are listed separately and fall below the size threshold |
 | 7b | **Senior living: nursing homes / skilled nursing** | **CMS Provider Data** (nursing homes, updated 2026-11-01) | **Tested:** NC query works through the free API | Name, address, phone, county, **certified beds, average residents/day**, ownership | No administrator name. **Don't use** the DHSR nursing home TXT: it's from **2021**. The current DHSR PDF has garbled text |
 | — | All segments | **US Census Geocoder** | Found (official docs) | Address → coordinates, free, no key | Up to 10,000 addresses per batch |
+
+## 1a. OSHA ITA test results (2026-12-15)
+
+File: `ITA_300A_Summary_Data_2025_through_08-31-2026.csv` (2025 data). Zone from the straight-line distance between the ZIP's centre and Cary 27511 (a real address geocode can move sites near the 50-mile line, e.g. Fayetteville).
+
+| | Count |
+|---|---|
+| NC establishments | 14,225 (402 with a ZIP that doesn't match a Census ZIP area) |
+| Zone 1, any size | 3,553 |
+| **Zone 1, 20–249 staff** | **2,089** (Wake 991, Durham 250, Alamance 116, Johnston 103, Orange 83, Cumberland 83, Chatham 61, Lee 56, Harnett 54…) |
+| Zone 2, 100–249 staff | 1,552 |
+| Zone 1, 250+ staff (adds to the largest-employer list) | 290 |
+
+What the 2,089 Zone 1 mid-size rows are:
+- **By industry:** retail 496, manufacturing 291, construction 259, transport and warehousing 217, health care and social 196, wholesale 133, admin services 107, hotels and food 105, others under 50 each. Finance (2), professional services (31) and information (13) barely appear, as expected.
+- **Chain branches: about 906** are sites of a company with 3+ sites in Zone 1 (Food Lion 131, Harris Teeter 94, Greystar 27, Lowe's 24, Target 16…). Flu-clinic decisions for these are usually made at headquarters. **Harris Teeter is a competitor** (suppressed).
+- **Construction: 259.** Many are project offices or crews that move between job sites.
+- **Excluded or other segment: 163** (nursing homes 135 → senior living segment; hospitals 13; social assistance 13; staffing 2).
+- **Government sites: 148** (`establishment_type` 2 = state, 3 = local). Useful for the municipalities segment.
+- **Local, fixed-site, non-chain, non-excluded, non-construction: about 795** (Wake 346, Durham 105, Alamance 60, Johnston 38, Lee 30). This is the core mid-size list, e.g. Americold (Benson), Americhem (Liberty), Liquidia (Morrisville), Hilton Garden Inn Crabtree.
+
+Headcount is the site's 2025 annual average, reported by the employer to OSHA. The agent still checks that the site is open and the company isn't excluded; per-site headcounts are spot-checked in the Phase 0 test set.
 
 ## 2. Free email-check tiers (for D16)
 
