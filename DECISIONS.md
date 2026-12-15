@@ -165,9 +165,17 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
   - **ZeroBounce and Reoon:** their APIs take the key only in the request URL, which network secrets can't fill in. The owner adds them in the cloud environment's settings as the variables `ZEROBOUNCE_API_KEY` and `REOON_API_KEY`; the agent reads them from there and never prints them. Both were added and **tested on 2026-12-15** with the free balance calls: **ZeroBounce** key valid, 100 credits; **Reoon** key active, 20 daily credits (about 600 a month) plus 100 instant credits.
   - **Verifalia: skipped for now** (sign-up kept failing). Without it the free total is about 100 (ZeroBounce) + up to 100 (Hunter) + up to 600 (Reoon) checks a month, still above the few hundred needed.
 
+## D26. Existing customers loaded into Suppression (owner answer to Q20, 2026-12-15)
+- Source: the owner's "Existing customers list" sheet (ID `1CsADT-pnA9parXnE3symWqvfA70nzvC8NyMcY8feus8`): 28 rows, **25 unique customers** (Carolina Country Club and Momentec Brands were repeated). Each is in the `Suppression` tab as `Org name` / `Existing customer`, with its address in a new `notes` column.
+- **No opt-out list exists yet.** Opt-outs are added to `Suppression` when they happen (reason `Opted out`).
+- Also added under D22: the pharmacy chains (CVS, Walgreens, Walmart, Sam's Club, Harris Teeter, Publix, Kroger, Costco, Target) as `Competitor`, and UPS and Marken as `Owner request`.
+- **Matches with the imported Brevo organizations (D19):** Apex Tool Group, now `Disqualified` / `Existing customer` in `Organizations`. Possible match, left for review: "Torchlight / TMSA public charter school (check)" (tmsapcs.org) may be the TMSA Cary or Greensboro customer.
+- Abbreviated names match poorly: **BISM, JHA, JLD and JLR** need their full names (JLD and JLR may be the Jaguar Land Rover dealers at those addresses, unconfirmed). The agent adds each customer's web domain as it finds them.
+- Still to load for Phase 0 step 6: the competitor list from the LinkedIn agent's `competitor-intelligence.md`.
+
 ---
 
 ## Open questions
-- **Q20.** Where is the list of existing customers (and any opt-outs) to load into `Suppression`? The Brevo sheet (D18) only lists prospects.
+- **Q27.** What are the full names of the customers listed as BISM, JHA, JLD and JLR? Is the "TMSA" charter school in the Brevo import (tmsapcs.org) the same as your TMSA customers?
 
-Answered: Q1–Q19, Q21–Q26 (D7, D10, D13, D16, D17, D19, D21–D25).
+Answered: Q1–Q26 (D7, D10, D13, D16, D17, D19, D21–D26).

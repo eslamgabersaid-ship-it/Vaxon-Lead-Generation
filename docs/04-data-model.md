@@ -195,7 +195,7 @@ approved_at · org_id · org_name · segment · sub_segment · city · county ·
 work_unit_id · priority · zone · segment · business_size_class · county · source (which list it starts from) · status (Pending / In progress / Done / Paused) · orgs_found · orgs_qualified · cursor (where to resume) · started_at · finished_at
 
 ### 2.6 `Suppression`
-value · type (Domain / Org name / Email) · reason (Competitor / Existing customer / Opted out / Owner request) · added_by · added_at
+value · type (Domain / Org name / Email) · reason (Competitor / Existing customer / Opted out / Owner request) · added_by · added_at · notes (e.g. the customer's address)
 
 ### 2.7 `Run Log`
 run_id · started_at · finished_at · work_unit_id · orgs_processed · qualified · contacts_found · verified · corrected · failed · errors · stopped_reason (Done / Org limit / Usage limit / Error) · notes
