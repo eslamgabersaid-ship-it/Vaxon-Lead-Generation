@@ -108,7 +108,7 @@ The owner asked whether the agent can test each email's validity.
 ## D17. Plan approved (owner, 2026-12-14)
 The owner approved the full plan: `docs/03-workflow.md`, `docs/04-data-model.md` (categories, Sheet tabs, contact fields, fit and confidence scores), the run schedule (D9) and the free-tier mailbox checks (D16). Phase 0 starts; see `docs/05-phase0-plan.md`.
 
-## D18. Source check results (2026-12-14)
+## D20. Source check results (2026-12-14)
 Full results: `docs/06-source-check.md`. Changes to D2:
 - **Mid-size businesses:** no free public list has per-site staff. Use **Data Axle Reference Solutions via NC LIVE** (free with the owner's library card), **exported by the owner by hand** if its terms allow. Chamber directories are the fallback.
 - **Largest employers:** the NC Commerce QCEW tool works through browser automation (top 25 per county, county-wide ranges). The agent still researches each site's local staff.
@@ -117,30 +117,30 @@ Full results: `docs/06-source-check.md`. Changes to D2:
 - **Colleges:** IPEDS. **Municipalities:** the UNC School of Government dataset.
 - **Email checks:** ZeroBounce (100/mo, business domain), Hunter (~100 checks/mo), Verifalia (25/day), Reoon (claimed 600/mo), all confirmed at sign-up.
 
-## D19. Mid-size businesses without Data Axle (owner answer to Q20, 2026-12-15)
-The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the mid-size line of D18 (details: `docs/06-source-check.md` rows 1c–1f):
+## D21. Mid-size businesses without Data Axle (owner answer to Q22, 2026-12-15)
+The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the mid-size line of D20 (details: `docs/06-source-check.md` rows 1c–1f):
 - **AccessNC is not used:** its terms allow only non-commercial use.
 - **Primary list: OSHA ITA establishment data** (Form 300A summaries). Free federal CSV with each site's address, NAICS and annual average employees. It covers sites with 20–249 staff in OSHA's listed industries (manufacturing, construction, wholesale, warehousing, health care and others) and all sites with 250+.
 - **Office-type businesses** (finance, tech, professional services), which OSHA mostly misses: chamber directories plus per-company research. These rows land in *Needs review* more often.
 - **Size cross-check:** DOL Form 5500 participant counts (company-wide). Optional: Apollo's free tier, by hand (D3).
 - **Tested (2026-12-15):** the owner downloads the OSHA file once a year to Drive (osha.gov blocks the cloud container). 2025 data gives **2,089 Zone 1 sites with 20–249 staff**, about 795 of them local, fixed-site and not excluded; about 906 are chain branches and 259 construction. Results: `docs/06-source-check.md` §1a. Form 5500 is not tested yet (dol.gov blocks the container too).
 
-## D20. Skip chain stores and pharmacy chains (owner answer to Q23, 2026-12-15)
+## D22. Skip chain stores and pharmacy chains (owner answer to Q25, 2026-12-15)
 - **Chain stores are skipped:** a retail business (NAICS 44–45) with 3 or more locations is not researched, at any of its sites. In the 2025 OSHA data this removes **440 Zone 1 sites from 31 chains** (Food Lion, Harris Teeter, Lowe's, Lowes Foods, Target, Publix, Tractor Supply, Kohl's, Walmart…).
 - **Pharmacy chains are suppressed outright:** any company that runs a pharmacy in **any** of its locations (in or out of NC) is treated like a competitor, whatever its size or number of sites. Its sites are disqualified as `Competitor` and never contacted. Known examples: CVS, Walgreens, Walmart and Sam's Club, Harris Teeter, Publix, Kroger, Costco, and Target (CVS pharmacies inside). The agent keeps the list in `config/suppression` and adds a company when its research finds a pharmacy.
 - **UPS is suppressed** (owner, 2026-12-15): every UPS site in any zone and at any size, including subsidiaries such as Marken. This removes 8 Zone 1 mid-size sites (Cary, Durham, Morrisville, Raleigh airport, Chapel Hill, Goldsboro, and two Marken offices in Durham), plus any larger UPS sites.
 - **Other multi-site employers that aren't stores** (e.g. Duke Energy, Sodexo, Greystar, Martin Marietta): **each location is a separate lead, but only if it has its own employees on site**, and each must meet its zone's staff minimum on its own (Zone 1: 20+, Zone 2: 100+). OSHA rows already give each site's headcount. For sites from other sources, the agent confirms that staff work there; locations with no staff of their own (e.g. unstaffed substations, properties managed from elsewhere) are skipped as `Too small`.
 
-## D21. Construction firms: fixed offices with 20+ staff only (owner answer to Q24, 2026-12-15)
+## D23. Construction firms: fixed offices with 20+ staff only (owner answer to Q26, 2026-12-15)
 - A construction company counts only at a **fixed office or yard with at least 20 employees based there** (Zone 2 still needs 100+). Project sites, job-site trailers, road and building projects, and crews that only work at clients' sites are skipped as `Excluded type`.
 - Applies to all construction rows (NAICS 23: 259 Zone 1 mid-size rows in the 2025 OSHA data). Few are named as projects (e.g. three Lane Construction highway jobs on I-440, I-540 and I-40), so the agent checks each firm: the address must be the company's own office or yard, and the staff count must be for people based there. OSHA's count can include field crews reporting to that office, so the agent confirms from the company site, job posts or similar before the row goes past *Needs review*.
 
-## D22. Public schools from NCES, not EDDIE (owner answer to Q21, 2026-12-15)
+## D24. Public schools from NCES, not EDDIE (owner answer to Q23, 2026-12-15)
 - No manual EDDIE export. Public schools and districts come from the **NCES Common Core of Data (CCD)** files (2025–26 is listed; nces.ed.gov is reachable from the cloud container). They give name, address, district, enrollment and teacher FTE for every public and charter school.
 - CCD has no principal or staff names, so the agent finds the principal, school nurse and district contacts on school and district websites. Expect more research per school and lower contact confidence than EDDIE would have given.
 - Public schools come sixth in the work order, so this doesn't slow the first runs.
 
-## D23. Email-check sign-ups approved (owner answer to Q22, 2026-12-15)
+## D25. Email-check sign-ups approved (owner answer to Q24, 2026-12-15)
 - The owner signs up for the free tiers of ZeroBounce, Hunter, Verifalia and Reoon with a vaxonus.com address. Free plans only; no card on file, no paid credits (D16).
 - API keys are saved in the cloud environment's network secrets through Claude's secure credential form, never in chat, the repo or the Sheet.
 - Claude checks each service's free allowance and how its API takes the key at setup, and records them in `config/run-budget.json`.
@@ -154,4 +154,4 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 ## Open questions
 - None right now.
 
-Answered: Q1–Q24 (D7, D10, D13, D16, D17, D19–D23).
+Answered: Q1–Q26 (D7, D10, D13, D16, D17, D21–D25).
