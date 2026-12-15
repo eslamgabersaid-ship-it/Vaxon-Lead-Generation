@@ -125,12 +125,16 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - **Size cross-check:** DOL Form 5500 participant counts (company-wide). Optional: Apollo's free tier, by hand (D3).
 - **Tested (2026-12-15):** the owner downloads the OSHA file once a year to Drive (osha.gov blocks the cloud container). 2025 data gives **2,089 Zone 1 sites with 20–249 staff**, about 795 of them local, fixed-site and not excluded; about 906 are chain branches and 259 construction. Results: `docs/06-source-check.md` §1a. Form 5500 is not tested yet (dol.gov blocks the container too).
 
+## D20. Skip chain stores and pharmacy chains (owner answer to Q23, 2026-12-15)
+- **Chain stores are skipped:** a retail business (NAICS 44–45) with 3 or more locations is not researched, at any of its sites. In the 2025 OSHA data this removes **440 Zone 1 sites from 31 chains** (Food Lion, Harris Teeter, Lowe's, Lowes Foods, Target, Publix, Tractor Supply, Kohl's, Walmart…).
+- **Pharmacy chains are suppressed outright:** any company that runs a pharmacy in **any** of its locations (in or out of NC) is treated like a competitor, whatever its size or number of sites. Its sites are disqualified as `Competitor` and never contacted. Known examples: CVS, Walgreens, Walmart and Sam's Club, Harris Teeter, Publix, Kroger, Costco, and Target (CVS pharmacies inside). The agent keeps the list in `config/suppression` and adds a company when its research finds a pharmacy.
+- **Not covered by this rule:** multi-site employers that aren't stores (e.g. Duke Energy, Sodexo, UPS, Greystar: 466 Zone 1 sites). They stay in as separate sites for now.
+
 ---
 
 ## Open questions
 - **Q21 Manual exports.** OK to download the EDDIE public-school CSV once by hand? (The yearly OSHA file is already agreed: the owner puts it in Drive.)
-- **Q23 Chain branches.** About 906 of the Zone 1 mid-size OSHA rows are branches of chains (Food Lion, Lowe's, Target…), where flu-clinic decisions are usually made at headquarters. Research them as separate leads, as one lead per company (contact at headquarters), or skip them?
 - **Q24 Construction sites.** 259 rows are construction companies or project sites whose crews move around. Keep them, or only keep those with a fixed yard or office?
 - **Q22 Email-check sign-ups.** OK to sign up for the free tiers with a vaxonus.com address (keys go into the cloud environment, never in chat)?
 
-Answered: Q1–Q20 (D7, D10, D13, D16, D17, D19).
+Answered: Q1–Q20, Q23 (D7, D10, D13, D16, D17, D19, D20).
