@@ -140,9 +140,14 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - CCD has no principal or staff names, so the agent finds the principal, school nurse and district contacts on school and district websites. Expect more research per school and lower contact confidence than EDDIE would have given.
 - Public schools come sixth in the work order, so this doesn't slow the first runs.
 
+## D23. Email-check sign-ups approved (owner answer to Q22, 2026-12-15)
+- The owner signs up for the free tiers of ZeroBounce, Hunter, Verifalia and Reoon with a vaxonus.com address. Free plans only; no card on file, no paid credits (D16).
+- API keys are saved in the cloud environment's network secrets through Claude's secure credential form, never in chat, the repo or the Sheet.
+- Claude checks each service's free allowance and how its API takes the key at setup, and records them in `config/run-budget.json`.
+
 ---
 
 ## Open questions
-- **Q22 Email-check sign-ups.** OK to sign up for the free tiers with a vaxonus.com address (keys go into the cloud environment, never in chat)?
+- None right now.
 
-Answered: Q1–Q21, Q23, Q24 (D7, D10, D13, D16, D17, D19–D22).
+Answered: Q1–Q24 (D7, D10, D13, D16, D17, D19–D23).
