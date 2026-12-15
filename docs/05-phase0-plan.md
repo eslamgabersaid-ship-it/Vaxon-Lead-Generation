@@ -5,7 +5,7 @@ Goal: everything is in place, and the agent's accuracy is measured on a small te
 | # | Step | Who | Needs |
 |---|---|---|---|
 | 1 | Send the link to the current Google Sheets CRM (read access for de-duplication). **Done 2026-12-14:** Brevo prospects sheet (D18); customer list loaded 2026-12-15 (D26) | **Owner** | — |
-| 2 | Create a new Telegram bot with @BotFather (e.g. "VaxOn Leads"), then add its token to the cloud environment as `LEADS_TELEGRAM_BOT_TOKEN` (never in chat or the repo). The owner chat ID is the same as the other agents'. | **Owner** (Claude can guide step by step) | Telegram app |
+| 2 | ✅ **Done 2026-12-15 (D27):** bot @VaxOnLead_Bot ("VaxOn-LeadGen-Bot") created; token saved as the environment variable `LEADS_TELEGRAM_BOT_TOKEN`; test message delivered to the owner chat (`TELEGRAM_OWNER_CHAT_ID`) | **Owner** | Telegram app |
 | 3 | ✅ Done 2026-12-14: see `06-source-check.md` | Claude | — |
 | 4 | ✅ Tiers checked 2026-12-14 (`06-source-check.md` §2); sign-ups approved 2026-12-15 (D25). Owner signs up, then saves each API key through Claude's credential form | Claude, owner signs up | A vaxonus.com address |
 | 5 | Create the "VaxOn Lead Database" spreadsheet: 8 tabs, columns, dropdowns, protected ranges, filter views (`04-data-model.md`). **Done 2026-12-15**, with the Brevo contacts imported (D19) | Claude via the Google Sheets connector | Step 1 (to copy the CRM's style) |

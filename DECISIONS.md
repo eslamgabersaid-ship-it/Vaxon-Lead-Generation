@@ -175,6 +175,11 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - **Keeping it current:** the LinkedIn agent rescans competitors (`routines/competitor-rescan.md`). The lead agent's monthly maintenance run re-reads that file's §1 and adds any new competitor to `Suppression`; it never removes rows on its own.
 - Phase 0 step 6 is done.
 
+## D27. Telegram bot for the lead digest (2026-12-15)
+- New bot **@VaxOnLead_Bot** ("VaxOn-LeadGen-Bot"), separate from the LinkedIn and SEO bots (D1). The owner created it with @BotFather and started a chat with it.
+- The token is the environment variable `LEADS_TELEGRAM_BOT_TOKEN` (Telegram puts the token in the request URL, so it can't be a network secret). Messages go to the existing `TELEGRAM_OWNER_CHAT_ID`.
+- Tested 2026-12-15 from a separate session: getMe ok, one test message delivered. Neither value was printed.
+
 ---
 
 ## Open questions
