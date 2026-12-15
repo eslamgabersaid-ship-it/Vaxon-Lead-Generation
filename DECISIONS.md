@@ -187,9 +187,29 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - **Zone 2 (82 counties, 574 units) is not in the sheet yet.** The agent appends Zone 2 units from `config/zones.json` when the Zone 1 queue is done, so the sheet stays short. 10 western counties are out of area.
 - Files: `config/zones.json` (county lists and distances), `scripts/work_queue/` (how they were made).
 
+## D29. The agent is written (Phase 0 step 8, 2026-12-15)
+What was built (nothing was written to the Sheet, no Telegram message was sent, no scheduled task was created):
+- **`CLAUDE.md`:** the agent's operating instructions: hard rules, resources, run modes (research, maintenance, interactive, dry run), the research run step by step (usage guard → owner decisions → verification backlog → next work unit → load candidates from the cursor → pre-screen for duplicates, suppression, D22/D23 and excluded types → research one org → compute distance, zone, size and scores → write the org, 3 contacts and evidence at once → verifier every 5 orgs → free mailbox checks → Run Log), safe stopping and resume, and the weekly digest.
+- **Sub-agents:** `.claude/agents/researcher.md` (one site per call; returns JSON with a URL and quote for every fact; never writes to the Sheet) and `.claude/agents/verifier.md` (gets only the claims, never the researcher's reasoning; re-opens every source and looks for an independent confirmation of person ↔ role, address/NC, headcount, exclusions and named providers; Verified / Corrected / Failed per org and contact).
+- **Routines** (prompt files only, step 12 creates them disabled): `routines/research-run.md` (Tue + Thu 2 AM ET), `routines/research-run-saturday.md` (Sat 2 AM ET + weekly digest), `routines/monthly-maintenance.md` (first Sunday: counters rollover, competitor refresh from the LinkedIn repo, Zone 2 units when Zone 1 is done, 90-day re-checks, yearly OSHA reminder in September, learning-log review), and `routines/_common.md`.
+- **Config:** `config/role-map.json` (titles → Primary DM / Secondary DM / Influencer per segment, title groups), `config/scoring.json` (fit, contact and org confidence, tiers; middle size-band points interpolated between the documented ends), `config/run-budget.json` (15 orgs/run, time and web-action limits, email-check counters and free limits per service, Hunter search cap), `config/segments.json` (Work Queue source → loader, cursor format, NAICS → sub-segment, excluded types), `config/suppression-patterns.json` (D22 name patterns; the Sheet's Suppression tab stays the master).
+- **Helper scripts** (`scripts/agent/`, standard library): OSHA candidates per county with the D21–D23 filters, Census geocoding and zone, free email checks plus D16-guarded mailbox checks (keys never printed), scoring, Zone 2 queue rows, Telegram send. `data/geo/nc_zip_centres.csv` (806 NC ZIP centres with county and miles from Cary) supports them. `knowledge/learning-log.md` collects the owner's rejections.
+- **Choices made while building:**
+  - The researcher and the verifier never write to the Sheet; the main agent does all writes, so writes, IDs and checkpoints are in one place.
+  - Each org is written as soon as it's researched (Unverified), and the cursor moves after the write. A cut-off run loses nothing: the next run verifies the backlog first, and the duplicate check skips the half-done candidate.
+  - Usage guard: org limit, a time limit (no new org after 120 minutes), a per-org web-action cap, a stop after repeated usage-limit errors, a skip when another run looks active or the last one was under 20 hours ago, and half-size runs after two `Usage limit` stops in a row.
+  - Mailbox checks use Reoon first (daily allowance), then ZeroBounce, then Hunter (keeping 20 Hunter credits for Tier A email searches). The counters live in `config/run-budget.json`, and the live free balances are checked before every call, so a lost commit can't cause an overspend.
+  - The owner's `Approved` on a *Needs review* org means "fit confirmed": the next run researches its contacts.
+  - Routines work on `main` and push there, like the LinkedIn agent.
+- Tested from the cloud container without spending credits: OSHA counts (Wake 651, Durham 171, Alamance 76; the queue notes said 655, 172, 74), geocoder, free email checks, D16 refusals, live balances, scoring, Zone 2 rows (574), Telegram dry run. Step 10 tests the whole run on the test set.
+
 ---
 
 ## Open questions
-- None right now.
+- **Q28. Live branch.** The routines check out and push to `main`, but the repo has no `main` yet (the default branch is `claude/determined-pascal-kii185`). Before step 12, merge this work into `main` (or tell Claude which branch is live, and `routines/_common.md` changes in one line).
+- **Q29. Amazon and online pharmacies.** D22 suppresses any company that runs a pharmacy anywhere. Amazon runs Amazon Pharmacy (online, plus PillPack). Does that count? Amazon has 41 NC sites in the OSHA data (e.g. the Durham DRT8 delivery station, 241 staff). Until you answer, Amazon sites are researched and land in *Needs review* with a note.
+- **Q30. Pace.** At 15 orgs × 3 runs a week, WQ-000 (347 imported orgs) takes about 8 weeks and Wake mid-size businesses (651 sites, largest first) about 15 more, before any other segment starts. Keep the order, or split each run (e.g. 10 orgs from WQ-000 + 5 new)? Best decided after step 10 measures usage per org.
+- **Q31. Senior living run by non-profits.** Many assisted-living and nursing homes have a non-profit operator. Exclude them like other non-profits, or keep them (residents are Medicare patients VaxOn can vaccinate)? For now they go to *Needs review*.
+- **Q32. Small assumptions to confirm:** imported Brevo emails score like a guessed email (10 of 35 points) until re-found or checked; clinics and practices (NAICS 621) that aren't part of a hospital or health system are allowed; the middle size-band fit points (50–99 → 15, 100–249 → 22, 250–499 → 28, 500–999 → 32) were interpolated.
 
 Answered: Q1–Q27 (D7, D10, D13, D16, D17, D19, D21–D26).

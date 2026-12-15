@@ -3,7 +3,14 @@
 An AI agent that finds eligible organizations, identifies their decision-makers, verifies contact details, and stores the results in Google Sheets.
 
 ## Status
-Plan approved 2026-12-14. Phase 0 (setup and accuracy test) is next. No code yet.
+Plan approved 2026-12-14. Phase 0 steps 1–8 done (2026-12-15): Sheet, suppression, work queue and the agent itself. Next: test set and accuracy run (steps 9–10). No scheduled runs yet.
+
+## Agent files
+- [`CLAUDE.md`](CLAUDE.md): the agent's operating instructions for every run.
+- [`.claude/agents/`](.claude/agents/): the `researcher` and `verifier` sub-agents.
+- [`routines/`](routines/): prompts for the scheduled cloud routines (created in step 12).
+- [`config/`](config/): zones, segments, role map, scoring, run budget, suppression patterns.
+- [`scripts/agent/`](scripts/agent/): helper scripts (OSHA candidates, geocoding, email checks, scoring, Telegram).
 
 ## Documents
 - [`docs/01-system-proposal.md`](docs/01-system-proposal.md): architecture, tech stack, research workflow, Sheets schema, roadmap, risks, and interview questions.
