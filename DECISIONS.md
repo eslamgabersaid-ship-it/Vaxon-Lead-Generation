@@ -128,7 +128,8 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 ## D20. Skip chain stores and pharmacy chains (owner answer to Q23, 2026-12-15)
 - **Chain stores are skipped:** a retail business (NAICS 44–45) with 3 or more locations is not researched, at any of its sites. In the 2025 OSHA data this removes **440 Zone 1 sites from 31 chains** (Food Lion, Harris Teeter, Lowe's, Lowes Foods, Target, Publix, Tractor Supply, Kohl's, Walmart…).
 - **Pharmacy chains are suppressed outright:** any company that runs a pharmacy in **any** of its locations (in or out of NC) is treated like a competitor, whatever its size or number of sites. Its sites are disqualified as `Competitor` and never contacted. Known examples: CVS, Walgreens, Walmart and Sam's Club, Harris Teeter, Publix, Kroger, Costco, and Target (CVS pharmacies inside). The agent keeps the list in `config/suppression` and adds a company when its research finds a pharmacy.
-- **Not covered by this rule:** multi-site employers that aren't stores (e.g. Duke Energy, Sodexo, UPS, Greystar: 466 Zone 1 sites). They stay in as separate sites for now.
+- **UPS is suppressed** (owner, 2026-12-15): every UPS site in any zone and at any size, including subsidiaries such as Marken. This removes 8 Zone 1 mid-size sites (Cary, Durham, Morrisville, Raleigh airport, Chapel Hill, Goldsboro, and two Marken offices in Durham), plus any larger UPS sites.
+- **Other multi-site employers that aren't stores** (e.g. Duke Energy, Sodexo, Greystar, Martin Marietta): **each location is a separate lead, but only if it has its own employees on site**, and each must meet its zone's staff minimum on its own (Zone 1: 20+, Zone 2: 100+). OSHA rows already give each site's headcount. For sites from other sources, the agent confirms that staff work there; locations with no staff of their own (e.g. unstaffed substations, properties managed from elsewhere) are skipped as `Too small`.
 
 ---
 
