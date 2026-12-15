@@ -146,7 +146,7 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - Claude checks each service's free allowance and how its API takes the key at setup, and records them in `config/run-budget.json`.
 - **Status (2026-12-15):**
   - **Hunter: working.** Key saved as a network secret for api.hunter.io (sent as a header; the agent never sees it). Free plan: 50 credits a month = 50 searches or 100 verifications, shared; resets on the 15th.
-  - **ZeroBounce and Reoon:** their APIs take the key only in the request URL, which network secrets can't fill in. The owner adds them in the cloud environment's settings as the variables `ZEROBOUNCE_API_KEY` and `REOON_API_KEY`; the agent reads them from there and never prints them. Both were added on 2026-12-15 (confirmed in the environment settings). **Still to test** in a new session, using only the free balance-check calls.
+  - **ZeroBounce and Reoon:** their APIs take the key only in the request URL, which network secrets can't fill in. The owner adds them in the cloud environment's settings as the variables `ZEROBOUNCE_API_KEY` and `REOON_API_KEY`; the agent reads them from there and never prints them. Both were added and **tested on 2026-12-15** with the free balance calls: **ZeroBounce** key valid, 100 credits; **Reoon** key active, 20 daily credits (about 600 a month) plus 100 instant credits.
   - **Verifalia: skipped for now** (sign-up kept failing). Without it the free total is about 100 (ZeroBounce) + up to 100 (Hunter) + up to 600 (Reoon) checks a month, still above the few hundred needed.
 
 ---
