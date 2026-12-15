@@ -9,7 +9,7 @@ Goal: everything is in place, and the agent's accuracy is measured on a small te
 | 3 | ✅ Done 2026-12-14: see `06-source-check.md` | Claude | — |
 | 4 | ✅ Tiers checked 2026-12-14 (`06-source-check.md` §2); sign-ups approved 2026-12-15 (D25). Owner signs up, then saves each API key through Claude's credential form | Claude, owner signs up | A vaxonus.com address |
 | 5 | Create the "VaxOn Lead Database" spreadsheet: 8 tabs, columns, dropdowns, protected ranges, filter views (`04-data-model.md`). **Done 2026-12-15**, with the Brevo contacts imported (D19) | Claude via the Google Sheets connector | Step 1 (to copy the CRM's style) |
-| 6 | Load suppression: competitors (from the LinkedIn agent's competitor file), **pharmacy chains** (D22) and existing customers from the CRM. **Customers, pharmacy chains and UPS loaded 2026-12-15 (D26); competitor file still to load** | Claude | Steps 1, 5 |
+| 6 | Load suppression: competitors (from the LinkedIn agent's competitor file), **pharmacy chains** (D22) and existing customers from the CRM. ✅ **Done 2026-12-15 (D26):** 25 customers, 13 competitors, pharmacy chains and UPS | Claude | Steps 1, 5 |
 | 7 | Build the work queue: Zone 1 first, segments in the owner's order, counties nearest Cary first | Claude | Step 5 |
 | 8 | Write the agent: `CLAUDE.md`, `.claude/agents/researcher.md` and `verifier.md`, routine files, `config/` (role map, zones, scores, run budget) | Claude | Steps 3–7 |
 | 9 | **Test set:** about 30 orgs across all segments, researched by hand (Claude + owner spot-check), as the answer key | Claude, owner reviews | Step 5 |

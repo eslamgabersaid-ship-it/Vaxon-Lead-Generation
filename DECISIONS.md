@@ -169,13 +169,15 @@ The owner has no library card, so Data Axle via NC LIVE is dropped. Replaces the
 - Source: the owner's "Existing customers list" sheet (ID `1CsADT-pnA9parXnE3symWqvfA70nzvC8NyMcY8feus8`): 28 rows, **25 unique customers** (Carolina Country Club and Momentec Brands were repeated). Each is in the `Suppression` tab as `Org name` / `Existing customer`, with its address in a new `notes` column.
 - **No opt-out list exists yet.** Opt-outs are added to `Suppression` when they happen (reason `Opted out`).
 - Also added under D22: the pharmacy chains (CVS, Walgreens, Walmart, Sam's Club, Harris Teeter, Publix, Kroger, Costco, Target) as `Competitor`, and UPS and Marken as `Owner request`.
-- **Matches with the imported Brevo organizations (D19):** Apex Tool Group, now `Disqualified` / `Existing customer` in `Organizations`. Possible match, left for review: "Torchlight / TMSA public charter school (check)" (tmsapcs.org) may be the TMSA Cary or Greensboro customer.
-- Abbreviated names match poorly: **BISM, JHA, JLD and JLR** need their full names (JLD and JLR may be the Jaguar Land Rover dealers at those addresses, unconfirmed). The agent adds each customer's web domain as it finds them.
-- Still to load for Phase 0 step 6: the competitor list from the LinkedIn agent's `competitor-intelligence.md`.
+- **Matches with the imported Brevo organizations (D19):** Apex Tool Group, and "Torchlight / TMSA public charter school (check)" (tmsapcs.org, which redirects to tmsaschools.org: The Math and Science Academy). Both are now `Disqualified` / `Existing customer` in `Organizations`, and both TMSA domains are in `Suppression`.
+- **Full names (owner, answer to Q27):** BISM = Blind Industries and Services of Maryland; TMSA = The Math and Science Academy of Cary / of Greensboro; JHA = Johnson Hyundai of Apex; JLD = Johnson Lexus of Durham; JLR = Johnson Lexus of Raleigh. `Suppression` uses the full names.
+- **Competitors** (owner, 2026-12-15): loaded from the LinkedIn agent's `competitor-intelligence.md` §1 (repo `vaxon-linkedin-agent`): Josefs Pharmacy, Southern Village Pharmacy, WakeMed, AFC Urgent Care, Concentra, Passport Health, Ramp Health and its owner Vitality, Mobile Health, BlueHive, Novir, Wake Forest Baptist BestHealth and UNC Health Wayne, plus CVS and Harris Teeter (already in as pharmacy chains). Each has an `Org name` row and, where known, a `Domain` row. No imported Brevo organization matched a competitor.
+- **Keeping it current:** the LinkedIn agent rescans competitors (`routines/competitor-rescan.md`). The lead agent's monthly maintenance run re-reads that file's §1 and adds any new competitor to `Suppression`; it never removes rows on its own.
+- Phase 0 step 6 is done.
 
 ---
 
 ## Open questions
-- **Q27.** What are the full names of the customers listed as BISM, JHA, JLD and JLR? Is the "TMSA" charter school in the Brevo import (tmsapcs.org) the same as your TMSA customers?
+- None right now.
 
-Answered: Q1–Q26 (D7, D10, D13, D16, D17, D19, D21–D26).
+Answered: Q1–Q27 (D7, D10, D13, D16, D17, D19, D21–D26).
