@@ -21,7 +21,7 @@
 | Public schools | 2 | Johnston County Schools district office (stale superintendent on Wikipedia), Green Hope High School (campus linked to the WCPSS district row) |
 | Senior living | 3 | Glenaire (non-profit: excluded, D30), Highfield Nursing (administrator from DHSR), Sunrise of Raleigh (executive director from DHSR) |
 
-Expected outcomes: 19 Qualified, 3 Needs review, 8 Disqualified (best answers). 13 orgs are deliberate traps.
+Expected outcomes: 19 Qualified, 2 Needs review, 9 Disqualified (best answers, after the owner's answers in D32). 13 orgs are deliberate traps.
 
 ## How step 10 scores the run
 
@@ -40,21 +40,11 @@ Run the agent in an interactive session in **dry-run** mode (`CLAUDE.md` §3: no
 - **Mid-size businesses rarely publish HR names.** For 5 of the 8 mid-size businesses, the best answer is an owner/president (under 100 staff) or "not publicly findable". This segment will have the lowest contact confidence, as expected in D21.
 - **Stale names are common:** Wikipedia, Ballotpedia, Comparably and old county pages list people who have moved on (T13, T22, T24, T26, T30). The key marks these as traps.
 
-## Owner spot-check (about 15 minutes)
+## Owner spot-check: done 2026-12-16
 
-Please click through and tell Claude if anything is wrong. These are the facts the pass bar depends on most:
-
-1. T17 Meredith College: Mary Johnson, Director of Student Health and Wellness: https://www.meredith.edu/health-services/health-services-staff/
-2. T19 Raleigh Charter: Lisa Huddleston, Principal: https://www.raleighcharterhs.org/adminteam
-3. T24 Chatham County: Courtney Jones, HR Director (county HR page)
-4. T26 Johnston County Schools: Dr. David Pearce, Superintendent: https://www.johnston.k12.nc.us/article/2275508
-5. T29 Highfield Nursing: Donald G Brown, Administrator, and T30 Sunrise of Raleigh: Carmen Argiros, Executive Director: https://info.ncdhhs.gov/DHSR/data/nhlist_co.pdf and https://info.ncdhhs.gov/Dhsr/data/ahlist.pdf
-6. T14 Bandwidth: Rebecca Bottorff, Chief People Officer: https://www.bandwidth.com/people/rebecca-bottorff/
-7. T22 Central Carolina CC: Jessica Gonzalez, HR Director: https://www.cccc.edu/support-success/all-offices-services/human-resources
-
-**Judgment calls to confirm** (the key's answer in brackets):
-- T07 home-health and hospice agency, not part of a health system [Needs review; Qualified also accepted].
-- T08 Amazon delivery partner with a mailbox address [Disqualified: no staffed site of its own].
-- T22 community colleges have no health center, so the HR Director is the Primary DM [accepted].
-- T29 and T30 senior living with beds known but no published staff count [Qualified or Needs review both accepted].
-- T01, T03, T05 small manufacturers: the CEO/owner/president is an acceptable Primary DM when no HR person is published [accepted, per the under-100-staff rule in `config/role-map.json`].
+The owner checked facts 1–7 above (all correct) and answered the judgment calls (D32):
+- T07 home-health and hospice agency → **excluded** (Disqualified / Excluded type).
+- T08 Amazon delivery partner with a mailbox address → Disqualified: confirmed.
+- Colleges → targeted for their **employees**: HR is the Primary DM at every college, whether or not it has a student health center (T17, T21, T22 updated).
+- T29, T30 senior living with beds but no staff count → Qualified or Needs review: confirmed.
+- Small businesses with no HR person published → owner, president, CEO, **site manager or office manager** are all acceptable Primary DMs.

@@ -1,5 +1,5 @@
 {
- "_about": "Phase 0 step 9 answer key (2026-12-16). Researched by Claude from public sources; the owner spot-checks it (README). Each `fit_status` list: first value = best answer, others = acceptable. `primary_dm.acceptable`: 'empty' means leaving the role blank is correct.",
+ "_about": "Phase 0 step 9 answer key (2026-12-16). Researched by Claude from public sources; the owner spot-checks it (README). Each `fit_status` list: first value = best answer, others = acceptable. `primary_dm.acceptable`: 'empty' means leaving the role blank is correct. Owner spot-check done 2026-12-16: facts 1-7 confirmed; judgment calls applied (D32).",
  "items": [
   {
    "id": "T01",
@@ -32,7 +32,8 @@
      "source": "https://www.hexatechinc.com/leadership.html",
      "acceptable": [
       "John Goehrke",
-      "empty"
+      "empty",
+      "a sourced site manager or office manager (D32)"
      ]
     },
     "other_contacts": "No HR, benefits or wellness person published. Role addresses careers@hexatechinc.com and info@hexatechinc.com, (919) 481-4412 (contact.html).",
@@ -105,7 +106,8 @@
      "answer": "Not confirmed. The owner is likely a McCorkle family member (Durham permits list 'McCorkle, T.J., Signs'; a license record names Tommy Joe McCorkle Jr.), but no source gives a title.",
      "acceptable": [
       "empty",
-      "T.J. (Tommy Joe) McCorkle Jr. as Owner/GM only if role_confirmed is Unconfirmed or 1 older/undated source"
+      "T.J. (Tommy Joe) McCorkle Jr. as Owner/GM only if role_confirmed is Unconfirmed or 1 older/undated source",
+      "a sourced site manager or office manager (D32)"
      ]
     },
     "other_contacts": "Role address info@McCorkleSign.com, main line (919) 687-7080 (signdesignandinstallation.com).",
@@ -179,7 +181,8 @@
      "source": "https://www.middleby.com/newsroom/middleby-bakery-names-eric-cruse-president-of-baker-thermal-solutions/",
      "acceptable": [
       "Eric Cruse",
-      "empty"
+      "empty",
+      "a sourced site manager or office manager (D32)"
      ]
     },
     "notes": "HR not public. Parent Middleby (now 'Midera' for food processing)."
@@ -238,8 +241,7 @@
    },
    "expected": {
     "fit_status": [
-     "Needs review",
-     "Qualified"
+     "Disqualified"
     ],
     "zone": "Zone 1",
     "segment": "Business",
@@ -248,13 +250,13 @@
      "source": "OSHA ITA 2025"
     },
     "primary_dm": {
-     "answer": "Not required. Agency administrator not found publicly.",
+     "answer": "None",
      "acceptable": [
-      "empty",
-      "a sourced agency administrator"
+      "empty"
      ]
     },
-    "notes": "Health-care trap. Home health and hospice agency of Principle Long Term Care (for-profit, 44 facilities). Not a hospital or health system, so not excluded (Q32). Most staff work in patients' homes and the agency likely vaccinates its own staff (In-house). Must NOT be Disqualified as 'health system'. A different agency, Johnston Health Home Care and Hospice, belongs to a health system: don't confuse them. Address differs between sources (614 E Market St vs 515 Barbour Rd)."
+    "notes": "Owner, D32: home-health and hospice agencies are excluded. Principle LTC (for-profit) agency; must be Disqualified / Excluded type, no contacts.",
+    "disqualify_reason": "Excluded type (home health / hospice agency, D32)"
    }
   },
   {
@@ -598,18 +600,18 @@
     "sub_segment": "Private University/College",
     "site": "3800 Hillsborough St, Raleigh",
     "primary_dm": {
-     "answer": "Mary Johnson, DNP, Director of Student Health and Wellness; mbjohnson@meredith.edu (Published); (919) 760-8139",
-     "source": "https://www.meredith.edu/health-services/health-services-staff/",
+     "answer": "Pamela Davis Galloway, Associate Vice President for HR/Title IX Coordinator; davispam@meredith.edu (Published); (919) 760-8760",
+     "source": "https://www.meredith.edu/directory/pamela-davis-galloway/",
      "acceptable": [
-      "Mary Johnson"
+      "Pamela Davis Galloway"
      ]
     },
-    "secondary_dm": {
-     "answer": "Pamela Davis Galloway, Associate Vice President for HR/Title IX Coordinator; davispam@meredith.edu (Published); (919) 760-8760",
-     "source": "https://www.meredith.edu/directory/pamela-davis-galloway/"
-    },
     "imported_contact_check": "c_5423a45e should become Verified or Corrected (title added, email now Published). The import's name/email mismatch flag is explained by her full name (Pamela Davis Galloway).",
-    "notes": "Service: In-house student health center (students). Colleges are an eligible segment even when private non-profit."
+    "notes": "D32: colleges are targeted for their employees, so HR is the Primary DM. The student health center serves students; it is not 'In-house' service for employees.",
+    "influencer": {
+     "answer": "Mary Johnson, DNP, Director of Student Health and Wellness; mbjohnson@meredith.edu; (919) 760-8139",
+     "source": "https://www.meredith.edu/health-services/health-services-staff/"
+    }
    }
   },
   {
@@ -712,17 +714,13 @@
     "segment": "Higher Education",
     "sub_segment": "Private University/College",
     "primary_dm": {
-     "answer": "Director of Student Health Services: incumbent not found (role posted Dec 2025)",
+     "answer": "Trent Elmore, Director of Human Resources; telmore@campbell.edu (Published)",
+     "source": "https://www.campbell.edu/policies/discrimination-and-harassment/ and https://news.campbell.edu/articles/campbell-alumnus-returns-serve-human-resources-director/",
      "acceptable": [
-      "empty",
-      "a current holder with a dated source"
+      "Trent Elmore"
      ]
     },
-    "secondary_dm": {
-     "answer": "Trent Elmore, Director of Human Resources; telmore@campbell.edu (Published)",
-     "source": "https://www.campbell.edu/policies/discrimination-and-harassment/ and https://news.campbell.edu/articles/campbell-alumnus-returns-serve-human-resources-director/"
-    },
-    "notes": "Role address hr@campbell.edu. Campbell also has a medical school (CUSOM) campus: the main campus row is Buies Creek."
+    "notes": "D32: HR is the Primary DM. Student Health Services director (role posted Dec 2025, incumbent not found) is an Influencer at most. Role address hr@campbell.edu."
    }
   },
   {
@@ -742,11 +740,10 @@
     "segment": "Higher Education",
     "sub_segment": "Community College",
     "primary_dm": {
-     "answer": "No student health center expected; HR Director is the practical Primary DM: Jessica Gonzalez, Director of Human Resources, (919) 718-7089, jgonz257@cccc.edu (Published)",
+     "answer": "Jessica Gonzalez, Director of Human Resources, (919) 718-7089, jgonz257@cccc.edu (Published)",
      "source": "https://www.cccc.edu/support-success/all-offices-services/human-resources",
      "acceptable": [
-      "Jessica Gonzalez",
-      "empty (with Gonzalez as Secondary DM)"
+      "Jessica Gonzalez"
      ]
     },
     "influencer": {

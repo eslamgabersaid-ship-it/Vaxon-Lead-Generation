@@ -9,97 +9,328 @@
   "segments": {
     "Business": {
       "Primary DM": {
-        "titles": ["chief human resources officer", "chro", "chief people officer", "vp,? (of )?(human resources|hr|people)", "vice president,? (of )?(human resources|hr|people)", "(director|head) of (human resources|hr|people)", "human resources director", "hr director", "people (and|&) culture director"],
-        "fallback_small_site": {"applies_when": "local_staff < 100 and no HR role found", "titles": ["owner", "president", "general manager", "plant manager", "site (leader|director|manager)", "operations manager", "office manager"], "title_group": "Owner/GM"},
-        "title_groups": ["CHRO", "HR Director/Manager"]
+        "titles": [
+          "chief human resources officer",
+          "chro",
+          "chief people officer",
+          "vp,? (of )?(human resources|hr|people)",
+          "vice president,? (of )?(human resources|hr|people)",
+          "(director|head) of (human resources|hr|people)",
+          "human resources director",
+          "hr director",
+          "people (and|&) culture director"
+        ],
+        "fallback_small_site": {
+          "applies_when": "local_staff < 100 and no HR role found",
+          "titles": [
+            "owner",
+            "president",
+            "general manager",
+            "plant manager",
+            "site (leader|director|manager)",
+            "operations manager",
+            "office manager",
+            "branch manager",
+            "facility manager"
+          ],
+          "title_group": "Owner/GM",
+          "note": "Owner, D32: owner, president, CEO, site manager or office manager are all acceptable when no HR person is published."
+        },
+        "title_groups": [
+          "CHRO",
+          "HR Director/Manager"
+        ]
       },
       "Secondary DM": {
-        "titles": ["benefits (manager|director|specialist|administrator)", "total rewards", "hr manager", "human resources manager", "hr business partner", "hr generalist", "people operations manager"],
-        "title_groups": ["Benefits", "HR Director/Manager"]
+        "titles": [
+          "benefits (manager|director|specialist|administrator)",
+          "total rewards",
+          "hr manager",
+          "human resources manager",
+          "hr business partner",
+          "hr generalist",
+          "people operations manager"
+        ],
+        "title_groups": [
+          "Benefits",
+          "HR Director/Manager"
+        ]
       },
       "Influencer": {
-        "titles": ["wellness (coordinator|manager|director|program)", "occupational health", "ehs (manager|director)", "environmental,? health (and|&) safety", "safety (manager|director)", "facilities (manager|director)", "procurement", "purchasing (manager|director)", "vendor management"],
-        "title_groups": ["Wellness", "Occupational Health", "Facility Administrator", "Procurement"]
+        "titles": [
+          "wellness (coordinator|manager|director|program)",
+          "occupational health",
+          "ehs (manager|director)",
+          "environmental,? health (and|&) safety",
+          "safety (manager|director)",
+          "facilities (manager|director)",
+          "procurement",
+          "purchasing (manager|director)",
+          "vendor management"
+        ],
+        "title_groups": [
+          "Wellness",
+          "Occupational Health",
+          "Facility Administrator",
+          "Procurement"
+        ]
       }
     },
     "K-12 Education": {
       "Primary DM": {
-        "titles": ["head of school", "principal", "headmaster", "executive director", "school director", "superintendent"],
-        "district_office_titles": ["superintendent", "chief human resources officer", "(assistant |associate )?superintendent (of|for) human resources", "director of (human resources|hr)"],
-        "title_groups": ["Principal/Head of School", "HR Director/Manager"]
+        "titles": [
+          "head of school",
+          "principal",
+          "headmaster",
+          "executive director",
+          "school director",
+          "superintendent"
+        ],
+        "district_office_titles": [
+          "superintendent",
+          "chief human resources officer",
+          "(assistant |associate )?superintendent (of|for) human resources",
+          "director of (human resources|hr)"
+        ],
+        "title_groups": [
+          "Principal/Head of School",
+          "HR Director/Manager"
+        ]
       },
       "Secondary DM": {
-        "titles": ["(director of )?(school )?operations", "business manager", "chief operating officer", "chief financial officer", "assistant principal", "dean of students"],
-        "district_office_titles": ["(director|coordinator) of (student )?health services", "benefits (manager|director)", "chief operations officer"],
-        "title_groups": ["School Operations", "Benefits"]
+        "titles": [
+          "(director of )?(school )?operations",
+          "business manager",
+          "chief operating officer",
+          "chief financial officer",
+          "assistant principal",
+          "dean of students"
+        ],
+        "district_office_titles": [
+          "(director|coordinator) of (student )?health services",
+          "benefits (manager|director)",
+          "chief operations officer"
+        ],
+        "title_groups": [
+          "School Operations",
+          "Benefits"
+        ]
       },
       "Influencer": {
-        "titles": ["school nurse", "nurse", "health (services )?coordinator", "wellness coordinator"],
-        "district_office_titles": ["(lead|head) nurse", "school health (nurse )?(supervisor|coordinator)", "wellness coordinator", "purchasing (director|manager)"],
-        "title_groups": ["School Nurse", "Wellness", "Procurement"]
+        "titles": [
+          "school nurse",
+          "nurse",
+          "health (services )?coordinator",
+          "wellness coordinator"
+        ],
+        "district_office_titles": [
+          "(lead|head) nurse",
+          "school health (nurse )?(supervisor|coordinator)",
+          "wellness coordinator",
+          "purchasing (director|manager)"
+        ],
+        "title_groups": [
+          "School Nurse",
+          "Wellness",
+          "Procurement"
+        ]
       }
     },
     "Higher Education": {
+      "_note": "Owner, D32: VaxOn targets the college's employees, so HR leads. A student health center doesn't change the contacts or exclude the college.",
       "Primary DM": {
-        "titles": ["(director|executive director|head) of (student )?health services", "student health (center )?director", "campus health director", "university health services"],
-        "title_groups": ["University Health Services"]
+        "titles": [
+          "chief human resources officer",
+          "(associate |assistant )?vice president,? (of |for )?(human resources|hr|people)",
+          "(director|executive director|head) of (human resources|hr|people)",
+          "human resources director",
+          "hr director"
+        ],
+        "title_groups": [
+          "CHRO",
+          "HR Director/Manager"
+        ]
       },
       "Secondary DM": {
-        "titles": ["(vice president|vp|dean|director) (of|for) student (affairs|life|services)", "(director|associate vice president|avp) of (human resources|benefits)", "benefits (manager|director)"],
-        "title_groups": ["Student Affairs", "HR Director/Manager", "Benefits"]
+        "titles": [
+          "benefits (manager|director|specialist|administrator)",
+          "total rewards",
+          "hr manager",
+          "human resources manager",
+          "employee relations"
+        ],
+        "title_groups": [
+          "Benefits",
+          "HR Director/Manager"
+        ]
       },
       "Influencer": {
-        "titles": ["(wellness|health promotion|wellbeing) (coordinator|director|manager)", "employee wellness", "procurement", "purchasing (director|manager)"],
-        "title_groups": ["Wellness", "Procurement"]
+        "titles": [
+          "employee wellness",
+          "(wellness|health promotion|wellbeing) (coordinator|director|manager)",
+          "(director|executive director) of (student |university |campus )?health (services|and wellness)",
+          "student health (center )?director",
+          "environmental health (and|&) safety",
+          "procurement",
+          "purchasing (director|manager)"
+        ],
+        "title_groups": [
+          "Wellness",
+          "University Health Services",
+          "Occupational Health",
+          "Procurement"
+        ]
       }
     },
     "Senior Living": {
       "Primary DM": {
-        "titles": ["administrator", "executive director", "licensed nursing home administrator", "community director"],
-        "title_groups": ["Senior Living Administrator"]
+        "titles": [
+          "administrator",
+          "executive director",
+          "licensed nursing home administrator",
+          "community director"
+        ],
+        "title_groups": [
+          "Senior Living Administrator"
+        ]
       },
       "Secondary DM": {
-        "titles": ["director of nursing", "don", "director of health services", "health and wellness director", "resident care (director|coordinator)", "special care coordinator"],
-        "title_groups": ["Other"]
+        "titles": [
+          "director of nursing",
+          "don",
+          "director of health services",
+          "health and wellness director",
+          "resident care (director|coordinator)",
+          "special care coordinator"
+        ],
+        "title_groups": [
+          "Other"
+        ]
       },
       "Influencer": {
-        "titles": ["(wellness|life enrichment|activities|activity) director", "assistant administrator", "regional (director|vice president) of operations", "infection preventionist", "staff development coordinator"],
-        "title_groups": ["Wellness", "Facility Administrator", "Other"]
+        "titles": [
+          "(wellness|life enrichment|activities|activity) director",
+          "assistant administrator",
+          "regional (director|vice president) of operations",
+          "infection preventionist",
+          "staff development coordinator"
+        ],
+        "title_groups": [
+          "Wellness",
+          "Facility Administrator",
+          "Other"
+        ]
       }
     },
     "Government": {
       "Primary DM": {
-        "titles": ["(director|chief) of (human resources|hr)", "human resources director", "hr director", "chief people officer"],
-        "fallback_small_site": {"applies_when": "local_staff < 100 and no HR role found", "titles": ["town manager", "city manager", "county manager", "town clerk", "finance director"], "title_group": "Owner/GM"},
-        "title_groups": ["HR Director/Manager"]
+        "titles": [
+          "(director|chief) of (human resources|hr)",
+          "human resources director",
+          "hr director",
+          "chief people officer"
+        ],
+        "fallback_small_site": {
+          "applies_when": "local_staff < 100 and no HR role found",
+          "titles": [
+            "town manager",
+            "city manager",
+            "county manager",
+            "town clerk",
+            "finance director"
+          ],
+          "title_group": "Owner/GM"
+        },
+        "title_groups": [
+          "HR Director/Manager"
+        ]
       },
       "Secondary DM": {
-        "titles": ["benefits (manager|administrator|coordinator|specialist)", "risk (manager|management)", "safety (and|&) risk", "hr manager", "human resources manager"],
-        "title_groups": ["Benefits", "HR Director/Manager"]
+        "titles": [
+          "benefits (manager|administrator|coordinator|specialist)",
+          "risk (manager|management)",
+          "safety (and|&) risk",
+          "hr manager",
+          "human resources manager"
+        ],
+        "title_groups": [
+          "Benefits",
+          "HR Director/Manager"
+        ]
       },
       "Influencer": {
-        "titles": ["wellness (coordinator|manager|program)", "employee health", "purchasing (director|manager|agent)", "procurement"],
-        "title_groups": ["Wellness", "Procurement"]
+        "titles": [
+          "wellness (coordinator|manager|program)",
+          "employee health",
+          "purchasing (director|manager|agent)",
+          "procurement"
+        ],
+        "title_groups": [
+          "Wellness",
+          "Procurement"
+        ]
       }
     }
   },
   "title_group_lookup": {
     "_about": "Map a published job title to a title_group (Lookups). First match wins.",
     "order": [
-      ["chief human resources officer|chro|chief people officer", "CHRO"],
-      ["benefit|total rewards", "Benefits"],
-      ["wellness|wellbeing|health promotion", "Wellness"],
-      ["occupational health|ehs|environmental,? health|safety", "Occupational Health"],
-      ["school nurse|\\bnurse\\b", "School Nurse"],
-      ["head of school|principal|headmaster", "Principal/Head of School"],
-      ["school operations|business manager", "School Operations"],
-      ["health services|student health|campus health", "University Health Services"],
-      ["student affairs|student life|dean of students", "Student Affairs"],
-      ["nursing home administrator|executive director|administrator", "Senior Living Administrator"],
-      ["facilit", "Facility Administrator"],
-      ["procurement|purchasing|vendor", "Procurement"],
-      ["owner|president|general manager|plant manager|town manager|city manager|county manager", "Owner/GM"],
-      ["human resources|\\bhr\\b|people", "HR Director/Manager"]
+      [
+        "chief human resources officer|chro|chief people officer",
+        "CHRO"
+      ],
+      [
+        "benefit|total rewards",
+        "Benefits"
+      ],
+      [
+        "wellness|wellbeing|health promotion",
+        "Wellness"
+      ],
+      [
+        "occupational health|ehs|environmental,? health|safety",
+        "Occupational Health"
+      ],
+      [
+        "school nurse|\\bnurse\\b",
+        "School Nurse"
+      ],
+      [
+        "head of school|principal|headmaster",
+        "Principal/Head of School"
+      ],
+      [
+        "school operations|business manager",
+        "School Operations"
+      ],
+      [
+        "health services|student health|campus health",
+        "University Health Services"
+      ],
+      [
+        "student affairs|student life|dean of students",
+        "Student Affairs"
+      ],
+      [
+        "nursing home administrator|executive director|administrator",
+        "Senior Living Administrator"
+      ],
+      [
+        "facilit",
+        "Facility Administrator"
+      ],
+      [
+        "procurement|purchasing|vendor",
+        "Procurement"
+      ],
+      [
+        "owner|president|general manager|plant manager|town manager|city manager|county manager",
+        "Owner/GM"
+      ],
+      [
+        "human resources|\\bhr\\b|people",
+        "HR Director/Manager"
+      ]
     ],
     "default": "Other",
     "note": "'administrator' maps to Senior Living Administrator only in the Senior Living segment; elsewhere use Facility Administrator or Other."

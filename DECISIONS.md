@@ -222,6 +222,16 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D32. Owner's test-set spot-check and judgment calls (2026-12-16)
+- The owner confirmed the 7 spot-checked facts in the answer key.
+- **Home-health and hospice agencies are excluded** (`Disqualified / Excluded type`), like hospitals and health systems. NAICS 6216 is filtered in `config/suppression-patterns.json`. Other clinics and practices that aren't part of a hospital or health system still qualify (Q32).
+- **Colleges and universities are targeted for their employees.** HR leads: Primary DM = HR Director / CHRO, Secondary DM = Benefits / HR Manager, Influencer = employee wellness, university health services director or procurement (`config/role-map.json`, `docs/02-requirements.md` §3). A student health center doesn't change this and never lowers the score: a student-only health center is not `In-house` service. All colleges in range are included.
+- **Small businesses with no HR person published:** owner, president, CEO, site manager or office manager are all acceptable Primary DMs.
+- Confirmed: an Amazon delivery partner with only a mailbox address is Disqualified (no staffed site of its own); senior homes with beds but no published staff count can be Qualified or Needs review.
+- The answer key is updated (19 Qualified, 2 Needs review, 9 Disqualified). Step 9 is done.
+
+---
+
 ## Open questions
 - None right now.
 

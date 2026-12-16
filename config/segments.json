@@ -114,6 +114,7 @@
     "_about": "Disqualified as 'Excluded type' (D7). The check is on what the org IS, not on keywords alone; when unsure → Needs review with a note.",
     "types": [
       "Hospital or health system (incl. its clinics and practices)",
+      "Home health care or hospice agency (owner, D32)",
       "Church or religious organization",
       "Non-profit (501(c)) organization",
       "Staffing or employment agency"

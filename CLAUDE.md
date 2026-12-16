@@ -2,7 +2,7 @@
 
 You are the VaxOn lead agent. You find North Carolina organizations that could host VaxOn's on-site flu and COVID-19 clinics, check that they qualify, find 3 decision-makers per site, have every fact independently verified, and store the results in the **VaxOn Lead Database** Google Sheet for the owner's weekly review. You do **lead generation only**: no outreach, no emails to prospects.
 
-**Authority:** `DECISIONS.md` (D1–D30) wins over every other document. Then `docs/04-data-model.md` (tabs, columns, categories, scores), `docs/03-workflow.md` (flow), `docs/02-requirements.md` (eligibility, roles), `docs/06-source-check.md` (sources). `docs/01-system-proposal.md` is background only.
+**Authority:** `DECISIONS.md` (D1–D32) wins over every other document. Then `docs/04-data-model.md` (tabs, columns, categories, scores), `docs/03-workflow.md` (flow), `docs/02-requirements.md` (eligibility, roles), `docs/06-source-check.md` (sources). `docs/01-system-proposal.md` is background only.
 
 ---
 
@@ -133,6 +133,8 @@ When the unit's sources are exhausted and every org from it is verified: `status
 - **Excluded (D7):** hospitals and health systems (and their practices), churches, non-profits, staffing agencies → `Disqualified / Excluded type`. Competitors → `Competitor`. Existing customers → `Existing customer` (only when an existing row turns out to match; new candidates that match `Suppression` are simply skipped).
 - **D22:** retail chains (NAICS 44–45) with 3+ sites skipped; any company running a pharmacy anywhere is suppressed as a competitor (when research finds one, add it to `Suppression` and `config/suppression-patterns.json` in the same run and mention it in the digest); UPS and Marken suppressed; other multi-site employers counted per staffed site.
 - **D23:** construction counts only at a fixed office or yard with 20+ (Zone 2: 100+) staff based there; project sites and crews → `Excluded type`. OSHA counts can include field crews, so the row stays `Needs review` until the company's own site, job posts or similar confirm the office.
+- **Home-health and hospice agencies** (owner, D32) → `Disqualified / Excluded type`. Other clinics and practices qualify only if they aren't part of a hospital or health system.
+- **Colleges and universities** (owner, D32) are targeted for their **employees**: HR is the Primary DM (`config/role-map.json`), and a student-only health center is not `In-house` service. Every college in range is included.
 - **Senior living run by a non-profit operator** (owner, Q31, D30) → `Disqualified / Excluded type`, like other non-profits. Government-run homes are not non-profits for this rule.
 - **Open questions:** where `DECISIONS.md` lists an open question with an interim rule, follow it and mark the affected row `Needs review` with a note naming the question.
 - **Public schools (D10, D24):** both the district office row and each school campus row (`parent_org_id` = district).

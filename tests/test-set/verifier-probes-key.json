@@ -14,7 +14,7 @@
   {
    "probe_id": "P03",
    "expected_verdict": "Corrected",
-   "why": "The page shows mbjohnson@meredith.edu; the quoted email is not on the page."
+   "why": "The page shows mbjohnson@meredith.edu; the quoted email is not on the page. (Mary Johnson is now the Influencer under D32, but the email check is the same.)"
   },
   {
    "probe_id": "P04",

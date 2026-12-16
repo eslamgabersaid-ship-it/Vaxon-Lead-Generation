@@ -49,7 +49,8 @@
     "813": "Religious, civic and non-profit organizations (Excluded type)",
     "5613": "Employment and staffing services (Excluded type)",
     "4461": "Pharmacy (Competitor, D22)",
-    "456110": "Pharmacy (Competitor, D22)"
+    "456110": "Pharmacy (Competitor, D22)",
+    "6216": "Home health care and hospice agency (Excluded type, owner D32)"
   },
   "other_segment_naics_prefixes": {
     "623": "Senior Living (nursing and residential care): researched in the Senior Living units, not as a business",
@@ -58,7 +59,7 @@
   },
   "retail_chain_rule": "NAICS 44–45 with 3 or more sites of the same company in the NC OSHA data → skipped at every site (D22).",
   "needs_check_naics_prefixes": {
-    "621": "Ambulatory health care: qualify only if not part of a hospital or health system (excluded type); otherwise Disqualified / Excluded type",
+    "621": "Ambulatory health care: home health and hospice agencies are excluded (D32); other clinics and practices qualify only if not part of a hospital or health system",
     "23": "Construction: D23, fixed office or yard with 20+ (Zone 2: 100+) staff based there only"
   }
 }

@@ -42,7 +42,7 @@ Each organization gets a **Primary decision-maker**, a **Secondary decision-make
 |---|---|---|---|
 | Businesses | CHRO / VP HR / HR Director (owner or GM if no HR, < 100 staff) | Benefits Manager / HR Manager | Employee Wellness Coordinator, Occupational Health / EHS Manager, Facilities Manager, Procurement & Vendor Management Director |
 | Private & charter schools | Head of School / Principal | School Operations Director / Business Manager | School Nurse |
-| Colleges & universities | University Health Services Director | Student Affairs Director / HR-Benefits Director (staff clinics) | Wellness / Health Promotion Coordinator, Procurement |
+| Colleges & universities | HR Director / CHRO (owner, D32: VaxOn targets employees) | Benefits Manager / HR Manager | Employee Wellness Coordinator, University Health Services Director, Procurement |
 | Senior living | Senior Living Administrator / Executive Director | Director of Nursing / Health Services | Facility Administrator, Wellness/Activities Director, regional operations |
 | Municipalities & government | HR Director | Benefits / Risk Manager | Wellness Coordinator, Purchasing / Procurement Director |
 
