@@ -1,8 +1,8 @@
 {
   "_about": "Job titles -> the 3 contact roles per segment (docs/02-requirements.md §3, DECISIONS D14). Each role lists title patterns in order of preference: take the first pattern that matches a real, sourced person. title_group values must match the Lookups tab. Lower-case, case-insensitive substring/regex patterns.",
   "_rules": [
-    "Exactly 3 Contacts rows per Qualified org: Primary DM, Secondary DM, Influencer. An unfilled role keeps an empty row (full_name blank, email_status 'Not found', linkedin_search_url set).",
-    "One person fills one role only. If the same person is the only match for two roles, put them in the higher role and leave the other empty.",
+    "Every Qualified org has the 3 core rows: Primary DM, Secondary DM, Influencer (an unfilled role keeps an empty row with email_status 'Not found' and a linkedin_search_url). Benefits managers and wellness coordinators found anywhere are added as extra rows (always_capture, D33).",
+    "One person fills one role row only. If the same person is the only match for two roles, put them in the higher role and leave the other empty. Extra benefits/wellness rows (always_capture) never repeat a person already listed.",
     "Prefer a person based at the site. For a branch/location row, a regional or corporate HR person is acceptable for Primary DM only if the evidence shows they cover this site; say so in verifier-visible evidence.",
     "Never use a personal email, mobile or home number (data-model §2.2 'Never collected')."
   ],
@@ -104,7 +104,8 @@
           "chief operating officer",
           "chief financial officer",
           "assistant principal",
-          "dean of students"
+          "dean of students",
+          "benefits (manager|director|coordinator|specialist|administrator)"
         ],
         "district_office_titles": [
           "(director|coordinator) of (student )?health services",
@@ -201,10 +202,12 @@
           "director of health services",
           "health and wellness director",
           "resident care (director|coordinator)",
-          "special care coordinator"
+          "special care coordinator",
+          "benefits (manager|director|coordinator|specialist|administrator)"
         ],
         "title_groups": [
-          "Other"
+          "Other",
+          "Benefits"
         ]
       },
       "Influencer": {
@@ -335,5 +338,27 @@
     "default": "Other",
     "note": "'administrator' maps to Senior Living Administrator only in the Senior Living segment; elsewhere use Facility Administrator or Other."
   },
-  "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords={name_or_title}+{org_name} (link only, never opened by the agent; D3)"
+  "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords={name_or_title}+{org_name} (link only, never opened by the agent; D3)",
+  "always_capture": {
+    "_about": "Owner, D33: benefits managers and wellness coordinators are always recorded when found, at any organization in any segment, even when their role slot is already filled. They become extra Contacts rows: benefits people with role 'Secondary DM', wellness people with role 'Influencer'. The 3 core rows still come first; these are added on top.",
+    "Benefits": {
+      "role": "Secondary DM",
+      "title_group": "Benefits",
+      "titles": [
+        "benefits (manager|director|coordinator|specialist|administrator|analyst)",
+        "total rewards",
+        "compensation (and|&) benefits"
+      ]
+    },
+    "Wellness": {
+      "role": "Influencer",
+      "title_group": "Wellness",
+      "titles": [
+        "(employee )?wellness (coordinator|manager|director|specialist|program)",
+        "wellbeing (coordinator|manager|lead)",
+        "health promotion (coordinator|manager)"
+      ]
+    },
+    "limit": "At most 2 extra rows per org (the strongest sources first), so a big directory doesn't flood the Sheet."
+  }
 }

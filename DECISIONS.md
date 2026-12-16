@@ -232,6 +232,14 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D33. Benefits managers and wellness coordinators always captured (owner, 2026-12-16)
+- At colleges and universities, the contacts include the Benefits Manager (Secondary DM) and wellness coordinators (Influencer), with HR as Primary DM (D32).
+- **At any organization, in any segment,** a benefits manager or wellness coordinator found during research is recorded, even when the Secondary DM or Influencer row is already filled. They are extra `Contacts` rows (benefits → role Secondary DM, wellness → role Influencer), at most 2 per org, never repeating a person. The 3 core rows stay as before.
+- The Approved Leads handoff still has one person per role (the highest-confidence one); the extra contacts stay in `Contacts` for the outreach agent to use.
+- Files: `config/role-map.json` (`always_capture`, benefits and wellness titles in every segment), `CLAUDE.md` §4.7 and §5, `.claude/agents/researcher.md`, `docs/04-data-model.md` §2.2.
+
+---
+
 ## Open questions
 - None right now.
 

@@ -148,7 +148,7 @@ Owner review uses two **filter views** on `Organizations`: "Ready for review" (v
 | last_run_id | ID (→ Run Log) | |
 
 ### 2.2 `Contacts`
-One row per role per site, so **always 3 rows per qualified org**: Primary DM, Secondary DM, Influencer. If a role can't be filled, its row stays with `full_name` blank, `email_status = Not found`, and a LinkedIn search link, so the gap shows in the owner's review.
+One row per role per site, so **always 3 rows per qualified org**: Primary DM, Secondary DM, Influencer. **Plus** (owner, D33) up to 2 extra rows for any benefits manager (role Secondary DM) or wellness coordinator (role Influencer) found at the org, in any segment. If a role can't be filled, its row stays with `full_name` blank, `email_status = Not found`, and a LinkedIn search link, so the gap shows in the owner's review.
 
 | Group | Column | Type | Example / notes |
 |---|---|---|---|
