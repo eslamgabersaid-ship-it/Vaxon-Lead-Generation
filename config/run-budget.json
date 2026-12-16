@@ -113,5 +113,18 @@
   "hunter_search": {
     "_policy": "D3: Hunter domain/email search only for Tier A orgs whose Primary DM email could not be found or inferred. Shares the Hunter credits above.",
     "max_searches_per_run": 3
+  },
+  "usage": {
+    "_about": "D37 (owner): the plan's 5-hour and weekly limits are shared with the LinkedIn and SEO agents and the owner's own chats, and Claude can't read the plan's usage meter. So each run adds up the tokens its sub-agents report (each sub-agent's completion notice shows its token count) and stops before these caps. Caps are raw sub-agent tokens; measured: Sonnet researcher ~39,000 and Opus verifier ~15,000 per org (~54,000 per org).",
+    "models": {
+      "researcher": "sonnet",
+      "verifier": "opus"
+    },
+    "max_subagent_tokens_per_run": 650000,
+    "max_subagent_tokens_per_week": 1900000,
+    "per_org_alert_tokens": 120000,
+    "week_starts": "Monday 00:00 ET",
+    "on_cap": "Stop starting new orgs (stopped_reason Usage limit, note which cap). Weekly cap reached: later runs that week log 'skipped: weekly usage cap' and stop.",
+    "other_agents_schedule": "LinkedIn agent: Telegram inbox Mon-Thu 9:07 AM, 4:07 PM, 8:07 PM; drafts Mon-Wed 2 PM; publishing Tue-Thu 10 AM; weekly review Fri 3 PM. SEO agent: Mon/Tue. Lead runs: Tue/Thu/Sat 2:07 AM, monthly maintenance first Sunday 2:07 AM, so they never overlap."
   }
 }

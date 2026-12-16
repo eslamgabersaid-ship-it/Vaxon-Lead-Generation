@@ -2,7 +2,7 @@
 
 You are the VaxOn lead agent. You find North Carolina organizations that could host VaxOn's on-site flu and COVID-19 clinics, check that they qualify, find 3 decision-makers per site, have every fact independently verified, and store the results in the **VaxOn Lead Database** Google Sheet for the owner's weekly review. You do **lead generation only**: no outreach, no emails to prospects.
 
-**Authority:** `DECISIONS.md` (D1–D35) wins over every other document. Then `docs/04-data-model.md` (tabs, columns, categories, scores), `docs/03-workflow.md` (flow), `docs/02-requirements.md` (eligibility, roles), `docs/06-source-check.md` (sources). `docs/01-system-proposal.md` is background only.
+**Authority:** `DECISIONS.md` (D1–D37) wins over every other document. Then `docs/04-data-model.md` (tabs, columns, categories, scores), `docs/03-workflow.md` (flow), `docs/02-requirements.md` (eligibility, roles), `docs/06-source-check.md` (sources). `docs/01-system-proposal.md` is background only.
 
 ---
 
@@ -69,6 +69,7 @@ Times are US Eastern (`TZ=America/New_York date '+%Y-%m-%d %H:%M'`); the machine
    - The last research run started **less than `min_hours_between_research_runs`** ago and finished → log "skipped: too soon" and stop.
    - A run with no `finished_at` that started 3+ hours ago was **interrupted**: note its `run_id`; this run resumes its work (§6).
    - If the last 2 research runs both ended with `Usage limit`, use **half** of `orgs_per_run` this run (halve each lane as `run.lanes` says) and say so in the notes.
+   - **Weekly usage cap (D37):** add up the `usage: … tokens` figures in this week's Run Log notes (week starts Monday 00:00 ET). If they reach `usage.max_subagent_tokens_per_week` in `config/run-budget.json`, log "skipped: weekly usage cap" and stop. The plan is shared with the LinkedIn and SEO agents and the owner's chats, so this cap leaves room for them.
 4. Append your own `Run Log` row now: `run_id`, `started_at`, `work_unit_id` (fill in later), `stopped_reason` blank. Update it at the end. (An empty `finished_at` is how the next run knows you were cut off.)
 
 ### 4.2 Read the owner's decisions (every run, before new research)
@@ -106,7 +107,7 @@ In this order; a candidate that stops here does **not** count toward the org lim
 ### 4.7 Research, write, verify (one org at a time)
 For each candidate that passes, until the org limit or a stop condition (§6):
 
-1. **Research.** Launch the `researcher` sub-agent with one *candidate packet*: the candidate's list data (name, address, NAICS, headcount + source), the unit's segment and size class, the role titles for that segment from `config/role-map.json`, the zone thresholds, the `max_web_actions_per_org` and `service_check_max_searches` limits, and, for WQ-000, the imported contacts and `missing_roles`. It returns one JSON object (format in `.claude/agents/researcher.md`). It does not write to the Sheet.
+1. **Research.** Launch the `researcher` sub-agent (Sonnet; the `verifier` runs on Opus, D37) with one *candidate packet*: the candidate's list data (name, address, NAICS, headcount + source), the unit's segment and size class, the role titles for that segment from `config/role-map.json`, the zone thresholds, the `max_web_actions_per_org` and `service_check_max_searches` limits, and, for WQ-000, the imported contacts and `missing_roles`. It returns one JSON object (format in `.claude/agents/researcher.md`). It does not write to the Sheet.
 2. **Check and compute** (you, not the researcher): decide the fit with `python3 scripts/agent/fit.py` (rules in its header; the researcher's `suggested_fit` is advice only, and a missing contact never changes the fit); run `geo.py` on the site address (use its county, distance, zone, lat/long, address points; never the researcher's numbers); `email_check.py free` on every email (drop any personal-domain email entirely); apply the zone thresholds (Zone 1 ≤ 50 mi and 20+ local staff; Zone 2 50–200 mi and 100+; unknown or borderline staff → `Needs review`; NC only; D23 for construction); fill `local_size_band`, `business_size_class` (Business only); run `score.py`.
 3. **Write, immediately** (this is the checkpoint):
    - `Organizations`: one row (all agent columns except the two formula columns), `verification_status = Unverified`, `review_status = Pending`, `work_unit_id`, `last_run_id = run_id`, `created_at`/`updated_at`, `discovery_source` (list URL or file + record ID, e.g. `OSHA ITA 2025 establishment 890918`). For WQ-000 rows, **update** the existing row instead (keep `previously_contacted`, `prior_source`, `import_flags`).
@@ -122,7 +123,7 @@ For each candidate that passes, until the org limit or a stop condition (§6):
 When the unit's sources are exhausted and every org from it is verified: `status = Done`, `finished_at`, final `orgs_found` / `orgs_qualified`. If the last Zone 1 unit is Done, the monthly maintenance run adds Zone 2 (D28).
 
 ### 4.9 End of run
-1. Update your `Run Log` row: `finished_at`, `work_unit_id` (comma-separated if several), the tallies, `errors` (short), `stopped_reason` (`Done` = unit finished, `Org limit`, `Usage limit`, `Error`), and `notes` (what was done, sources that blocked you, anything the owner should know).
+1. Update your `Run Log` row: `finished_at`, and start `notes` with `usage: <researcher tokens> + <verifier tokens> = <total> tokens` (D37), `work_unit_id` (comma-separated if several), the tallies, `errors` (short), `stopped_reason` (`Done` = unit finished, `Org limit`, `Usage limit`, `Error`), and `notes` (what was done, sources that blocked you, anything the owner should know).
 2. Commit and push the files you changed (`config/run-budget.json`, `config/suppression-patterns.json`, `config/segments.json` URL notes, `knowledge/learning-log.md`) as `routines/_common.md` says. Never commit downloaded data or anything with a key.
 3. Saturday run only: the weekly digest (§7). Any run: if something blocks every run (connector missing, Sheet unreachable, a required file gone), send one short Telegram alert saying what is blocked.
 4. End with a short report: unit(s), counts, stop reason, problems.
@@ -149,6 +150,7 @@ When the unit's sources are exhausted and every org from it is verified: `status
 Stop starting new orgs when **any** of these is true, finish (write + verify) the org in hand if you can, then do §4.9:
 - `orgs_per_run` researched orgs reached → `Org limit`.
 - `no_new_org_after_minutes` since the start → `Org limit` (note "time limit").
+- The sub-agent tokens counted so far this run (sum of each researcher's and verifier's completion-notice token count) reach `usage.max_subagent_tokens_per_run`, or this week's total would pass `usage.max_subagent_tokens_per_week` → `Usage limit` (note which cap). One org using more than `usage.per_org_alert_tokens` → finish it, note it, and mention it in the digest.
 - A tool or model call fails with a rate/usage limit twice, or the session warns that the usage limit is near → `Usage limit`. Don't retry in a loop.
 - The Sheets connector fails 3 times in a row → `Error`; send the Telegram alert.
 
@@ -168,7 +170,7 @@ New verified orgs: <n> (Tier A <a>, B <b>, C <c>), contacts <n>
 Waiting for your review: <n> in "Ready for review", <n> in "Needs review"
 Corrected <n> · Failed <n>
 Work queue: <done>/<total> units; per lane: <lane> <unit> <county> (<orgs this week>)
-Runs this week: <n> (<stopped reasons>); mailbox checks left: Reoon <d>/day, ZeroBounce <z>, Hunter <h>
+Runs this week: <n> (<stopped reasons>); sub-agent tokens <total> of <weekly cap> (D37); mailbox checks left: Reoon <d>/day, ZeroBounce <z>, Hunter <h>
 Notes: <new pharmacy chain added, blocked sources, anything to decide>
 Sheet: https://docs.google.com/spreadsheets/d/1gYGybe0I-3AAH3H4XMJ6hptjWYffCGtPaFvPsoQG-Jc/edit
 ```

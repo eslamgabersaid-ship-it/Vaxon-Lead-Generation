@@ -264,6 +264,14 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D37. Sonnet researcher + Opus verifier, and a usage watch (owner, 2026-12-16)
+- **Models:** `researcher` on Sonnet, `verifier` on Opus (`model:` in `.claude/agents/`). Measured: ~39,000 + ~15,000 = ~54,000 sub-agent tokens per org; the verifier stays on the stronger model because it is the safety net (Opus caught 8/8 planted errors, Sonnet 7/8).
+- **Usage watch:** Claude can't read the plan's usage meter, and the plan is shared with the LinkedIn and SEO agents and the owner's chats. So each run adds up its sub-agents' token counts, writes them at the start of the Run Log notes (`usage: … tokens`), stops at a per-run cap (650,000) and skips runs once the weekly cap (1,900,000) is reached, and the Saturday digest reports the week's total against the cap. Caps live in `config/run-budget.json` → `usage`; tune them after the first two weeks against the owner's usage meter.
+- The lead runs (Tue/Thu/Sat and first Sunday, 2:07 AM ET) don't overlap the LinkedIn and SEO agents' schedules.
+- Still to choose at step 12: the model for the routine's main agent (orchestration only: Sheet reads/writes and scripts; Sonnet would keep its share small).
+
+---
+
 ## Open questions
 - None right now.
 
