@@ -3,17 +3,45 @@
   "pharmacy_chains": {
     "reason": "Competitor",
     "disqualify_reason": "Competitor",
-    "patterns": ["\\bCVS\\b", "WALGREEN", "WAL ?-?MART", "SAM'?S CLUB", "HARRIS TEETER", "PUBLIX", "KROGER", "COSTCO", "\\bTARGET\\b"]
+    "patterns": [
+      "\\bCVS\\b",
+      "WALGREEN",
+      "WAL ?-?MART",
+      "SAM'?S CLUB",
+      "HARRIS TEETER",
+      "PUBLIX",
+      "KROGER",
+      "COSTCO",
+      "\\bTARGET\\b",
+      "\\bAMAZON\\b",
+      "PILLPACK"
+    ],
+    "note": "Amazon added 2026-12-16 (owner, Q29): Amazon Pharmacy / PillPack make it a pharmacy chain under D22."
   },
   "owner_request": {
     "reason": "Owner request",
     "disqualify_reason": "Excluded type",
-    "patterns": ["\\bUPS\\b", "UNITED PARCEL", "MARKEN"]
+    "patterns": [
+      "\\bUPS\\b",
+      "UNITED PARCEL",
+      "MARKEN"
+    ]
   },
   "competitors": {
     "reason": "Competitor",
     "disqualify_reason": "Competitor",
-    "patterns": ["JOSEF'?S PHARMACY", "SOUTHERN VILLAGE PHARMACY", "WAKEMED", "AFC URGENT CARE", "CONCENTRA", "PASSPORT HEALTH", "RAMP HEALTH", "\\bNOVIR\\b", "BLUEHIVE", "MOBILE HEALTH"]
+    "patterns": [
+      "JOSEF'?S PHARMACY",
+      "SOUTHERN VILLAGE PHARMACY",
+      "WAKEMED",
+      "AFC URGENT CARE",
+      "CONCENTRA",
+      "PASSPORT HEALTH",
+      "RAMP HEALTH",
+      "\\bNOVIR\\b",
+      "BLUEHIVE",
+      "MOBILE HEALTH"
+    ]
   },
   "excluded_naics_prefixes": {
     "622": "Hospital (Excluded type)",

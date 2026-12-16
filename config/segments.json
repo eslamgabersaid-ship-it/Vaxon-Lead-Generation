@@ -17,9 +17,18 @@
       "loader": "python3 scripts/agent/osha_candidates.py --county <County> --size mid --offset <cursor> --limit <n>",
       "then": "When the OSHA list for the county is exhausted, add office-type businesses from the county's chamber of commerce directory (D21) only if the run still has room; those rows usually land in Needs review (no public headcount).",
       "chamber_directories": {
-        "Wake": ["Cary Chamber (about 1,200 members, by category; docs/06 row 1b)", "Raleigh Chamber", "Morrisville Chamber", "Apex Chamber"],
-        "Durham": ["Greater Durham Chamber"],
-        "Orange": ["Chapel Hill-Carrboro Chamber"],
+        "Wake": [
+          "Cary Chamber (about 1,200 members, by category; docs/06 row 1b)",
+          "Raleigh Chamber",
+          "Morrisville Chamber",
+          "Apex Chamber"
+        ],
+        "Durham": [
+          "Greater Durham Chamber"
+        ],
+        "Orange": [
+          "Chapel Hill-Carrboro Chamber"
+        ],
         "_how": "URLs not confirmed yet: search '<chamber name> member directory'; record the directory URL here once found. Other counties: search '<County> County NC chamber of commerce member directory'. Public directory pages only: never log in, never bypass a bot wall."
       },
       "headcount_source": "public_list (OSHA ITA 2025 annual average employees at the site)",
@@ -67,7 +76,7 @@
       "key": "senior_living",
       "source_prefix": "DHSR adult care list",
       "segment": "Senior Living",
-      "loader": "1) CMS nursing homes (tested): https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0 with conditions state = NC and countyparish = <County> (certified beds, average residents/day). 2) NC DHSR adult care home list PDF (tested; licensed beds + administrator name). Never the 2021 DHSR TXT file. Family care homes (2–6 beds) are below the size threshold.",
+      "loader": "1) CMS nursing homes (tested): https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0 with conditions state = NC and countyparish = <County> (certified beds, average residents/day). 2) NC DHSR adult care home list PDF (tested; licensed beds + administrator name). Never the 2021 DHSR TXT file. Family care homes (2–6 beds) are below the size threshold. Skip CMS rows whose ownership_type starts with 'Non profit' (D30); for DHSR rows, check the operator on the facility site or the NC Secretary of State record and exclude non-profit operators.",
       "size": "Staff from the facility site or job posts; beds/residents → population_served. A facility with 20+ staff is common at 50+ beds; record the staff source honestly (indirect estimate → Needs review).",
       "cursor_format": "cms:<last CCN done> then dhsr:<last facility name done>"
     }
@@ -103,7 +112,12 @@
   },
   "excluded_types": {
     "_about": "Disqualified as 'Excluded type' (D7). The check is on what the org IS, not on keywords alone; when unsure → Needs review with a note.",
-    "types": ["Hospital or health system (incl. its clinics and practices)", "Church or religious organization", "Non-profit (501(c)) organization", "Staffing or employment agency"],
-    "exceptions": "Public schools, colleges and government bodies are not 'non-profits' for this rule. Senior living facilities run by a non-profit operator: Needs review (owner to decide), note the operator."
+    "types": [
+      "Hospital or health system (incl. its clinics and practices)",
+      "Church or religious organization",
+      "Non-profit (501(c)) organization",
+      "Staffing or employment agency"
+    ],
+    "exceptions": "Public schools, colleges and government bodies are not 'non-profits' for this rule. Senior living run by a non-profit operator IS excluded (owner, Q31, D30): Disqualified / Excluded type."
   }
 }

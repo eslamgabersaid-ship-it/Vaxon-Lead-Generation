@@ -205,11 +205,16 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
-## Open questions
-- **Q28. Live branch.** The routines check out and push to `main`, but the repo has no `main` yet (the default branch is `claude/determined-pascal-kii185`). Before step 12, merge this work into `main` (or tell Claude which branch is live, and `routines/_common.md` changes in one line).
-- **Q29. Amazon and online pharmacies.** D22 suppresses any company that runs a pharmacy anywhere. Amazon runs Amazon Pharmacy (online, plus PillPack). Does that count? Amazon has 41 NC sites in the OSHA data (e.g. the Durham DRT8 delivery station, 241 staff). Until you answer, Amazon sites are researched and land in *Needs review* with a note.
-- **Q30. Pace.** At 15 orgs × 3 runs a week, WQ-000 (347 imported orgs) takes about 8 weeks and Wake mid-size businesses (651 sites, largest first) about 15 more, before any other segment starts. Keep the order, or split each run (e.g. 10 orgs from WQ-000 + 5 new)? Best decided after step 10 measures usage per org.
-- **Q31. Senior living run by non-profits.** Many assisted-living and nursing homes have a non-profit operator. Exclude them like other non-profits, or keep them (residents are Medicare patients VaxOn can vaccinate)? For now they go to *Needs review*.
-- **Q32. Small assumptions to confirm:** imported Brevo emails score like a guessed email (10 of 35 points) until re-found or checked; clinics and practices (NAICS 621) that aren't part of a hospital or health system are allowed; the middle size-band fit points (50–99 → 15, 100–249 → 22, 250–499 → 28, 500–999 → 32) were interpolated.
+## D30. Owner answers to Q28–Q32 (2026-12-16)
+- **Q28, live branch:** approved. The step 8 work is merged into a new `main` branch; the routines check out and push to `main`.
+- **Q29, Amazon:** suppressed as a pharmacy chain (Amazon Pharmacy / PillPack, D22). Added to the Sheet's `Suppression` tab (Amazon, amazon.com, Amazon Pharmacy, PillPack; reason Competitor) and to `config/suppression-patterns.json`. No imported organization matched.
+- **Q30, pace:** each run is **split across the segments** instead of finishing one segment before the next, with senior living lowest. The 15 org slots per run go to 8 lanes, worked in this order: Brevo import 3, mid-size businesses 3, large employers 2, private & charter schools 2, colleges 2, government 1, public schools 1, senior living 1. Each lane works through its own units in the Work Queue order (Zone 1 counties nearest first, then Zone 2), so several units are *In progress* at once. If a run is cut short, the later lanes wait, so senior living always comes last. A lane with nothing left passes its slots on. The weights are in `config/run-budget.json` → `run.lanes`; `CLAUDE.md` §4.4. This replaces the strict segment-by-segment order of D10/D28 for scheduling (the owner's order still sets the lane order).
+- **Q31:** senior living run by a **non-profit operator is excluded** (`Disqualified / Excluded type`). The CMS loader skips non-profit ownership types; for DHSR homes the agent checks the operator.
+- **Q32:** the assumptions are approved: imported Brevo emails score like guessed emails (10 of 35 points) until re-found or checked; clinics and practices that aren't part of a hospital or health system are allowed; the interpolated middle size-band points stand.
 
-Answered: Q1–Q27 (D7, D10, D13, D16, D17, D19, D21–D26).
+---
+
+## Open questions
+- None right now.
+
+Answered: Q1–Q32 (D7, D10, D13, D16, D17, D19, D21–D26, D30).

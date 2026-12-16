@@ -9,7 +9,7 @@ Follow `routines/_common.md`, then `CLAUDE.md`.
 2. Before the end-of-run steps, build the **weekly digest** (`CLAUDE.md` §7) for the 7 days ending now:
    - counts from `Run Log` rows of this week (runs, stop reasons) and from `Organizations` rows with `last_run_id` from this week's runs (new verified orgs by tier, corrected, failed);
    - waiting for the owner: verified + `review_status = Pending` (the "Ready for review" view) and `fit_status = Needs review`;
-   - work queue position (current unit, done/total units);
+   - work queue position (units done/total; each lane's current unit and county);
    - free email checks left: `python3 scripts/agent/email_check.py balances`;
    - notes: new pharmacy chains or competitors added to Suppression, sources that blocked the agent, anything the owner must decide.
    Write it to a scratch file and send it with `python3 scripts/agent/telegram_send.py <file>`. No contact names, emails or phones in the message.
