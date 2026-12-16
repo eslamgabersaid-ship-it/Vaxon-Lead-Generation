@@ -3,6 +3,8 @@
 Usage:
   python3 scripts/agent/geo.py "917 JR Industrial Dr, Sanford, NC 27330"
   python3 scripts/agent/geo.py --zip 27330            # ZIP-centre fallback, no network
+If the address doesn't match, it falls back to the ZIP centre, then (PO-box-only ZIPs) to the
+town centre from data/geo/nc_places.csv.
 
 Prints JSON: {match: exact|approximate|none, matched_address, state, county, lat, lon,
 distance_miles, zone, address_points}. `address_points` is the org-confidence address
@@ -40,6 +42,24 @@ def from_zip(z):
             "address_points": 5}
 
 
+_PLACES = None
+
+
+def from_place(city):
+    """Town/CDP centre from data/geo/nc_places.csv (Census 2020 Gazetteer), for PO-box-only ZIPs."""
+    global _PLACES
+    import csv
+    if _PLACES is None:
+        with open(lib.path("data/geo/nc_places.csv"), encoding="utf-8") as f:
+            _PLACES = {r["place"].lower(): r for r in csv.DictReader(f)}
+    r = _PLACES.get((city or "").strip().lower())
+    if not r:
+        return None
+    d = float(r["miles_from_cary"])
+    return {"match": "approximate", "matched_address": f"{r['place']} {r['type']} centre", "state": "NC", "county": "",
+            "lat": float(r["lat"]), "lon": float(r["lon"]), "distance_miles": d, "zone": lib.zone_for(d), "address_points": 5}
+
+
 def main():
     args = sys.argv[1:]
     if not args:
@@ -54,7 +74,13 @@ def main():
     if not m:
         z = next((t for t in address.replace(",", " ").split()[::-1] if t[:5].isdigit() and len(t) >= 5), "")
         res = from_zip(z) if z else {"match": "none", "address_points": 0}
-        res["note"] = "No Census address match" + (f" ({j['error']})" if "error" in j else "") + ("; used ZIP centre" if z else "")
+        how = "ZIP centre"
+        if res.get("match") == "none":
+            parts = [p.strip() for p in address.split(",")]
+            city = parts[-2] if len(parts) >= 3 else (parts[0] if len(parts) == 1 else parts[-2])
+            res = from_place(city) or res
+            how = "town centre" if res.get("match") != "none" else "nothing"
+        res["note"] = "No Census address match" + (f" ({j['error']})" if "error" in j else "") + f"; used {how}"
         print(json.dumps(res))
         return
     best = m[0]
