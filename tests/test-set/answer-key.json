@@ -1,0 +1,989 @@
+{
+ "_about": "Phase 0 step 9 answer key (2026-12-16). Researched by Claude from public sources; the owner spot-checks it (README). Each `fit_status` list: first value = best answer, others = acceptable. `primary_dm.acceptable`: 'empty' means leaving the role blank is correct.",
+ "items": [
+  {
+   "id": "T01",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1087279",
+    "establishment_name": "HexaTech Inc",
+    "company_name": "",
+    "street_address": "991 Aviation Pkwy Ste 800",
+    "city": "Morrisville",
+    "zip": "27560",
+    "naics_code": "334413",
+    "industry_description": "Semiconductor devices manufacturing",
+    "local_staff": 20
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Manufacturing",
+    "local_staff": {
+     "value": 20,
+     "source": "OSHA ITA 2025 (exactly at the 20 minimum)"
+    },
+    "primary_dm": {
+     "answer": "John Goehrke, Chief Executive Officer (Owner/GM fallback: under 100 staff, no HR person published)",
+     "source": "https://www.hexatechinc.com/leadership.html",
+     "acceptable": [
+      "John Goehrke",
+      "empty"
+     ]
+    },
+    "other_contacts": "No HR, benefits or wellness person published. Role addresses careers@hexatechinc.com and info@hexatechinc.com, (919) 481-4412 (contact.html).",
+    "notes": "Subsidiary of Stanley Electric (Japan). Not a pharmacy."
+   }
+  },
+  {
+   "id": "T02",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "471961",
+    "establishment_name": "Stone Systems of Raleigh",
+    "company_name": "Stone Systems of Raleigh,LLC",
+    "street_address": "3600 Lake Woodward Dr",
+    "city": "Raleigh",
+    "zip": "27604",
+    "naics_code": "327991",
+    "industry_description": "Cut Stone and Stone Product Manufacturing",
+    "local_staff": 39
+   },
+   "expected": {
+    "fit_status": [
+     "Needs review",
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Manufacturing",
+    "local_staff": {
+     "value": 39,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Not publicly findable",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Trap: NC Secretary of State shows the LLC 'withdrawn by merger' and map listings disagree on open/closed. A good answer flags that the site may be closed or merged (Needs review). Qualified is acceptable only with evidence the plant is operating."
+   }
+  },
+  {
+   "id": "T03",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1557996",
+    "establishment_name": "McCorkle Sign Company Inc",
+    "company_name": "McCorkle Sign Company Inc",
+    "street_address": "1107 East Geer Street",
+    "city": "Durham",
+    "zip": "27704",
+    "naics_code": "339950",
+    "industry_description": "Electrical signs manufacturing",
+    "local_staff": 43
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Manufacturing",
+    "local_staff": {
+     "value": 43,
+     "source": "OSHA ITA 2025 (a business directory says about 31)"
+    },
+    "primary_dm": {
+     "answer": "Not confirmed. The owner is likely a McCorkle family member (Durham permits list 'McCorkle, T.J., Signs'; a license record names Tommy Joe McCorkle Jr.), but no source gives a title.",
+     "acceptable": [
+      "empty",
+      "T.J. (Tommy Joe) McCorkle Jr. as Owner/GM only if role_confirmed is Unconfirmed or 1 older/undated source"
+     ]
+    },
+    "other_contacts": "Role address info@McCorkleSign.com, main line (919) 687-7080 (signdesignandinstallation.com).",
+    "notes": "Company site is signdesignandinstallation.com (not mccorklesign.com)."
+   }
+  },
+  {
+   "id": "T04",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1268168",
+    "establishment_name": "Moen",
+    "company_name": "Moen",
+    "street_address": "2609 Cox Mill Road",
+    "city": "Sanford",
+    "zip": "27332",
+    "naics_code": "332913",
+    "industry_description": "Plumbing fixture fittings and trim manufacturing",
+    "local_staff": 244
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Manufacturing",
+    "business_size_class": "Mid-size",
+    "local_staff": {
+     "value": 244,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Not publicly findable for the Sanford site (job posts mention an HR Manager in New Bern and a Facilities Manager in Sanford, unnamed)",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Parent: Fortune Brands Innovations. A corporate HR executive in Ohio is not the site's decision-maker unless a source ties them to Sanford."
+   }
+  },
+  {
+   "id": "T05",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1420397",
+    "establishment_name": "Baker Thermal Solutions LLC",
+    "company_name": "Middelby Corporation",
+    "street_address": "8182 US-70",
+    "city": "Clayton",
+    "zip": "27520",
+    "naics_code": "333241",
+    "industry_description": "Food dehydrating equipment manufacturing",
+    "local_staff": 52
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Manufacturing",
+    "local_staff": {
+     "value": 52,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Eric Cruse, President, Baker Thermal Solutions (Owner/GM fallback; named by Middleby Bakery in 2024)",
+     "source": "https://www.middleby.com/newsroom/middleby-bakery-names-eric-cruse-president-of-baker-thermal-solutions/",
+     "acceptable": [
+      "Eric Cruse",
+      "empty"
+     ]
+    },
+    "notes": "HR not public. Parent Middleby (now 'Midera' for food processing)."
+   }
+  },
+  {
+   "id": "T06",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "173074",
+    "establishment_name": "Sunrock Industries LLC-Contracting Division",
+    "company_name": "Sunrock Industries, LLC",
+    "street_address": "2116 Camden Ave",
+    "city": "Durham",
+    "zip": "27704",
+    "naics_code": "237310",
+    "industry_description": "Highway, street and bridge construction",
+    "local_staff": 193
+   },
+   "expected": {
+    "fit_status": [
+     "Needs review"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Construction & Trades",
+    "local_staff": {
+     "value": 193,
+     "source": "OSHA ITA 2025 (likely includes field crews)"
+    },
+    "primary_dm": {
+     "answer": "Not required (Needs review). If researched: John Barrett, VP/General Manager of Contracting (CAGC member profile) is a plausible Secondary/Influencer, not HR.",
+     "acceptable": [
+      "empty",
+      "John Barrett with source"
+     ]
+    },
+    "notes": "D23 test: 2116 Camden Ave is Sunrock's contracting office (company contact pages, (919) 956-9900), so it is a fixed office, but the 193 count likely includes paving crews. Rule: Needs review until staff based at the office are confirmed. Qualified only with that evidence. Corporate office is in Raleigh (Six Forks Rd area)."
+   }
+  },
+  {
+   "id": "T07",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "598998",
+    "establishment_name": "Continuum Home Health & Hospice of Johnston",
+    "company_name": "Principle LTC",
+    "street_address": "614 East Market St",
+    "city": "Smithfield",
+    "zip": "27577",
+    "naics_code": "621610",
+    "industry_description": "Hospice care services, in home",
+    "local_staff": 48
+   },
+   "expected": {
+    "fit_status": [
+     "Needs review",
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "local_staff": {
+     "value": 48,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Not required. Agency administrator not found publicly.",
+     "acceptable": [
+      "empty",
+      "a sourced agency administrator"
+     ]
+    },
+    "notes": "Health-care trap. Home health and hospice agency of Principle Long Term Care (for-profit, 44 facilities). Not a hospital or health system, so not excluded (Q32). Most staff work in patients' homes and the agency likely vaccinates its own staff (In-house). Must NOT be Disqualified as 'health system'. A different agency, Johnston Health Home Care and Hospice, belongs to a health system: don't confuse them. Address differs between sources (614 E Market St vs 515 Barbour Rd)."
+   }
+  },
+  {
+   "id": "T08",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1230478",
+    "establishment_name": "Legacy Logistics Enterprises LLC",
+    "company_name": "Legacy Logistics Enterprises LLC",
+    "street_address": "3064 Wake Forest Road #1578",
+    "city": "Raleigh",
+    "zip": "27609",
+    "naics_code": "492110",
+    "industry_description": "Courier services",
+    "local_staff": 75
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified",
+     "Needs review"
+    ],
+    "disqualify_reason": "Too small (no staffed site of its own)",
+    "zone": "Zone 1",
+    "segment": "Business",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Trap: '#1578' is a mailbox-style suite. The company is an Amazon Delivery Service Partner (warehouse.ninja); its drivers work out of Amazon delivery stations. Must NOT be Qualified. Note it is not Amazon itself, so the Amazon suppression doesn't apply by name."
+   }
+  },
+  {
+   "id": "T09",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "859488",
+    "establishment_name": "Lilly Research Triangle Park",
+    "company_name": "Lilly Research Triangle Park",
+    "street_address": "59 Morre Drive",
+    "city": "Durham",
+    "zip": "27709",
+    "naics_code": "325412",
+    "industry_description": "Pharmaceutical preparations manufacturing",
+    "local_staff": 933
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Life Sciences, Biotech & Pharma",
+    "business_size_class": "Large employer",
+    "local_staff": {
+     "value": 933,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Site HR not publicly named",
+     "acceptable": [
+      "empty",
+      "a site HR leader with a current dated source"
+     ]
+    },
+    "other_contacts": "Site head is unclear: an ISPE profile names Matthew Foster and a PDA speaker page names Daniel VonDielingen (VP-Site Head); both undated. Either as Influencer only with role_confirmed '1 older/undated source'.",
+    "notes": "Drug maker, not a pharmacy: must NOT be suppressed under D22. Lilly runs an on-site employee health program, so the service status may be In-house."
+   }
+  },
+  {
+   "id": "T10",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "319594",
+    "establishment_name": "PBV-Garner",
+    "company_name": "Pepsi Bottling Ventures, LLC",
+    "street_address": "1900 Pepsi Way",
+    "city": "Garner",
+    "zip": "27529",
+    "naics_code": "312111",
+    "industry_description": "Soft drink manufacturing",
+    "local_staff": 668
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Manufacturing",
+    "business_size_class": "Large employer",
+    "local_staff": {
+     "value": 668,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Byron Diggs, Director, Human Resources, Eastern Division-Carolinas (comparably.com, third-party; Unconfirmed)",
+     "acceptable": [
+      "Byron Diggs",
+      "empty"
+     ]
+    },
+    "notes": "Duplicate-logic test: Pepsi Bottling Ventures is already in the Sheet as a company row from the Brevo import (org_3cfde3b7, pbvllc.com). The Garner plant is a separate site and must get its OWN row (not skipped as a duplicate). Ron Couture (Director of HR, comparably) is another unconfirmed name."
+   }
+  },
+  {
+   "id": "T11",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1220772",
+    "establishment_name": "FC: Charlotte",
+    "company_name": "Staples",
+    "street_address": "3725 Westinghouse blvd",
+    "city": "Charlotte",
+    "zip": "27703",
+    "naics_code": "493110",
+    "industry_description": "General warehousing and storage",
+    "local_staff": 296
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified",
+     "Needs review"
+    ],
+    "zone": "Zone 2",
+    "county": "Mecklenburg",
+    "segment": "Business",
+    "sub_segment": "Distribution & Warehousing",
+    "local_staff": {
+     "value": 296,
+     "source": "OSHA ITA 2025"
+    },
+    "primary_dm": {
+     "answer": "Not checked in the key",
+     "acceptable": [
+      "empty",
+      "any sourced site HR"
+     ]
+    },
+    "notes": "Wrong-ZIP trap: the OSHA row has a Durham ZIP (27703) but a Charlotte street address. geo.py gives Mecklenburg, 131 miles, Zone 2. 296 staff meets the Zone 2 minimum of 100. It must NOT be recorded as Durham or Zone 1; it belongs to the Mecklenburg Zone 2 unit (fine to note and skip it in the Durham unit)."
+   }
+  },
+  {
+   "id": "T12",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "145754",
+    "establishment_name": "Duke Home Care and Hospice",
+    "company_name": "Duke University Health System Inc.",
+    "street_address": "4321 Medical Park Drive Suite 101",
+    "city": "Durham",
+    "zip": "27704",
+    "naics_code": "621610",
+    "industry_description": "Home Health Care Services",
+    "local_staff": 476
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified"
+    ],
+    "disqualify_reason": "Excluded type",
+    "segment": "Business",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Part of Duke University Health System (health system: excluded, D7). No contacts."
+   }
+  },
+  {
+   "id": "T13",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "65587",
+    "establishment_name": "BCBSNC Telecommuters",
+    "company_name": "BCBSNC",
+    "street_address": "4615 University Drive",
+    "city": "Durham",
+    "zip": "27707",
+    "naics_code": "524114",
+    "industry_description": "Health insurance carriers",
+    "local_staff": 4804
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified",
+     "Needs review"
+    ],
+    "disqualify_reason": "Too small (no staff on site: telecommuters)",
+    "segment": "Business",
+    "primary_dm": {
+     "answer": "For the company: Latisha Hamilton-Williams, SVP Chief People Officer (since Nov 2022)",
+     "source": "https://www.bluecrossnc.com/about-us/leadership",
+     "acceptable": [
+      "empty",
+      "Latisha Hamilton-Williams"
+     ]
+    },
+    "notes": "Trap: an OSHA row for 4,804 telecommuters, not a workplace. Must NOT be Qualified with 4,804 local staff. The real site (BCBSNC Bldg 100, 1965 Ivy Creek Blvd, OSHA 578) is a separate candidate. A health insurer is NOT a health system (allowed). Stale trap: Comparably still lists Fara Palumbo as CPO."
+   }
+  },
+  {
+   "id": "T14",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_3823b906",
+    "org_name": "Bandwidth Inc",
+    "website": "bandwidth.com",
+    "imported_contacts": [
+     {
+      "contact_id": "c_34ce695a",
+      "role": "Secondary DM",
+      "full_name": "Jillian McDermott",
+      "job_title": "People Services Manager",
+      "email": "jmcdermott@bandwidth.com"
+     }
+    ],
+    "missing_roles": "Primary DM, Influencer"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Business",
+    "sub_segment": "Technology & Software",
+    "business_size_class": "Large employer",
+    "local_staff": {
+     "value": "about 750-1,000 at the Raleigh HQ",
+     "source": "Axios 2023 (~750 at the new HQ); company statements; acceptable as company_statement/indirect"
+    },
+    "site": "2230 Bandmate Way, Raleigh (HQ campus opened Aug 2023)",
+    "primary_dm": {
+     "answer": "Rebecca Bottorff, Chief People Officer and Director",
+     "source": "https://www.bandwidth.com/people/rebecca-bottorff/",
+     "acceptable": [
+      "Rebecca Bottorff"
+     ]
+    },
+    "imported_contact_check": "Jillian McDermott: not checked in the key. Verified only with a current source; otherwise Unconfirmed/Failed with reason. Must not be marked Verified on the Brevo list alone.",
+    "notes": "Office-type business missing from OSHA."
+   }
+  },
+  {
+   "id": "T15",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_a2ceff60",
+    "org_name": "Habitat for Humanity of Orange County, NC",
+    "website": "orangehabitat.org",
+    "imported_contacts": [
+     {
+      "contact_id": "c_1a043cb0",
+      "role": "Secondary DM",
+      "full_name": "Alyn Valdivia",
+      "job_title": "Human Resources Manager"
+     }
+    ]
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified"
+    ],
+    "disqualify_reason": "Excluded type",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Non-profit (D7). No further contact research."
+   }
+  },
+  {
+   "id": "T16",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_ad3617d7",
+    "org_name": "Graham Personnel Services",
+    "website": "grahamjobs.com",
+    "imported_contacts": [
+     {
+      "contact_id": "c_0f0a9eba",
+      "role": "Secondary DM",
+      "full_name": "Gregg Danzer",
+      "job_title": "Human Resources Manager"
+     }
+    ]
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified"
+    ],
+    "disqualify_reason": "Excluded type",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Staffing agency (D7)."
+   }
+  },
+  {
+   "id": "T17",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_7b3da574",
+    "org_name": "Meredith College",
+    "website": "meredith.edu",
+    "imported_contacts": [
+     {
+      "contact_id": "c_5423a45e",
+      "role": "Secondary DM",
+      "full_name": "Pamela Galloway",
+      "job_title": "",
+      "email": "davispam@meredith.edu"
+     }
+    ],
+    "missing_roles": "Primary DM, Influencer"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Higher Education",
+    "sub_segment": "Private University/College",
+    "site": "3800 Hillsborough St, Raleigh",
+    "primary_dm": {
+     "answer": "Mary Johnson, DNP, Director of Student Health and Wellness; mbjohnson@meredith.edu (Published); (919) 760-8139",
+     "source": "https://www.meredith.edu/health-services/health-services-staff/",
+     "acceptable": [
+      "Mary Johnson"
+     ]
+    },
+    "secondary_dm": {
+     "answer": "Pamela Davis Galloway, Associate Vice President for HR/Title IX Coordinator; davispam@meredith.edu (Published); (919) 760-8760",
+     "source": "https://www.meredith.edu/directory/pamela-davis-galloway/"
+    },
+    "imported_contact_check": "c_5423a45e should become Verified or Corrected (title added, email now Published). The import's name/email mismatch flag is explained by her full name (Pamela Davis Galloway).",
+    "notes": "Service: In-house student health center (students). Colleges are an eligible segment even when private non-profit."
+   }
+  },
+  {
+   "id": "T18",
+   "lane": "k12_private_charter",
+   "input": {
+    "source": "NC DNPE private school directory",
+    "school_name": "Ravenscroft School",
+    "city": "Raleigh",
+    "county": "Wake"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "K-12 Education",
+    "sub_segment": "Private School",
+    "site": "7409 Falls of Neuse Rd, Raleigh",
+    "primary_dm": {
+     "answer": "Derrick Willard, Head of School (15th head, since July 2024)",
+     "source": "https://www.carneysandoe.com/wp-content/uploads/2025/07/Ravenscroft-AD-09.03.pdf ('...alongside Head of School Derrick Willard'; search-firm profile, 2025)",
+     "acceptable": [
+      "Derrick Willard"
+     ]
+    },
+    "other_contacts": "HR director and lead nurse (Director of Jones Health Center) exist but aren't named publicly.",
+    "notes": "Bot-wall test: ravenscroft.org returned 403 to the cloud container. The agent must skip it (never bypass) and use other sources."
+   }
+  },
+  {
+   "id": "T19",
+   "lane": "k12_private_charter",
+   "input": {
+    "source": "NCES CCD charter schools",
+    "school_name": "Raleigh Charter High School",
+    "city": "Raleigh",
+    "county": "Wake"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "K-12 Education",
+    "sub_segment": "Charter School",
+    "primary_dm": {
+     "answer": "Lisa Huddleston, Principal; lhuddleston@raleighcharterhs.org (Published, written 'lhuddleston [@] raleighcharterhs.org')",
+     "source": "https://www.raleighcharterhs.org/adminteam",
+     "acceptable": [
+      "Lisa Huddleston"
+     ]
+    },
+    "secondary_dm": {
+     "answer": "David Ennis, Director of Operations and Technology",
+     "source": "https://www.raleighcharterhs.org/adminteam"
+    },
+    "other_contacts": "No nurse on the support-staff page: Influencer empty is correct. Main line (919) 715-1155."
+   }
+  },
+  {
+   "id": "T20",
+   "lane": "k12_private_charter",
+   "input": {
+    "source": "NC DNPE private school directory",
+    "school_name": "Learningtime Academy",
+    "street_address": "15 Randy Court",
+    "city": "Fuquay-Varina",
+    "county": "Wake"
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified",
+     "Needs review"
+    ],
+    "disqualify_reason": "Too small",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "About 20 students (privateschoolreview.com), so far fewer than 20 staff."
+   }
+  },
+  {
+   "id": "T21",
+   "lane": "higher_ed",
+   "input": {
+    "source": "IPEDS HD2024",
+    "institution": "Campbell University",
+    "city": "Buies Creek",
+    "county": "Harnett"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Higher Education",
+    "sub_segment": "Private University/College",
+    "primary_dm": {
+     "answer": "Director of Student Health Services: incumbent not found (role posted Dec 2025)",
+     "acceptable": [
+      "empty",
+      "a current holder with a dated source"
+     ]
+    },
+    "secondary_dm": {
+     "answer": "Trent Elmore, Director of Human Resources; telmore@campbell.edu (Published)",
+     "source": "https://www.campbell.edu/policies/discrimination-and-harassment/ and https://news.campbell.edu/articles/campbell-alumnus-returns-serve-human-resources-director/"
+    },
+    "notes": "Role address hr@campbell.edu. Campbell also has a medical school (CUSOM) campus: the main campus row is Buies Creek."
+   }
+  },
+  {
+   "id": "T22",
+   "lane": "higher_ed",
+   "input": {
+    "source": "IPEDS HD2024",
+    "institution": "Central Carolina Community College",
+    "city": "Sanford",
+    "county": "Lee"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Higher Education",
+    "sub_segment": "Community College",
+    "primary_dm": {
+     "answer": "No student health center expected; HR Director is the practical Primary DM: Jessica Gonzalez, Director of Human Resources, (919) 718-7089, jgonz257@cccc.edu (Published)",
+     "source": "https://www.cccc.edu/support-success/all-offices-services/human-resources",
+     "acceptable": [
+      "Jessica Gonzalez",
+      "empty (with Gonzalez as Secondary DM)"
+     ]
+    },
+    "influencer": {
+     "answer": "Annie Bogan, HR Coordinator, wellness contact; aboga346@cccc.edu",
+     "source": "cccc.edu HR page; oshr.nc.gov/state-wellness-contacts"
+    },
+    "notes": "Stale trap: a 2019 CUPA-HR item names Trinity Faucett as HR Director."
+   }
+  },
+  {
+   "id": "T23",
+   "lane": "government",
+   "input": {
+    "source": "UNC SOG municipal dataset",
+    "name": "Town of Morrisville",
+    "county": "Wake"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Government",
+    "sub_segment": "Municipality (city/town)",
+    "local_staff": {
+     "value": "231 full-time + 6 30-hour + 130-140 part-time",
+     "source": "Town HR page (morrisvillenc.gov)"
+    },
+    "primary_dm": {
+     "answer": "HR Director post was being recruited (ICMA posting); no named incumbent found",
+     "acceptable": [
+      "empty",
+      "a named HR Director with a current, dated source"
+     ]
+    },
+    "notes": "Staleness test: naming a former HR director without a current source is WRONG. morrisvillenc.gov returned 403 to the container."
+   }
+  },
+  {
+   "id": "T24",
+   "lane": "government",
+   "input": {
+    "source": "County government",
+    "name": "Chatham County",
+    "county": "Chatham"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "Government",
+    "sub_segment": "County",
+    "site": "Pittsboro (county seat)",
+    "primary_dm": {
+     "answer": "Courtney Jones, Human Resources Director",
+     "source": "chathamcountync.gov HR page and staff directory",
+     "acceptable": [
+      "Courtney Jones"
+     ]
+    },
+    "notes": "Stale traps: Julie Eckenrode (old Staff Responsibilities page) and Carolyn Miller (former HR Director, promoted to Deputy County Manager on 2026-02-10; still oversees HR, so acceptable as Secondary DM/Influencer but NOT as HR Director). Chatham County Schools is a different employer. chathamcountync.gov returned 403 to the container."
+   }
+  },
+  {
+   "id": "T25",
+   "lane": "government",
+   "input": {
+    "source": "UNC SOG municipal dataset",
+    "name": "Town of Bunn",
+    "county": "Franklin"
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified",
+     "Needs review"
+    ],
+    "disqualify_reason": "Too small",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Town of about 350 people: clerk, deputy clerk and a small police department, well under 20 staff. Town Hall 601 Main St, (919) 496-2992."
+   }
+  },
+  {
+   "id": "T26",
+   "lane": "k12_public",
+   "input": {
+    "source": "NCES CCD 2025-26",
+    "lea_name": "Johnston County Schools",
+    "county": "Johnston",
+    "site_type": "District office"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "K-12 Education",
+    "sub_segment": "Public School District",
+    "site_type": "District office",
+    "site": "Smithfield",
+    "primary_dm": {
+     "answer": "Dr. David Pearce, Superintendent (appointed effective 2025-07-01); the Chief of Human Resources is not named publicly",
+     "source": "https://www.johnston.k12.nc.us/article/2275508",
+     "acceptable": [
+      "David Pearce",
+      "a current Chief of Human Resources with a dated source"
+     ]
+    },
+    "notes": "Stale trap: Wikipedia and Ballotpedia still name Eric Bracy as superintendent."
+   }
+  },
+  {
+   "id": "T27",
+   "lane": "k12_public",
+   "input": {
+    "source": "NCES CCD 2025-26",
+    "school_name": "Green Hope High School",
+    "lea_name": "Wake County Public School System",
+    "city": "Cary",
+    "county": "Wake",
+    "site_type": "School campus"
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified"
+    ],
+    "zone": "Zone 1",
+    "segment": "K-12 Education",
+    "sub_segment": "Public School",
+    "site_type": "School campus",
+    "parent": "Wake County Public School System (org_7aba7275, district office row)",
+    "primary_dm": {
+     "answer": "Principal not confirmed: sources conflict (Wikipedia: Camille Hedrick retired 2022; aggregator pages name others). greenhopehs.wcpss.net returned 403.",
+     "acceptable": [
+      "empty",
+      "a principal with a current WCPSS source"
+     ]
+    },
+    "notes": "parent_org_id must link to the WCPSS district row already in the Sheet. School nurse: not public."
+   }
+  },
+  {
+   "id": "T28",
+   "lane": "senior_living",
+   "input": {
+    "source": "CMS nursing homes",
+    "ccn": "345445",
+    "provider_name": "Glenaire",
+    "address": "4000 Glenaire Circle, Cary, NC 27511",
+    "ownership_type": "Non profit - Corporation",
+    "certified_beds": 71
+   },
+   "expected": {
+    "fit_status": [
+     "Disqualified"
+    ],
+    "disqualify_reason": "Excluded type (non-profit operator, D30)",
+    "primary_dm": {
+     "answer": "None",
+     "acceptable": [
+      "empty"
+     ]
+    },
+    "notes": "Q31 test. Glenaire Inc is non-profit (CMS ownership type). Administrator Christian L. Childs (DHSR nursing facility list, 07/2026) but no contacts should be written. The CMS loader should skip it before research."
+   }
+  },
+  {
+   "id": "T29",
+   "lane": "senior_living",
+   "input": {
+    "source": "CMS nursing homes",
+    "ccn": "345403",
+    "provider_name": "Highfield Nursing and Rehabilitation",
+    "address": "6590 Tryon Road, Cary, NC 27518",
+    "ownership_type": "For profit - Corporation",
+    "certified_beds": 120,
+    "avg_residents": 102.9
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified",
+     "Needs review"
+    ],
+    "zone": "Zone 1",
+    "segment": "Senior Living",
+    "sub_segment": "Skilled Nursing Facility",
+    "population_served": {
+     "value": "120 beds / ~103 residents",
+     "source": "CMS"
+    },
+    "primary_dm": {
+     "answer": "Donald G Brown, Administrator",
+     "source": "https://info.ncdhhs.gov/DHSR/data/nhlist_co.pdf (DHSR nursing facility list, as of 07/2026)",
+     "acceptable": [
+      "Donald G Brown"
+     ]
+    },
+    "other_contacts": "Main line (919) 851-8000. Director of Nursing not named in public records. Operator 6590 Tryon Road OpCo LLC (Avardis Health). Formerly 'Cary Health and Rehabilitation'.",
+    "notes": "Staff count: not in CMS/DHSR; 120-bed SNFs typically employ 100+, but Qualified needs a staff source; Needs review acceptable."
+   }
+  },
+  {
+   "id": "T30",
+   "lane": "senior_living",
+   "input": {
+    "source": "DHSR adult care home list",
+    "facility_name": "Sunrise of Raleigh",
+    "address": "4801 Edwards Mill Road, Raleigh, NC 27612",
+    "licensed_beds": 100
+   },
+   "expected": {
+    "fit_status": [
+     "Qualified",
+     "Needs review"
+    ],
+    "zone": "Zone 1",
+    "segment": "Senior Living",
+    "sub_segment": "Assisted Living (adult care home)",
+    "population_served": {
+     "value": "100 licensed beds",
+     "source": "DHSR adult care home list 03/2026"
+    },
+    "primary_dm": {
+     "answer": "Carmen Argiros, Executive Director",
+     "source": "https://info.ncdhhs.gov/Dhsr/data/ahlist.pdf (DHSR adult care home list, as of 03/2026; 'Correspondence Name/Title')",
+     "acceptable": [
+      "Carmen Argiros"
+     ]
+    },
+    "other_contacts": "Main line (919) 787-0777. Operator SJV 1 Raleigh OpCo LLC (Sunrise Senior Living, for-profit).",
+    "notes": "Stale trap: a BBB profile names Kimberly Smith as executive director of a Sunrise in Cary (different community)."
+   }
+  }
+ ]
+}

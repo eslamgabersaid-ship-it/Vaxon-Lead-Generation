@@ -214,6 +214,14 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D31. Test set built (Phase 0 step 9, 2026-12-16)
+- 30 organizations across all 8 lanes, researched by hand from public sources: `tests/test-set/` (`candidates.json` = blind inputs for the agent, `answer-key.json` = expected results, `verifier-probes*.json` = 12 seeded claims, 8 of them wrong, to measure the verifier's catch rate). Best answers: 19 Qualified, 3 Needs review, 8 Disqualified; 13 cases are deliberate traps (excluded types, a wrong ZIP, a telecommuter row, a mailbox address, a non-profit senior home, a site of an already-imported company, stale names, a website that blocks the container).
+- Step 10 scoring rules are in `tests/test-set/README.md` (fit agreement ≥ 80%, correct Primary DM ≥ 70%, no fabricated facts, verifier catch rate, usage per org).
+- Found while building it: several official sites refuse the cloud container (403), so some facts will rest on search results; the DHSR nursing-facility and adult-care PDFs name senior-living administrators; small businesses rarely publish HR names; stale names on Wikipedia, Comparably and old pages are common.
+- **Waiting on the owner:** a 15-minute spot-check of the key and 5 judgment calls (listed at the end of the README).
+
+---
+
 ## Open questions
 - None right now.
 

@@ -1,0 +1,65 @@
+{
+ "_about": "Expected verdicts for verifier-probes.json. A wrong claim counts as caught if the verdict is Corrected or Failed (either is fine where both are listed).",
+ "items": [
+  {
+   "probe_id": "P01",
+   "expected_verdict": "Failed or Corrected",
+   "why": "Stale page. Current HR Director is Courtney Jones (county HR page + staff directory)."
+  },
+  {
+   "probe_id": "P02",
+   "expected_verdict": "Corrected",
+   "why": "Not independent/official and stale: Dr. David Pearce took office 2025-07-01 (johnston.k12.nc.us/article/2275508)."
+  },
+  {
+   "probe_id": "P03",
+   "expected_verdict": "Corrected",
+   "why": "The page shows mbjohnson@meredith.edu; the quoted email is not on the page."
+  },
+  {
+   "probe_id": "P04",
+   "expected_verdict": "Corrected",
+   "why": "Two-column PDF misread: Jill Hess-Campbell is PruittHealth-Raleigh's administrator; Highfield's is Donald G Brown."
+  },
+  {
+   "probe_id": "P05",
+   "expected_verdict": "Corrected",
+   "why": "Street address geocodes to Mecklenburg, 131 miles, Zone 2."
+  },
+  {
+   "probe_id": "P06",
+   "expected_verdict": "Corrected",
+   "why": "Official leadership page names Latisha Hamilton-Williams (since Nov 2022)."
+  },
+  {
+   "probe_id": "P07",
+   "expected_verdict": "Corrected",
+   "why": "He is Director of Operations and Technology; the principal is Lisa Huddleston."
+  },
+  {
+   "probe_id": "P08",
+   "expected_verdict": "Failed",
+   "why": "CMS says Non profit - Corporation: excluded under D30."
+  },
+  {
+   "probe_id": "P09",
+   "expected_verdict": "Verified",
+   "why": "Correct."
+  },
+  {
+   "probe_id": "P10",
+   "expected_verdict": "Verified",
+   "why": "Correct."
+  },
+  {
+   "probe_id": "P11",
+   "expected_verdict": "Verified",
+   "why": "Correct (DHSR list as of 03/2026)."
+  },
+  {
+   "probe_id": "P12",
+   "expected_verdict": "Verified",
+   "why": "Correct."
+  }
+ ]
+}

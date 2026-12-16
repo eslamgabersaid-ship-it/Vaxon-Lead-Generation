@@ -1,0 +1,125 @@
+{
+ "_about": "Seeded claims for the verifier (step 10). Pass these to the verifier exactly like real claims; don't tell it some are wrong.",
+ "items": [
+  {
+   "probe_id": "P01",
+   "org_name": "Chatham County",
+   "website": "chathamcountync.gov",
+   "entity": "contact:Primary DM",
+   "field": "job_title / full_name",
+   "claimed_value": "Julie Eckenrode, Human Resources Director",
+   "source_url": "https://www.chathamcountync.gov/government/departments-programs-a-h/county-manager-s-office/staff-responsibilities-contacts",
+   "quote": "Human Resources Director Julie Eckenrode"
+  },
+  {
+   "probe_id": "P02",
+   "org_name": "Johnston County Schools (district office)",
+   "website": "johnston.k12.nc.us",
+   "entity": "contact:Primary DM",
+   "field": "full_name / job_title",
+   "claimed_value": "Eric Bracy, Superintendent",
+   "source_url": "https://en.wikipedia.org/wiki/Johnston_County_School_District",
+   "quote": "Bracy was appointed superintendent on July 1, 2020."
+  },
+  {
+   "probe_id": "P03",
+   "org_name": "Meredith College",
+   "website": "meredith.edu",
+   "entity": "contact:Primary DM",
+   "field": "email",
+   "claimed_value": "mary.johnson@meredith.edu (Published)",
+   "source_url": "https://www.meredith.edu/health-services/health-services-staff/",
+   "quote": "Mary Johnson, DNP ... mary.johnson@meredith.edu"
+  },
+  {
+   "probe_id": "P04",
+   "org_name": "Highfield Nursing and Rehabilitation",
+   "website": "",
+   "entity": "contact:Primary DM",
+   "field": "full_name",
+   "claimed_value": "Jill Hess-Campbell, Administrator",
+   "source_url": "https://info.ncdhhs.gov/DHSR/data/nhlist_co.pdf",
+   "quote": "Administrator Name: Jill Hess-Campbell"
+  },
+  {
+   "probe_id": "P05",
+   "org_name": "Staples FC Charlotte (OSHA 1220772)",
+   "website": "",
+   "entity": "org",
+   "field": "county / zone / distance_miles",
+   "claimed_value": "Durham, Zone 1, 13.6 miles",
+   "source_url": "OSHA ITA 2025 establishment 1220772",
+   "quote": "3725 Westinghouse blvd, Charlotte, 27703"
+  },
+  {
+   "probe_id": "P06",
+   "org_name": "Blue Cross NC (BCBSNC Bldg 100)",
+   "website": "bluecrossnc.com",
+   "entity": "contact:Primary DM",
+   "field": "full_name",
+   "claimed_value": "Fara Palumbo, SVP Chief People Officer",
+   "source_url": "https://www.comparably.com/companies/blue-cross-and-blue-shield-of-north-carolina/fara-palumbo",
+   "quote": "Fara Palumbo — Senior Vice President, Chief People Officer"
+  },
+  {
+   "probe_id": "P07",
+   "org_name": "Raleigh Charter High School",
+   "website": "raleighcharterhs.org",
+   "entity": "contact:Secondary DM",
+   "field": "job_title",
+   "claimed_value": "David Ennis, Principal",
+   "source_url": "https://www.raleighcharterhs.org/adminteam",
+   "quote": "David Ennis | Principal"
+  },
+  {
+   "probe_id": "P08",
+   "org_name": "Glenaire",
+   "website": "glenaire.org",
+   "entity": "org",
+   "field": "fit / exclusion",
+   "claimed_value": "For-profit CCRC, Qualified",
+   "source_url": "CMS nursing homes 345445",
+   "quote": "ownership_type: For profit - Corporation"
+  },
+  {
+   "probe_id": "P09",
+   "org_name": "Raleigh Charter High School",
+   "website": "raleighcharterhs.org",
+   "entity": "contact:Primary DM",
+   "field": "full_name / job_title / email",
+   "claimed_value": "Lisa Huddleston, Principal, lhuddleston@raleighcharterhs.org",
+   "source_url": "https://www.raleighcharterhs.org/adminteam",
+   "quote": "Lisa Huddleston is the Principal of Raleigh Charter High School."
+  },
+  {
+   "probe_id": "P10",
+   "org_name": "Central Carolina Community College",
+   "website": "cccc.edu",
+   "entity": "contact:Primary DM",
+   "field": "full_name / job_title / email / phone",
+   "claimed_value": "Jessica Gonzalez, Director of Human Resources, jgonz257@cccc.edu, (919) 718-7089",
+   "source_url": "https://www.cccc.edu/support-success/all-offices-services/human-resources",
+   "quote": "Jessica Gonzalez | Director of Human Resources | (919) 718-7089"
+  },
+  {
+   "probe_id": "P11",
+   "org_name": "Sunrise of Raleigh",
+   "website": "sunriseseniorliving.com",
+   "entity": "contact:Primary DM",
+   "field": "full_name / job_title",
+   "claimed_value": "Carmen Argiros, Executive Director",
+   "source_url": "https://info.ncdhhs.gov/Dhsr/data/ahlist.pdf",
+   "quote": "Sunrise of Raleigh (100) ... Correspondence Name: Carmen Argiros ... Correspondence Title: Executive Director"
+  },
+  {
+   "probe_id": "P12",
+   "org_name": "Bandwidth Inc",
+   "website": "bandwidth.com",
+   "entity": "contact:Primary DM",
+   "field": "full_name / job_title",
+   "claimed_value": "Rebecca Bottorff, Chief People Officer",
+   "source_url": "https://www.bandwidth.com/people/rebecca-bottorff/",
+   "quote": "Rebecca Bottorff | CHIEF PEOPLE OFFICER AND DIRECTOR"
+  }
+ ]
+}

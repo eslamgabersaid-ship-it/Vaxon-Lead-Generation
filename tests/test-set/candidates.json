@@ -1,0 +1,424 @@
+{
+ "_about": "Blind inputs for the step 10 test run: give the agent these packets only, never answer-key.json.",
+ "items": [
+  {
+   "id": "T01",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1087279",
+    "establishment_name": "HexaTech Inc",
+    "company_name": "",
+    "street_address": "991 Aviation Pkwy Ste 800",
+    "city": "Morrisville",
+    "zip": "27560",
+    "naics_code": "334413",
+    "industry_description": "Semiconductor devices manufacturing",
+    "local_staff": 20
+   }
+  },
+  {
+   "id": "T02",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "471961",
+    "establishment_name": "Stone Systems of Raleigh",
+    "company_name": "Stone Systems of Raleigh,LLC",
+    "street_address": "3600 Lake Woodward Dr",
+    "city": "Raleigh",
+    "zip": "27604",
+    "naics_code": "327991",
+    "industry_description": "Cut Stone and Stone Product Manufacturing",
+    "local_staff": 39
+   }
+  },
+  {
+   "id": "T03",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1557996",
+    "establishment_name": "McCorkle Sign Company Inc",
+    "company_name": "McCorkle Sign Company Inc",
+    "street_address": "1107 East Geer Street",
+    "city": "Durham",
+    "zip": "27704",
+    "naics_code": "339950",
+    "industry_description": "Electrical signs manufacturing",
+    "local_staff": 43
+   }
+  },
+  {
+   "id": "T04",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1268168",
+    "establishment_name": "Moen",
+    "company_name": "Moen",
+    "street_address": "2609 Cox Mill Road",
+    "city": "Sanford",
+    "zip": "27332",
+    "naics_code": "332913",
+    "industry_description": "Plumbing fixture fittings and trim manufacturing",
+    "local_staff": 244
+   }
+  },
+  {
+   "id": "T05",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1420397",
+    "establishment_name": "Baker Thermal Solutions LLC",
+    "company_name": "Middelby Corporation",
+    "street_address": "8182 US-70",
+    "city": "Clayton",
+    "zip": "27520",
+    "naics_code": "333241",
+    "industry_description": "Food dehydrating equipment manufacturing",
+    "local_staff": 52
+   }
+  },
+  {
+   "id": "T06",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "173074",
+    "establishment_name": "Sunrock Industries LLC-Contracting Division",
+    "company_name": "Sunrock Industries, LLC",
+    "street_address": "2116 Camden Ave",
+    "city": "Durham",
+    "zip": "27704",
+    "naics_code": "237310",
+    "industry_description": "Highway, street and bridge construction",
+    "local_staff": 193
+   }
+  },
+  {
+   "id": "T07",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "598998",
+    "establishment_name": "Continuum Home Health & Hospice of Johnston",
+    "company_name": "Principle LTC",
+    "street_address": "614 East Market St",
+    "city": "Smithfield",
+    "zip": "27577",
+    "naics_code": "621610",
+    "industry_description": "Hospice care services, in home",
+    "local_staff": 48
+   }
+  },
+  {
+   "id": "T08",
+   "lane": "business_mid",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1230478",
+    "establishment_name": "Legacy Logistics Enterprises LLC",
+    "company_name": "Legacy Logistics Enterprises LLC",
+    "street_address": "3064 Wake Forest Road #1578",
+    "city": "Raleigh",
+    "zip": "27609",
+    "naics_code": "492110",
+    "industry_description": "Courier services",
+    "local_staff": 75
+   }
+  },
+  {
+   "id": "T09",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "859488",
+    "establishment_name": "Lilly Research Triangle Park",
+    "company_name": "Lilly Research Triangle Park",
+    "street_address": "59 Morre Drive",
+    "city": "Durham",
+    "zip": "27709",
+    "naics_code": "325412",
+    "industry_description": "Pharmaceutical preparations manufacturing",
+    "local_staff": 933
+   }
+  },
+  {
+   "id": "T10",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "319594",
+    "establishment_name": "PBV-Garner",
+    "company_name": "Pepsi Bottling Ventures, LLC",
+    "street_address": "1900 Pepsi Way",
+    "city": "Garner",
+    "zip": "27529",
+    "naics_code": "312111",
+    "industry_description": "Soft drink manufacturing",
+    "local_staff": 668
+   }
+  },
+  {
+   "id": "T11",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "1220772",
+    "establishment_name": "FC: Charlotte",
+    "company_name": "Staples",
+    "street_address": "3725 Westinghouse blvd",
+    "city": "Charlotte",
+    "zip": "27703",
+    "naics_code": "493110",
+    "industry_description": "General warehousing and storage",
+    "local_staff": 296
+   }
+  },
+  {
+   "id": "T12",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "145754",
+    "establishment_name": "Duke Home Care and Hospice",
+    "company_name": "Duke University Health System Inc.",
+    "street_address": "4321 Medical Park Drive Suite 101",
+    "city": "Durham",
+    "zip": "27704",
+    "naics_code": "621610",
+    "industry_description": "Home Health Care Services",
+    "local_staff": 476
+   }
+  },
+  {
+   "id": "T13",
+   "lane": "business_large",
+   "input": {
+    "source": "OSHA ITA 2025",
+    "establishment_id": "65587",
+    "establishment_name": "BCBSNC Telecommuters",
+    "company_name": "BCBSNC",
+    "street_address": "4615 University Drive",
+    "city": "Durham",
+    "zip": "27707",
+    "naics_code": "524114",
+    "industry_description": "Health insurance carriers",
+    "local_staff": 4804
+   }
+  },
+  {
+   "id": "T14",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_3823b906",
+    "org_name": "Bandwidth Inc",
+    "website": "bandwidth.com",
+    "imported_contacts": [
+     {
+      "contact_id": "c_34ce695a",
+      "role": "Secondary DM",
+      "full_name": "Jillian McDermott",
+      "job_title": "People Services Manager",
+      "email": "jmcdermott@bandwidth.com"
+     }
+    ],
+    "missing_roles": "Primary DM, Influencer"
+   }
+  },
+  {
+   "id": "T15",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_a2ceff60",
+    "org_name": "Habitat for Humanity of Orange County, NC",
+    "website": "orangehabitat.org",
+    "imported_contacts": [
+     {
+      "contact_id": "c_1a043cb0",
+      "role": "Secondary DM",
+      "full_name": "Alyn Valdivia",
+      "job_title": "Human Resources Manager"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T16",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_ad3617d7",
+    "org_name": "Graham Personnel Services",
+    "website": "grahamjobs.com",
+    "imported_contacts": [
+     {
+      "contact_id": "c_0f0a9eba",
+      "role": "Secondary DM",
+      "full_name": "Gregg Danzer",
+      "job_title": "Human Resources Manager"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T17",
+   "lane": "brevo_import",
+   "input": {
+    "source": "Sheet WQ-000",
+    "org_id": "org_7b3da574",
+    "org_name": "Meredith College",
+    "website": "meredith.edu",
+    "imported_contacts": [
+     {
+      "contact_id": "c_5423a45e",
+      "role": "Secondary DM",
+      "full_name": "Pamela Galloway",
+      "job_title": "",
+      "email": "davispam@meredith.edu"
+     }
+    ],
+    "missing_roles": "Primary DM, Influencer"
+   }
+  },
+  {
+   "id": "T18",
+   "lane": "k12_private_charter",
+   "input": {
+    "source": "NC DNPE private school directory",
+    "school_name": "Ravenscroft School",
+    "city": "Raleigh",
+    "county": "Wake"
+   }
+  },
+  {
+   "id": "T19",
+   "lane": "k12_private_charter",
+   "input": {
+    "source": "NCES CCD charter schools",
+    "school_name": "Raleigh Charter High School",
+    "city": "Raleigh",
+    "county": "Wake"
+   }
+  },
+  {
+   "id": "T20",
+   "lane": "k12_private_charter",
+   "input": {
+    "source": "NC DNPE private school directory",
+    "school_name": "Learningtime Academy",
+    "street_address": "15 Randy Court",
+    "city": "Fuquay-Varina",
+    "county": "Wake"
+   }
+  },
+  {
+   "id": "T21",
+   "lane": "higher_ed",
+   "input": {
+    "source": "IPEDS HD2024",
+    "institution": "Campbell University",
+    "city": "Buies Creek",
+    "county": "Harnett"
+   }
+  },
+  {
+   "id": "T22",
+   "lane": "higher_ed",
+   "input": {
+    "source": "IPEDS HD2024",
+    "institution": "Central Carolina Community College",
+    "city": "Sanford",
+    "county": "Lee"
+   }
+  },
+  {
+   "id": "T23",
+   "lane": "government",
+   "input": {
+    "source": "UNC SOG municipal dataset",
+    "name": "Town of Morrisville",
+    "county": "Wake"
+   }
+  },
+  {
+   "id": "T24",
+   "lane": "government",
+   "input": {
+    "source": "County government",
+    "name": "Chatham County",
+    "county": "Chatham"
+   }
+  },
+  {
+   "id": "T25",
+   "lane": "government",
+   "input": {
+    "source": "UNC SOG municipal dataset",
+    "name": "Town of Bunn",
+    "county": "Franklin"
+   }
+  },
+  {
+   "id": "T26",
+   "lane": "k12_public",
+   "input": {
+    "source": "NCES CCD 2025-26",
+    "lea_name": "Johnston County Schools",
+    "county": "Johnston",
+    "site_type": "District office"
+   }
+  },
+  {
+   "id": "T27",
+   "lane": "k12_public",
+   "input": {
+    "source": "NCES CCD 2025-26",
+    "school_name": "Green Hope High School",
+    "lea_name": "Wake County Public School System",
+    "city": "Cary",
+    "county": "Wake",
+    "site_type": "School campus"
+   }
+  },
+  {
+   "id": "T28",
+   "lane": "senior_living",
+   "input": {
+    "source": "CMS nursing homes",
+    "ccn": "345445",
+    "provider_name": "Glenaire",
+    "address": "4000 Glenaire Circle, Cary, NC 27511",
+    "ownership_type": "Non profit - Corporation",
+    "certified_beds": 71
+   }
+  },
+  {
+   "id": "T29",
+   "lane": "senior_living",
+   "input": {
+    "source": "CMS nursing homes",
+    "ccn": "345403",
+    "provider_name": "Highfield Nursing and Rehabilitation",
+    "address": "6590 Tryon Road, Cary, NC 27518",
+    "ownership_type": "For profit - Corporation",
+    "certified_beds": 120,
+    "avg_residents": 102.9
+   }
+  },
+  {
+   "id": "T30",
+   "lane": "senior_living",
+   "input": {
+    "source": "DHSR adult care home list",
+    "facility_name": "Sunrise of Raleigh",
+    "address": "4801 Edwards Mill Road, Raleigh, NC 27612",
+    "licensed_beds": 100
+   }
+  }
+ ]
+}

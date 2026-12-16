@@ -12,7 +12,7 @@ Goal: everything is in place, and the agent's accuracy is measured on a small te
 | 6 | Load suppression: competitors (from the LinkedIn agent's competitor file), **pharmacy chains** (D22) and existing customers from the CRM. ✅ **Done 2026-12-15 (D26):** 25 customers, 13 competitors, pharmacy chains and UPS | Claude | Steps 1, 5 |
 | 7 | ✅ **Done 2026-12-15 (D28):** 147 Zone 1 units (7 segments × 21 counties) in the `Work Queue` tab; Zone 2 added by the agent later from `config/zones.json` | Claude | Step 5 |
 | 8 | ✅ **Done 2026-12-15 (D29):** `CLAUDE.md`, `.claude/agents/researcher.md` and `verifier.md`, routine files in `routines/`, `config/` (role map, segments, scores, run budget, suppression patterns), helper scripts in `scripts/agent/`. Open questions Q28–Q32 answered (D30) | Claude | Steps 3–7 |
-| 9 | **Test set:** about 30 orgs across all segments, researched by hand (Claude + owner spot-check), as the answer key | Claude, owner reviews | Step 5 |
+| 9 | **Test set:** about 30 orgs across all segments, researched by hand (Claude + owner spot-check), as the answer key. **Built 2026-12-16 (D31):** `tests/test-set/`, 30 orgs; owner spot-check pending | Claude, owner reviews | Step 5 |
 | 10 | Run the agent on the test set in an interactive session; measure fit accuracy, correct decision-makers, verifier catch rate, usage per org | Claude | Steps 8–9 |
 | 11 | Owner reviews the results; adjust rules and prompts | **Owner** + Claude | Step 10 |
 | 12 | Create the 3 cloud routines (Tue/Thu/Sat 2 AM ET research run, monthly maintenance), **disabled**; enable after the owner says go | Claude, **owner approves enabling** | Step 11 |
