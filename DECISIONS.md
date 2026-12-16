@@ -272,6 +272,19 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D38. Scheduled tasks created, switched off (Phase 0 step 12, 2026-12-16)
+Owner: "Create routines, Sonnet". Three scheduled tasks, each starting a fresh cloud session, main agent on **Sonnet** (`claude-sonnet-5-5`); researcher Sonnet and verifier Opus come from `.claude/agents/` (D37). All are **disabled** until the owner turns them on.
+
+| Scheduled task | When (ET) | Prompt follows | ID |
+|---|---|---|---|
+| VaxOn leads: research run (Tue/Thu) | Tue + Thu 2:07 AM | `routines/research-run.md` | `trig_01E1Eubx9bxpXeU3GmYmCj6R` |
+| VaxOn leads: Saturday run + weekly digest | Sat 2:07 AM | `routines/research-run-saturday.md` | `trig_01SqKNrG65Hd7SWpu5HBVFxg` |
+| VaxOn leads: monthly maintenance | every Sun 2:07 AM, works on the first Sunday only | `routines/monthly-maintenance.md` | `trig_0115Sife3ERgPNcsigkLgEVw` |
+
+**Before turning them on, the owner adds the Google Sheets connector to each one** in the routine editor (claude.ai/code/routines/<ID>): this session couldn't grant connectors to them, and without it every run stops with a Telegram alert. Also check each one's repository is Vaxon-Lead-Generation and its environment has the `LEADS_TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_CHAT_ID`, `ZEROBOUNCE_API_KEY`, `REOON_API_KEY` variables and the Hunter network secret (the current environment does).
+
+---
+
 ## Open questions
 - None right now.
 
