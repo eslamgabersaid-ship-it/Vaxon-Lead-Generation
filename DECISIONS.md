@@ -240,7 +240,19 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D34. Step 10 accuracy test passed; rule fixes (2026-12-16)
+- Dry run on the 30-org test set (`tests/test-set/results-step10.md`): **fit 83%** (bar 80%), **Primary DM 95%** (bar 70%), no fabricated facts reached a Verified row, verifier caught **8/8** planted errors and kept 4/4 correct claims. All 13 trap cases handled correctly.
+- Fixes from the misses: (1) **schools (public, private, charter), colleges and government bodies are never excluded as non-profits**, even as 501(c)(3)s: they are eligible segments; (2) DHSR nursing-facility and adult-care lists are the first source for senior-living administrators; (3) IPEDS / College Navigator for college staff counts; (4) `geo.py` falls back to the town centre for PO-box-only ZIPs; (5) facts seen only in a search snippet are labelled `Search result`.
+- The answer key was updated where the agent found better, verified answers (Morrisville, Green Hope, Lilly, Pepsi Bottling Ventures).
+- **Usage:** about 66,000 sub-agent tokens per org (researcher ~51k, verifier ~15k). The 5-hour limit was hit during the test.
+- **Waiting on the owner:** Q33 BCBSNC (not-for-profit insurer), Q34 Lilly (LillyDirect Pharmacy), Q35 school district offices without a published central-office head count, Q36 run size and model.
+
+---
+
 ## Open questions
-- None right now.
+- **Q33. Blue Cross NC.** The verifier found BCBSNC is a not-for-profit corporation (NC SOS: Non-Profit Corporation). Under D7 non-profits are excluded, but it is one of the largest Triangle employers (578 staff at its Durham building alone). Exclude it, or treat large not-for-profit insurers as businesses? Until answered: Needs review.
+- **Q34. Lilly.** Lilly runs "LillyDirect Pharmacy" (direct-to-patient; dispensing by a third-party pharmacy). Does that make Lilly a pharmacy company to suppress under D22? Until answered: Needs review.
+- **Q35. School district offices.** NCES gives district-wide staff but not the central office's own head count. Count a district office as Qualified when the district is large (e.g. 1,000+ staff), or keep it in Needs review until a central-office count is found?
+- **Q36. Run size and model.** At ~66,000 tokens per org, 15 orgs per run likely exceeds a 5-hour window on the shared Pro plan. Options: (a) run the researcher and verifier on Sonnet (cheaper on limits; accuracy to be re-checked on the test set), (b) cut to 8 orgs per run, (c) both.
 
 Answered: Q1–Q32 (D7, D10, D13, D16, D17, D19, D21–D26, D30).

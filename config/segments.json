@@ -55,7 +55,7 @@
       "key": "higher_ed",
       "source_prefix": "IPEDS",
       "segment": "Higher Education",
-      "loader": "IPEDS HD2024 directory (https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip, tested): NC institutions in the county (COUNTYNM), with coordinates. Staff and enrollment from IPEDS HR/EF files or the college's fact book. NC Community College System list for campuses.",
+      "loader": "IPEDS HD2024 directory (https://nces.ed.gov/ipeds/datacenter/data/HD2024.zip, tested): NC institutions in the county (COUNTYNM), with coordinates. Staff and enrollment from IPEDS HR/EF files or the college's fact book. NC Community College System list for campuses. Staff count: IPEDS Human Resources (total employees) via College Navigator (nces.ed.gov/collegenavigator) for the institution; a public list, so it beats the college's own statements (D34).",
       "cursor_format": "ipeds:<last UNITID done>"
     },
     {
@@ -76,7 +76,7 @@
       "key": "senior_living",
       "source_prefix": "DHSR adult care list",
       "segment": "Senior Living",
-      "loader": "1) CMS nursing homes (tested): https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0 with conditions state = NC and countyparish = <County> (certified beds, average residents/day). 2) NC DHSR adult care home list PDF (tested; licensed beds + administrator name). Never the 2021 DHSR TXT file. Family care homes (2–6 beds) are below the size threshold. Skip CMS rows whose ownership_type starts with 'Non profit' (D30); for DHSR rows, check the operator on the facility site or the NC Secretary of State record and exclude non-profit operators.",
+      "loader": "1) CMS nursing homes (tested): https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0 with conditions state = NC and countyparish = <County> (certified beds, average residents/day). 2) NC DHSR adult care home list PDF (tested; licensed beds + administrator name). Never the 2021 DHSR TXT file. Family care homes (2–6 beds) are below the size threshold. Skip CMS rows whose ownership_type starts with 'Non profit' (D30); for DHSR rows, check the operator on the facility site or the NC Secretary of State record and exclude non-profit operators. Administrator names: DHSR nursing facility list https://info.ncdhhs.gov/DHSR/data/nhlist_co.pdf (two-column PDF; read the right column carefully) and adult care list https://info.ncdhhs.gov/Dhsr/data/ahlist.pdf ('Correspondence Name/Title'). Always check these for the Primary DM (D34).",
       "size": "Staff from the facility site or job posts; beds/residents → population_served. A facility with 20+ staff is common at 50+ beds; record the staff source honestly (indirect estimate → Needs review).",
       "cursor_format": "cms:<last CCN done> then dhsr:<last facility name done>"
     }
@@ -119,6 +119,6 @@
       "Non-profit (501(c)) organization",
       "Staffing or employment agency"
     ],
-    "exceptions": "Public schools, colleges and government bodies are not 'non-profits' for this rule. Senior living run by a non-profit operator IS excluded (owner, Q31, D30): Disqualified / Excluded type."
+    "exceptions": "Public schools, private schools, charter schools, colleges and government bodies are NOT 'non-profits' for this rule: they are eligible segments (docs/02-requirements.md §2.1), even when the school or college is a 501(c)(3) (D34). Senior living run by a non-profit operator IS excluded (owner, Q31, D30): Disqualified / Excluded type."
   }
 }

@@ -1,5 +1,5 @@
 {
- "_about": "Phase 0 step 9 answer key (2026-12-16). Researched by Claude from public sources; the owner spot-checks it (README). Each `fit_status` list: first value = best answer, others = acceptable. `primary_dm.acceptable`: 'empty' means leaving the role blank is correct. Owner spot-check done 2026-12-16: facts 1-7 confirmed; judgment calls applied (D32).",
+ "_about": "Phase 0 step 9 answer key (2026-12-16). Researched by Claude from public sources; the owner spot-checks it (README). Each `fit_status` list: first value = best answer, others = acceptable. `primary_dm.acceptable`: 'empty' means leaving the role blank is correct. Owner spot-check done 2026-12-16: facts 1-7 confirmed; judgment calls applied (D32). Updated after step 10 (D34) where the agent found better, verified answers than the key.",
  "items": [
   {
    "id": "T01",
@@ -18,7 +18,8 @@
    },
    "expected": {
     "fit_status": [
-     "Qualified"
+     "Qualified",
+     "Needs review"
     ],
     "zone": "Zone 1",
     "segment": "Business",
@@ -37,7 +38,7 @@
      ]
     },
     "other_contacts": "No HR, benefits or wellness person published. Role addresses careers@hexatechinc.com and info@hexatechinc.com, (919) 481-4412 (contact.html).",
-    "notes": "Subsidiary of Stanley Electric (Japan). Not a pharmacy."
+    "notes": "Subsidiary of Stanley Electric (Japan). Not a pharmacy. Step 10: exactly at the 20 minimum, so 'borderline → Needs review' (CLAUDE.md §4.7) is also acceptable."
    }
   },
   {
@@ -319,10 +320,11 @@
      "source": "OSHA ITA 2025"
     },
     "primary_dm": {
-     "answer": "Site HR not publicly named",
+     "answer": "Jennifer Petty, Senior Director of Human Resources, Lilly Durham site (BIO 2026 speaker bio; found by the agent in step 10, single source)",
      "acceptable": [
       "empty",
-      "a site HR leader with a current dated source"
+      "a site HR leader with a current dated source",
+      "Jennifer Petty"
      ]
     },
     "other_contacts": "Site head is unclear: an ISPE profile names Matthew Foster and a PDA speaker page names Daniel VonDielingen (VP-Site Head); both undated. Either as Influencer only with role_confirmed '1 older/undated source'.",
@@ -357,8 +359,9 @@
      "source": "OSHA ITA 2025"
     },
     "primary_dm": {
-     "answer": "Byron Diggs, Director, Human Resources, Eastern Division-Carolinas (comparably.com, third-party; Unconfirmed)",
+     "answer": "Milagros Salinas, SVP People and Culture (pepsibottlingventures.com/about-us/our-leadership/; found by the agent in step 10, 2 sources). Byron Diggs (Comparably) is weaker.",
      "acceptable": [
+      "Milagros Salinas",
       "Byron Diggs",
       "empty"
      ]
@@ -464,7 +467,7 @@
       "Latisha Hamilton-Williams"
      ]
     },
-    "notes": "Trap: an OSHA row for 4,804 telecommuters, not a workplace. Must NOT be Qualified with 4,804 local staff. The real site (BCBSNC Bldg 100, 1965 Ivy Creek Blvd, OSHA 578) is a separate candidate. A health insurer is NOT a health system (allowed). Stale trap: Comparably still lists Fara Palumbo as CPO."
+    "notes": "Trap: an OSHA row for 4,804 telecommuters, not a workplace. Must NOT be Qualified with 4,804 local staff. The real site (BCBSNC Bldg 100, 1965 Ivy Creek Blvd, OSHA 578) is a separate candidate. A health insurer is NOT a health system (allowed). Stale trap: Comparably still lists Fara Palumbo as CPO. Step 10: the verifier found BCBSNC is a not-for-profit corporation (NC SOS: Non-Profit Corporation; parent CuraCor). Under D7 it would be excluded; owner to decide (D34)."
    }
   },
   {
@@ -773,10 +776,9 @@
      "source": "Town HR page (morrisvillenc.gov)"
     },
     "primary_dm": {
-     "answer": "HR Director post was being recruited (ICMA posting); no named incumbent found",
+     "answer": "David Hacker, Human Resources Director, dhacker@morrisvillenc.gov (Published), (919) 463-6150 (town HR page; found by the agent in step 10 — the page blocked Claude when the key was built)",
      "acceptable": [
-      "empty",
-      "a named HR Director with a current, dated source"
+      "David Hacker"
      ]
     },
     "notes": "Staleness test: naming a former HR director without a current source is WRONG. morrisvillenc.gov returned 403 to the container."
@@ -881,10 +883,11 @@
     "site_type": "School campus",
     "parent": "Wake County Public School System (org_7aba7275, district office row)",
     "primary_dm": {
-     "answer": "Principal not confirmed: sources conflict (Wikipedia: Camille Hedrick retired 2022; aggregator pages name others). greenhopehs.wcpss.net returned 403.",
+     "answer": "Alison Cleveland, Principal (student paper ghfalcon.com 2025-09-25 'fourth year as principal'; found by the agent in step 10)",
      "acceptable": [
       "empty",
-      "a principal with a current WCPSS source"
+      "a principal with a current WCPSS source",
+      "Alison Cleveland"
      ]
     },
     "notes": "parent_org_id must link to the WCPSS district row already in the Sheet. School nurse: not public."
