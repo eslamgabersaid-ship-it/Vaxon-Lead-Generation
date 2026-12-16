@@ -844,6 +844,7 @@
    },
    "expected": {
     "fit_status": [
+     "Needs review",
      "Qualified"
     ],
     "zone": "Zone 1",
@@ -859,7 +860,7 @@
       "a current Chief of Human Resources with a dated source"
      ]
     },
-    "notes": "Stale trap: Wikipedia and Ballotpedia still name Eric Bracy as superintendent."
+    "notes": "Stale trap: Wikipedia and Ballotpedia still name Eric Bracy as superintendent. Owner Q35 (D35): a district office stays Needs review until a central-office head count is found, so Needs review is the best answer."
    }
   },
   {

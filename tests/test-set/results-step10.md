@@ -47,3 +47,25 @@ All 13 trap cases were handled correctly: excluded types (home health, Duke heal
 | Total (sub-agents) | **~66,000 tokens** | ~1.78 M tokens |
 
 **The account hit its 5-hour usage limit partway through verification** (after all research, along with the day's other work in this session); it reset and the run resumed with nothing lost, which also tested the safe-stop design. A live run of 15 orgs would use about 1 M sub-agent tokens on the current model, which is likely too much for one 5-hour window on a shared plan. See the owner decision below.
+
+## Re-check with Sonnet sub-agents and 10 orgs per run (D35, 2026-12-16)
+
+Same 30 orgs, same dry-run rules, with the D34/D35 fixes in place and the `researcher` and `verifier` on Sonnet. The main agent now decides fit with `scripts/agent/fit.py`, and verifier fit corrections are applied as in a live run.
+
+| Measure | Pass bar | Larger model (first run) | Sonnet |
+|---|---|---|---|
+| Fit agreement | ≥ 80% | 83% (25/30) | **90% (27/30)** |
+| Correct Primary DM | ≥ 70% | 95% (18/19) | **100% (19/19)**, incl. Highfield's administrator (fixed source) |
+| Fabricated facts | none | none | **none** |
+| Verifier: planted errors caught / correct kept | — | 8/8, 4/4 | **7/8, 4/4** (missed the stale Chatham County HR name that still shows in search snippets) |
+| Researcher tokens per org | — | ~51,000 | **~39,000** |
+| Verifier tokens per org | — | ~15,000 | **~10,000** |
+| Time per org (research) | — | ~2 min | **~55 s** |
+| Usage limit hit? | — | yes | **no** |
+
+Fit misses with Sonnet:
+- **T13 BCBSNC "telecommuters"**: Sonnet treated the 4,804-telecommuter OSHA row as a site and the verifier didn't catch it. Fixed in the researcher instructions: rows that aren't a workplace (telecommuters, remote staff, mailbox suites) are `no_staff_on_site`.
+- **T23 Morrisville**: the verifier removed the 231-staff figure (search snippet no longer on the page), so the row went to Needs review: correct behaviour under the source rules; the key's Qualified needs a live staff source.
+- **T24 Chatham County**: no county head count opened (county site blocks the container) → Needs review.
+
+Other observations: Sonnet researchers were more cautious (more Needs review on their own), which `fit.py` now overrides with the written rules; the Sonnet verifier was stricter on dates (it failed the Green Hope principal as "2022 article", while the larger model found the 2025 article). Contacts never went wrong in a way that would reach the owner.

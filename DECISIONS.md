@@ -257,6 +257,13 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
+## D36. Sonnet re-check passed (2026-12-16)
+- The 30-org test re-run with the `researcher` and `verifier` on Sonnet (D35): **fit 90%**, **Primary DM 100%**, no fabricated facts, verifier 7/8 planted errors caught and 4/4 correct claims kept. ~49,000 sub-agent tokens per org (vs ~66,000), about twice as fast, and no usage limit hit. Details: `tests/test-set/results-step10.md`.
+- New from the re-check: `scripts/agent/fit.py` makes the fit decision from the written rules every run (the researcher's suggestion is advice only, and a missing contact never changes the fit); the researcher must always return the site address and open status, and must mark telecommuter, remote-staff or mailbox rows as having no staff on site.
+- Weak spots to watch in the first live runs: the Sonnet verifier missed one stale name that only survives in search snippets of a blocked page, and the Sonnet pair missed the telecommuter trap (now covered by an explicit instruction). Step 11 owner review decides whether to start live runs as configured or keep the verifier on the larger model.
+
+---
+
 ## Open questions
 - None right now.
 
