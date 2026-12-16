@@ -119,6 +119,6 @@
       "Non-profit (501(c)) organization",
       "Staffing or employment agency"
     ],
-    "exceptions": "Public schools, private schools, charter schools, colleges and government bodies are NOT 'non-profits' for this rule: they are eligible segments (docs/02-requirements.md §2.1), even when the school or college is a 501(c)(3) (D34). Senior living run by a non-profit operator IS excluded (owner, Q31, D30): Disqualified / Excluded type."
+    "exceptions": "Public schools, private schools, charter schools, colleges and government bodies are NOT 'non-profits' for this rule: they are eligible segments (docs/02-requirements.md §2.1), even when the school or college is a 501(c)(3) (D34). Senior living run by a non-profit operator IS excluded (owner, Q31, D30): Disqualified / Excluded type. Not-for-profit organizations that run as businesses with their own office staff and employee health benefits (e.g. Blue Cross NC, credit unions, electric cooperatives) are treated as businesses, not excluded (owner, Q33, D35); the exclusion is for charities and community non-profits. A pharmacy business line is suppressed, but the same company's offices and plants are not (owner, Q34: LillyDirect Pharmacy is suppressed; Lilly's offices and manufacturing sites are researched) (D35). District offices without a published central-office head count stay Needs review (owner, Q35)."
   }
 }

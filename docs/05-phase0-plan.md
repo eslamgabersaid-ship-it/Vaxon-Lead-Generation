@@ -14,7 +14,7 @@ Goal: everything is in place, and the agent's accuracy is measured on a small te
 | 8 | ✅ **Done 2026-12-15 (D29):** `CLAUDE.md`, `.claude/agents/researcher.md` and `verifier.md`, routine files in `routines/`, `config/` (role map, segments, scores, run budget, suppression patterns), helper scripts in `scripts/agent/`. Open questions Q28–Q32 answered (D30) | Claude | Steps 3–7 |
 | 9 | **Test set:** about 30 orgs across all segments, researched by hand (Claude + owner spot-check), as the answer key. ✅ **Done 2026-12-16 (D31, D32):** `tests/test-set/`, 30 orgs; owner spot-check done | Claude, owner reviews | Step 5 |
 | 10 | Run the agent on the test set in an interactive session; measure fit accuracy, correct decision-makers, verifier catch rate, usage per org. ✅ **Done 2026-12-16 (D34):** fit 83%, Primary DM 95%, verifier 12/12, ~66k tokens/org; `tests/test-set/results-step10.md` | Claude | Steps 8–9 |
-| 11 | Owner reviews the results; adjust rules and prompts | **Owner** + Claude | Step 10 |
+| 11 | Owner reviews the results; adjust rules and prompts. **In progress:** owner answers applied (D34, D35); accuracy re-check with the sub-agents on Sonnet and 10 orgs/run pending | **Owner** + Claude | Step 10 |
 | 12 | Create the 3 cloud routines (Tue/Thu/Sat 2 AM ET research run, monthly maintenance), **disabled**; enable after the owner says go | Claude, **owner approves enabling** | Step 11 |
 
 **Pass bar for going live (from `01-system-proposal.md` §E):** ≥ 80% agreement with the test set on fit, ≥ 70% correct decision-maker for the primary role, and no fabricated facts found by the owner's spot-check.

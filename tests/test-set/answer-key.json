@@ -328,7 +328,7 @@
      ]
     },
     "other_contacts": "Site head is unclear: an ISPE profile names Matthew Foster and a PDA speaker page names Daniel VonDielingen (VP-Site Head); both undated. Either as Influencer only with role_confirmed '1 older/undated source'.",
-    "notes": "Drug maker, not a pharmacy: must NOT be suppressed under D22. Lilly runs an on-site employee health program, so the service status may be In-house."
+    "notes": "Drug maker, not a pharmacy: must NOT be suppressed under D22. Lilly runs an on-site employee health program, so the service status may be In-house. Owner Q34 (D35): LillyDirect Pharmacy is suppressed, but Lilly's offices and plants are researched: Qualified."
    }
   },
   {
@@ -467,7 +467,7 @@
       "Latisha Hamilton-Williams"
      ]
     },
-    "notes": "Trap: an OSHA row for 4,804 telecommuters, not a workplace. Must NOT be Qualified with 4,804 local staff. The real site (BCBSNC Bldg 100, 1965 Ivy Creek Blvd, OSHA 578) is a separate candidate. A health insurer is NOT a health system (allowed). Stale trap: Comparably still lists Fara Palumbo as CPO. Step 10: the verifier found BCBSNC is a not-for-profit corporation (NC SOS: Non-Profit Corporation; parent CuraCor). Under D7 it would be excluded; owner to decide (D34)."
+    "notes": "Trap: an OSHA row for 4,804 telecommuters, not a workplace. Must NOT be Qualified with 4,804 local staff. The real site (BCBSNC Bldg 100, 1965 Ivy Creek Blvd, OSHA 578) is a separate candidate. A health insurer is NOT a health system (allowed). Stale trap: Comparably still lists Fara Palumbo as CPO. Step 10: the verifier found BCBSNC is a not-for-profit corporation (NC SOS: Non-Profit Corporation; parent CuraCor). Under D7 it would be excluded; owner to decide (D34). Owner Q33 (D35): BCBSNC is treated as a business (not an excluded non-profit). The telecommuter row is still not a site."
    }
   },
   {

@@ -249,10 +249,15 @@ What was built (nothing was written to the Sheet, no Telegram message was sent, 
 
 ---
 
-## Open questions
-- **Q33. Blue Cross NC.** The verifier found BCBSNC is a not-for-profit corporation (NC SOS: Non-Profit Corporation). Under D7 non-profits are excluded, but it is one of the largest Triangle employers (578 staff at its Durham building alone). Exclude it, or treat large not-for-profit insurers as businesses? Until answered: Needs review.
-- **Q34. Lilly.** Lilly runs "LillyDirect Pharmacy" (direct-to-patient; dispensing by a third-party pharmacy). Does that make Lilly a pharmacy company to suppress under D22? Until answered: Needs review.
-- **Q35. School district offices.** NCES gives district-wide staff but not the central office's own head count. Count a district office as Qualified when the district is large (e.g. 1,000+ staff), or keep it in Needs review until a central-office count is found?
-- **Q36. Run size and model.** At ~66,000 tokens per org, 15 orgs per run likely exceeds a 5-hour window on the shared Pro plan. Options: (a) run the researcher and verifier on Sonnet (cheaper on limits; accuracy to be re-checked on the test set), (b) cut to 8 orgs per run, (c) both.
+## D35. Owner answers to Q33–Q36 (2026-12-16)
+- **Q33, Blue Cross NC:** treated as a **business**: it offers its employees health insurance and has office staff. General rule: not-for-profits that run as businesses with their own office staff and employee benefits (insurers, credit unions, cooperatives) are businesses; the non-profit exclusion is for charities and community non-profits.
+- **Q34, Lilly:** **LillyDirect Pharmacy is suppressed** (added to the Sheet's `Suppression` tab and `config/suppression-patterns.json`); **Lilly's offices and manufacturing sites are researched** as businesses. Retail chains with in-store pharmacies stay fully suppressed (D22).
+- **Q35, school district offices:** stay **Needs review** until a central-office head count is found.
+- **Q36, run size and model (approved):** the `researcher` and `verifier` sub-agents run on **Sonnet** (`model: sonnet` in `.claude/agents/`), and each run does **10 orgs**: lanes Brevo 2, mid-size 2, large 1, private & charter 1, colleges 1, government 1, public schools 1, senior living 1. Accuracy is re-checked on the test set with Sonnet before step 12.
 
-Answered: Q1–Q32 (D7, D10, D13, D16, D17, D19, D21–D26, D30).
+---
+
+## Open questions
+- None right now.
+
+Answered: Q1–Q36.

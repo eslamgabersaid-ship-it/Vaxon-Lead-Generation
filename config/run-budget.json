@@ -1,7 +1,7 @@
 {
   "_about": "Run limits and free email-check counters (D9, D16, D25). The research run reads this first and never goes past a limit. scripts/agent/email_check.py updates the counters; the run commits this file. Live balances from each service's free account API always win over these counters (if a counter says there is room but the live balance is 0, stop using that service).",
   "run": {
-    "orgs_per_run": 15,
+    "orgs_per_run": 10,
     "max_run_minutes": 150,
     "no_new_org_after_minutes": 120,
     "max_web_actions_per_org": 25,
@@ -10,41 +10,41 @@
     "min_hours_between_research_runs": 20,
     "verify_backlog_first": true,
     "failed_rows_requeue_max": 1,
-    "notes": "D9: 3 runs a week, 15 orgs each. Review usage after 2 weeks of live runs and change orgs_per_run or the schedule here (D9 / docs/03-workflow.md §7). A web action = one search or one page fetch.",
+    "notes": "D9/D35: 10 orgs per run (owner, Q36), sub-agents on Sonnet. Step 10 measured ~66k sub-agent tokens per org on the larger model. Review usage after 2 weeks of live runs and change orgs_per_run, the lanes or the schedule here.",
     "lanes": {
       "_about": "D30 (owner, Q30): each run splits its orgs_per_run slots across these lanes instead of finishing one segment first. Lanes run in this order, so if a run is cut short the later lanes (senior living last) lose out first. A lane with no work left (all its units Done or Paused) gives its slots to the next lanes, then back to the earlier ones. With half-size runs (usage guard) halve each lane, rounding up, but never below 1 for the first three lanes. Change the weights here only.",
       "order": [
         {
           "lane": "brevo_import",
-          "slots": 3,
+          "slots": 2,
           "unit_types": [
             "brevo_import"
           ]
         },
         {
           "lane": "business_mid",
-          "slots": 3,
+          "slots": 2,
           "unit_types": [
             "business_mid"
           ]
         },
         {
           "lane": "business_large",
-          "slots": 2,
+          "slots": 1,
           "unit_types": [
             "business_large"
           ]
         },
         {
           "lane": "k12_private_charter",
-          "slots": 2,
+          "slots": 1,
           "unit_types": [
             "k12_private_charter"
           ]
         },
         {
           "lane": "higher_ed",
-          "slots": 2,
+          "slots": 1,
           "unit_types": [
             "higher_ed"
           ]

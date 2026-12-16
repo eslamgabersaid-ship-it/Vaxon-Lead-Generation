@@ -40,7 +40,8 @@
       "RAMP HEALTH",
       "\\bNOVIR\\b",
       "BLUEHIVE",
-      "MOBILE HEALTH"
+      "MOBILE HEALTH",
+      "LILLYDIRECT"
     ]
   },
   "excluded_naics_prefixes": {
@@ -61,5 +62,6 @@
   "needs_check_naics_prefixes": {
     "621": "Ambulatory health care: home health and hospice agencies are excluded (D32); other clinics and practices qualify only if not part of a hospital or health system",
     "23": "Construction: D23, fixed office or yard with 20+ (Zone 2: 100+) staff based there only"
-  }
+  },
+  "pharmacy_business_lines_note": "Owner, Q34 (D35): when a company's pharmacy is a separate business line (e.g. LillyDirect Pharmacy), suppress that pharmacy only; the company's offices and manufacturing sites are still researched. Retail chains that have pharmacies in their stores (CVS, Walmart, Kroger...) stay fully suppressed (D22)."
 }

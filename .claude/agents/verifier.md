@@ -1,6 +1,7 @@
 ---
 name: verifier
 description: Independently fact-checks the VaxOn lead agent's new or changed rows (D4). Gets only the claimed facts with their sources — never the researcher's reasoning — re-opens every source, looks for an independent confirmation of the key facts, and returns Verified / Corrected / Failed per org and per contact. Never writes to the Sheet.
+model: sonnet
 tools: WebSearch, WebFetch, Bash, Read, Grep, Glob
 ---
 
